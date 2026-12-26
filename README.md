@@ -63,3 +63,9 @@ Con VMC Smart 3.1.0 puoi aggiungere un estrattore indipendente dalla pagina Disp
 ## 1.3.0 · Controlli estrattore
 
 Richiede VMC Smart 3.2.0 per le nuove funzioni. Nella scheda estrattore apri Regolazione e cicli in Monitor. Inserisci il volume complessivo e la portata nominale del singolo estrattore. Imposta i giorni attivi, le soglie, i livelli e i tempi di accensione e pausa. Lo storico dedicato mostra le ultime 24 ore registrate. La portata non è suddivisa fra le bocchette. ACH indica un rapporto di estrazione stimato, indipendente dalla provenienza dell'aria di reintegro.
+
+## 1.4.0 · Gestione
+
+Aggiorna prima VMC Smart alla versione 3.3.0 e riavvia. Scarica la nuova scheda e ricarica il browser. Scegli Gestione e poi la zona. La vista mostra presenza, CO₂, climatizzazione, motivo della regolazione, anomalie, ore di manutenzione e totali elettrici e termici distinti. I pulsanti di manutenzione richiedono conferma. Un trattino indica che il dato non è disponibile.
+
+Se Orari distinti è disattivato, i campi orari modificano la fascia comune. Attivalo per personalizzare ogni giorno separatamente. Configura i collegamenti e gli avvisi tramite le opzioni dell'integrazione. Mantieni i nomi standard delle entità di gestione e il prefisso della zona.
