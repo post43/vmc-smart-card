@@ -59,3 +59,7 @@ La disposizione orizzontale si attiva da 740 px di larghezza assegnata alla sche
 ## 1.2.0 · Zona di estrazione
 
 Con VMC Smart 3.1.0 puoi aggiungere un estrattore indipendente dalla pagina Dispositivi e servizi. La scheda del doppio flusso rileva un solo estrattore con identificativi standard e mostra una scheda aggiuntiva con il nome del dispositivo. Per più estrattori scegli il prefisso dall’editor grafico o tramite extract_prefix nel YAML. Per esempio, per select.zona_b_programma usa zona_b. Il nome visualizzato può essere sostituito con extract_title. Orario usa il livello base fuori fascia. Le quattro viste originali restano relative al doppio flusso.
+
+## 1.3.0 · Controlli estrattore
+
+Richiede VMC Smart 3.2.0 per le nuove funzioni. Nella scheda estrattore apri Regolazione e cicli in Monitor. Inserisci il volume complessivo e la portata nominale del singolo estrattore. Imposta i giorni attivi, le soglie, i livelli e i tempi di accensione e pausa. Lo storico dedicato mostra le ultime 24 ore registrate. La portata non è suddivisa fra le bocchette. ACH indica un rapporto di estrazione stimato, indipendente dalla provenienza dell'aria di reintegro.

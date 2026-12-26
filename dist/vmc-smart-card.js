@@ -58,7 +58,7 @@
       pair: "fan.vmc",
     },
     css =
-      ':host{display:block;container-type:inline-size;--ink:#f2f7ff;--dim:#a1b6ca;--mint:#4fe4cd;--sky:#74c6ff;--amber:#ffb77c;--line:#ffffff1a}\n*{box-sizing:border-box}\nha-card{display:block;background:radial-gradient(ellipse at 12% 9%,#193345,transparent 58%),linear-gradient(145deg,#111e30,#0b1421);color:var(--ink);border:1px solid #33475b;border-radius:22px;overflow:hidden;font:14px/1.35 var(--primary-font-family,system-ui);font-variant-numeric:tabular-nums;box-shadow:0 12px 30px #04132721}\nmain{padding:clamp(12px,4cqw,25px)}\nheader,.line,nav,.between{display:flex;align-items:center;justify-content:space-between;gap:8px}\nheader{margin-bottom:18px}\nh2{font-size:clamp(18px,4cqw,24px);font-weight:600;letter-spacing:-.4px;margin:2px 0}\nsmall,.caps{display:block;color:var(--dim);font-size:12px}\n.caps{font-size:10px;font-weight:650;letter-spacing:1.55px;text-transform:uppercase}\n.badge{color:var(--mint);background:#50e5cb10;padding:7px 10px;border-radius:20px;font-size:12px}\n.badge:before{content:"";display:inline-block;width:7px;height:7px;background:currentColor;border-radius:50%;margin-right:7px;box-shadow:0 0 9px currentColor}\nbutton,input,select{font:inherit;color:inherit;min-width:0;cursor:pointer}\nbutton,select{border:1px solid var(--line);border-radius:11px;background:#ffffff06;padding:10px 12px;min-height:42px}\nbutton:hover,select:hover{background:#ffffff12}\nbutton:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--sky)}\nbutton:disabled,select:disabled,input:disabled{opacity:.45;cursor:default}\nbutton[aria-pressed=true]{color:var(--mint);border-color:#4fe4cd66;background:#4fe4cd13}\nnav{background:#0003;padding:4px;border-radius:13px;gap:3px}\nnav button{flex:1;background:none;border:0;color:var(--dim);font-size:13px;padding:7px;min-height:34px}\nnav button[aria-pressed=true]{background:#304458;color:white}\n.system{position:relative;display:grid;grid-template-columns:30% 40% 30%;text-align:center;align-items:center;padding:20px 0 16px}\n.system svg{display:block;width:100%;overflow:visible}\n.side{color:var(--tone)}\n.side strong{font-size:clamp(17px,4cqw,24px);color:var(--ink)}\n.side .caps{color:inherit;letter-spacing:.8px;font-size:clamp(9px,2.1cqw,11px)}\n.side svg{width:72%;margin:7px auto}\n.center{position:relative}\n.center>div{position:absolute;inset:0;display:grid;align-content:center;justify-items:center}\n.center b{font-size:clamp(24px,8cqw,48px);font-weight:550;line-height:1.2;letter-spacing:-1.5px}\n.center small{font-size:clamp(10px,2.25cqw,13px)}\n.rotor,.stream{animation:spin var(--speed,3s) linear infinite;animation-play-state:paused;transform-origin:50% 50%}\n.stream{animation-name:air;stroke-dasharray:6 6}\n.running .rotor,.running .stream{animation-play-state:running}\n@keyframes spin{to{transform:rotate(360deg)}}@keyframes air{to{stroke-dashoffset:-24}}\n@media(prefers-reduced-motion:reduce){.rotor,.stream{animation:none}}\n.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}\n.box{padding:clamp(9px,3cqw,17px);border:1px solid var(--line);background:#ffffff05;border-radius:15px;min-width:0}\n.box b{font-size:clamp(19px,5.4cqw,29px);font-weight:500;letter-spacing:-.7px}\n.box .line{margin:8px 0}\n.box svg{width:clamp(38px,11cqw,58px);height:auto}\n.box small{font-size:11px}\n.meta{color:var(--dim);font-size:12px;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:15px 0}\n.ctrl{border-top:1px solid var(--line);padding-top:15px}\nselect{background:#203346;flex:1;font-weight:550;max-width:60%}\ninput{accent-color:var(--mint);width:100%;margin:12px 0;height:22px}\noutput{color:var(--mint);font-size:17px}\n.details{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}\n.details button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;overflow-wrap:anywhere}\n.details b{font-weight:550;margin-top:3px;font-size:16px}\nh3{font-size:14px;margin:18px 0 6px}\nfooter{padding:12px 5%;font-size:12px;background:#0002;border-top:1px solid var(--line);color:var(--dim)}\n.warn{color:var(--amber);font-size:12px}\n[hidden]{display:none!important}\n@container(max-width:365px){.box .line{flex-direction:column;align-items:start}.center .caps{font-size:8px}.duo{gap:6px}.duo button{padding:7px;font-size:12px}.system{grid-template-columns:29% 42% 29%}.side small{font-size:10px}.details{grid-template-columns:1fr}nav button{font-size:12px}.badge{font-size:10px}}\nha-card{--track:#ffffff18;--surface:#ffffff06;--focus:#2c455d}\nha-card.light{--ink:#172e43;--dim:#4c6579;--mint:#007d6c;--sky:#096eac;--amber:#ac4917;--line:#153e5e25;--surface:#ffffffac;--track:#1a46621a;--focus:#225373;background:linear-gradient(135deg,#e9f4f9,#f9fbfe);border-color:#cddce8;box-shadow:0 6px 24px #172e4315}\n.light select{background:white}\n.light .box,.light button:not([aria-pressed=true]){background:var(--surface)}\n.light nav,.light footer{background:#21435f0d}\n.light .side svg{color:var(--tone)}\n.light .side:first-child svg{color:#50baff}\n.light .side:last-child svg{color:#ffa065}\n.light nav button:not([aria-pressed=true]){background:transparent}\n.light nav button[aria-pressed=true]{color:white}\n.light .box text{fill:var(--ink)}\nbutton[aria-pressed=true]:not(nav button){background:color-mix(in srgb,var(--mint) 12%,transparent);border-color:var(--mint)}\nnav button[aria-pressed=true]{background:var(--focus)}\nheader{margin-bottom:13px}\n.side svg{width:63%;max-width:165px}\n.side{position:relative}\n.level{font-weight:600;font-size:12px;letter-spacing:.3px;margin:3px 0}\n.side strong{font-size:clamp(17px,3cqw,22px)}\n.center{max-width:265px;margin:auto;width:100%}\n.center b{font-size:clamp(23px,7cqw,49px)}\n.center small{font-size:clamp(10px,2.25cqw,14px)}\n.center #target{color:var(--amber)}\n.center svg{overflow:visible}\n.system{padding:16px 0}\n.dust{opacity:0;filter:drop-shadow(0 0 2px currentColor)}\n.running .dust{animation:drift calc(var(--speed)*.65) linear infinite}\n@keyframes drift{0%{opacity:0;transform:translateX(0)}22%,74%{opacity:1}100%{opacity:0;transform:translateX(48px)}}\n@media(prefers-reduced-motion:reduce){.running .dust{animation:none}}\n.quick,.delta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}\n.quick{margin:10px 0 16px}\n.quick button{padding:6px;font-size:13px}\n.delta{padding:12px 0;margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;text-align:center}\n.delta>div+div{border-left:1px solid var(--line)}\n.delta b{font-size:clamp(13px,3.8cqw,18px);font-weight:550}\n.delta small{font-size:11px}\n.ctrl{min-width:0}\n.ctrl .caps{margin-top:4px}\n#charts{display:grid;gap:12px;margin:14px 0}\n.plot{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--surface);min-width:0}\n.plot svg{display:block;width:100%;margin:12px 0 4px;overflow:visible}\n.plot .between{font-size:11px;color:var(--dim)}\n.legend{display:flex;gap:14px;font-size:12px;margin-top:6px}\n#tab3{padding-top:10px}\n#tab3 button{min-height:32px;font-size:12px;padding:4px 10px}\n@container(min-width:740px){\n #tab0{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(14px,2cqw,32px);align-items:center}\n .ctrl{border:0;padding:0}\n .plant{padding-right:clamp(14px,2cqw,32px);border-right:1px solid var(--line)}\n .center b{font-size:clamp(29px,3.6cqw,50px)}\n .center small{font-size:13px}\n .system{padding:18px 0}\n .meta{margin-bottom:0}\n #charts{grid-template-columns:1fr 1fr}\n .details{grid-template-columns:repeat(4,1fr)}\n .box b{font-size:clamp(21px,2.3cqw,30px)}\n .box svg{width:clamp(42px,5cqw,59px)}\n nav{max-width:610px}\n #tab1,#tab2{padding-top:8px}\n}\n@container(max-width:440px){nav button{font-size:11px;padding:5px 2px}.quick button{font-size:12px;padding:4px}.caps{letter-spacing:.8px}.delta small{font-size:10px}.level{font-size:11px}.box b{font-size:18px}.box svg{width:40px}}\n@container(max-width:360px){nav{display:grid;grid-template-columns:1fr 1fr}.side .caps{font-size:8px}.center small{font-size:9px}.quick button{font-size:11px}}\n.ctrl{margin-top:16px}\n#context{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--dim);margin-bottom:13px}\n#context b{color:var(--ink);font-weight:550}\n@container(min-width:740px){\n .ctrl{margin-top:0}\n #context{margin-bottom:20px;padding:12px 0;border-bottom:1px solid var(--line)}\n .delta{margin-top:20px;padding:20px 0}\n .meta{gap:10px;display:grid;grid-template-columns:1fr 1fr}\n .meta span{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}\n .meta strong{display:block;color:var(--ink);font-size:20px;font-weight:500;margin-top:8px}\n .box .line{margin:18px 0}\n .box small{font-size:12px;line-height:1.6}\n}\n#tab4{padding-top:18px}\n#tab4 .details{grid-template-columns:1fr 1fr}\n.extractTop{display:grid;grid-template-columns:36% 64%;align-items:center;margin-bottom:16px}\n#exSide{text-align:center}\n#exSide svg{width:80%;max-width:185px}\n#exSide strong{font-size:14px}\n#exSide .level{font-size:18px}\n.exRead{display:grid;grid-template-columns:1fr 1fr;gap:6px}\n.exRead .box{padding:10px}\n.exRead b{font-size:clamp(15px,3.8cqw,22px)}\n.extract{display:grid;gap:20px}\n#exStatus{font-size:13px;color:var(--dim)}\nnav{max-width:780px}\nnav button{overflow-wrap:anywhere}\n@container(min-width:740px){.extract{grid-template-columns:1fr 1fr;align-items:center;gap:34px}}\n@container(max-width:540px){nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}nav:has([data-tab="4"][hidden]){grid-template-columns:1fr 1fr}}\n@container(max-width:375px){.extractTop{grid-template-columns:1fr}.exRead{margin-top:12px}#exSide svg{max-width:124px}}\n',
+      ':host{display:block;container-type:inline-size;--ink:#f2f7ff;--dim:#a1b6ca;--mint:#4fe4cd;--sky:#74c6ff;--amber:#ffb77c;--line:#ffffff1a}\n*{box-sizing:border-box}\nha-card{display:block;background:radial-gradient(ellipse at 12% 9%,#193345,transparent 58%),linear-gradient(145deg,#111e30,#0b1421);color:var(--ink);border:1px solid #33475b;border-radius:22px;overflow:hidden;font:14px/1.35 var(--primary-font-family,system-ui);font-variant-numeric:tabular-nums;box-shadow:0 12px 30px #04132721}\nmain{padding:clamp(12px,4cqw,25px)}\nheader,.line,nav,.between{display:flex;align-items:center;justify-content:space-between;gap:8px}\nheader{margin-bottom:18px}\nh2{font-size:clamp(18px,4cqw,24px);font-weight:600;letter-spacing:-.4px;margin:2px 0}\nsmall,.caps{display:block;color:var(--dim);font-size:12px}\n.caps{font-size:10px;font-weight:650;letter-spacing:1.55px;text-transform:uppercase}\n.badge{color:var(--mint);background:#50e5cb10;padding:7px 10px;border-radius:20px;font-size:12px}\n.badge:before{content:"";display:inline-block;width:7px;height:7px;background:currentColor;border-radius:50%;margin-right:7px;box-shadow:0 0 9px currentColor}\nbutton,input,select{font:inherit;color:inherit;min-width:0;cursor:pointer}\nbutton,select{border:1px solid var(--line);border-radius:11px;background:#ffffff06;padding:10px 12px;min-height:42px}\nbutton:hover,select:hover{background:#ffffff12}\nbutton:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--sky)}\nbutton:disabled,select:disabled,input:disabled{opacity:.45;cursor:default}\nbutton[aria-pressed=true]{color:var(--mint);border-color:#4fe4cd66;background:#4fe4cd13}\nnav{background:#0003;padding:4px;border-radius:13px;gap:3px}\nnav button{flex:1;background:none;border:0;color:var(--dim);font-size:13px;padding:7px;min-height:34px}\nnav button[aria-pressed=true]{background:#304458;color:white}\n.system{position:relative;display:grid;grid-template-columns:30% 40% 30%;text-align:center;align-items:center;padding:20px 0 16px}\n.system svg{display:block;width:100%;overflow:visible}\n.side{color:var(--tone)}\n.side strong{font-size:clamp(17px,4cqw,24px);color:var(--ink)}\n.side .caps{color:inherit;letter-spacing:.8px;font-size:clamp(9px,2.1cqw,11px)}\n.side svg{width:72%;margin:7px auto}\n.center{position:relative}\n.center>div{position:absolute;inset:0;display:grid;align-content:center;justify-items:center}\n.center b{font-size:clamp(24px,8cqw,48px);font-weight:550;line-height:1.2;letter-spacing:-1.5px}\n.center small{font-size:clamp(10px,2.25cqw,13px)}\n.rotor,.stream{animation:spin var(--speed,3s) linear infinite;animation-play-state:paused;transform-origin:50% 50%}\n.stream{animation-name:air;stroke-dasharray:6 6}\n.running .rotor,.running .stream{animation-play-state:running}\n@keyframes spin{to{transform:rotate(360deg)}}@keyframes air{to{stroke-dashoffset:-24}}\n@media(prefers-reduced-motion:reduce){.rotor,.stream{animation:none}}\n.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}\n.box{padding:clamp(9px,3cqw,17px);border:1px solid var(--line);background:#ffffff05;border-radius:15px;min-width:0}\n.box b{font-size:clamp(19px,5.4cqw,29px);font-weight:500;letter-spacing:-.7px}\n.box .line{margin:8px 0}\n.box svg{width:clamp(38px,11cqw,58px);height:auto}\n.box small{font-size:11px}\n.meta{color:var(--dim);font-size:12px;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:15px 0}\n.ctrl{border-top:1px solid var(--line);padding-top:15px}\nselect{background:#203346;flex:1;font-weight:550;max-width:60%}\ninput{accent-color:var(--mint);width:100%;margin:12px 0;height:22px}\noutput{color:var(--mint);font-size:17px}\n.details{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}\n.details button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;overflow-wrap:anywhere}\n.details b{font-weight:550;margin-top:3px;font-size:16px}\nh3{font-size:14px;margin:18px 0 6px}\nfooter{padding:12px 5%;font-size:12px;background:#0002;border-top:1px solid var(--line);color:var(--dim)}\n.warn{color:var(--amber);font-size:12px}\n[hidden]{display:none!important}\n@container(max-width:365px){.box .line{flex-direction:column;align-items:start}.center .caps{font-size:8px}.duo{gap:6px}.duo button{padding:7px;font-size:12px}.system{grid-template-columns:29% 42% 29%}.side small{font-size:10px}.details{grid-template-columns:1fr}nav button{font-size:12px}.badge{font-size:10px}}\nha-card{--track:#ffffff18;--surface:#ffffff06;--focus:#2c455d}\nha-card.light{--ink:#172e43;--dim:#4c6579;--mint:#007d6c;--sky:#096eac;--amber:#ac4917;--line:#153e5e25;--surface:#ffffffac;--track:#1a46621a;--focus:#225373;background:linear-gradient(135deg,#e9f4f9,#f9fbfe);border-color:#cddce8;box-shadow:0 6px 24px #172e4315}\n.light select{background:white}\n.light .box,.light button:not([aria-pressed=true]){background:var(--surface)}\n.light nav,.light footer{background:#21435f0d}\n.light .side svg{color:var(--tone)}\n.light .side:first-child svg{color:#50baff}\n.light .side:last-child svg{color:#ffa065}\n.light nav button:not([aria-pressed=true]){background:transparent}\n.light nav button[aria-pressed=true]{color:white}\n.light .box text{fill:var(--ink)}\nbutton[aria-pressed=true]:not(nav button){background:color-mix(in srgb,var(--mint) 12%,transparent);border-color:var(--mint)}\nnav button[aria-pressed=true]{background:var(--focus)}\nheader{margin-bottom:13px}\n.side svg{width:63%;max-width:165px}\n.side{position:relative}\n.level{font-weight:600;font-size:12px;letter-spacing:.3px;margin:3px 0}\n.side strong{font-size:clamp(17px,3cqw,22px)}\n.center{max-width:265px;margin:auto;width:100%}\n.center b{font-size:clamp(23px,7cqw,49px)}\n.center small{font-size:clamp(10px,2.25cqw,14px)}\n.center #target{color:var(--amber)}\n.center svg{overflow:visible}\n.system{padding:16px 0}\n.dust{opacity:0;filter:drop-shadow(0 0 2px currentColor)}\n.running .dust{animation:drift calc(var(--speed)*.65) linear infinite}\n@keyframes drift{0%{opacity:0;transform:translateX(0)}22%,74%{opacity:1}100%{opacity:0;transform:translateX(48px)}}\n@media(prefers-reduced-motion:reduce){.running .dust{animation:none}}\n.quick,.delta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}\n.quick{margin:10px 0 16px}\n.quick button{padding:6px;font-size:13px}\n.delta{padding:12px 0;margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;text-align:center}\n.delta>div+div{border-left:1px solid var(--line)}\n.delta b{font-size:clamp(13px,3.8cqw,18px);font-weight:550}\n.delta small{font-size:11px}\n.ctrl{min-width:0}\n.ctrl .caps{margin-top:4px}\n#charts{display:grid;gap:12px;margin:14px 0}\n.plot{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--surface);min-width:0}\n.plot svg{display:block;width:100%;margin:12px 0 4px;overflow:visible}\n.plot .between{font-size:11px;color:var(--dim)}\n.legend{display:flex;gap:14px;font-size:12px;margin-top:6px}\n#tab3{padding-top:10px}\n#tab3 button{min-height:32px;font-size:12px;padding:4px 10px}\n@container(min-width:740px){\n #tab0{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(14px,2cqw,32px);align-items:center}\n .ctrl{border:0;padding:0}\n .plant{padding-right:clamp(14px,2cqw,32px);border-right:1px solid var(--line)}\n .center b{font-size:clamp(29px,3.6cqw,50px)}\n .center small{font-size:13px}\n .system{padding:18px 0}\n .meta{margin-bottom:0}\n #charts{grid-template-columns:1fr 1fr}\n .details{grid-template-columns:repeat(4,1fr)}\n .box b{font-size:clamp(21px,2.3cqw,30px)}\n .box svg{width:clamp(42px,5cqw,59px)}\n nav{max-width:610px}\n #tab1,#tab2{padding-top:8px}\n}\n@container(max-width:440px){nav button{font-size:11px;padding:5px 2px}.quick button{font-size:12px;padding:4px}.caps{letter-spacing:.8px}.delta small{font-size:10px}.level{font-size:11px}.box b{font-size:18px}.box svg{width:40px}}\n@container(max-width:360px){nav{display:grid;grid-template-columns:1fr 1fr}.side .caps{font-size:8px}.center small{font-size:9px}.quick button{font-size:11px}}\n.ctrl{margin-top:16px}\n#context{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--dim);margin-bottom:13px}\n#context b{color:var(--ink);font-weight:550}\n@container(min-width:740px){\n .ctrl{margin-top:0}\n #context{margin-bottom:20px;padding:12px 0;border-bottom:1px solid var(--line)}\n .delta{margin-top:20px;padding:20px 0}\n .meta{gap:10px;display:grid;grid-template-columns:1fr 1fr}\n .meta span{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}\n .meta strong{display:block;color:var(--ink);font-size:20px;font-weight:500;margin-top:8px}\n .box .line{margin:18px 0}\n .box small{font-size:12px;line-height:1.6}\n}\n#tab4{padding-top:18px}\n#tab4 .details{grid-template-columns:1fr 1fr}\n.extractTop{display:grid;grid-template-columns:36% 64%;align-items:center;margin-bottom:16px}\n#exSide{text-align:center}\n#exSide svg{width:80%;max-width:185px}\n#exSide strong{font-size:14px}\n#exSide .level{font-size:18px}\n.exRead{display:grid;grid-template-columns:1fr 1fr;gap:6px}\n.exRead .box{padding:10px}\n.exRead b{font-size:clamp(15px,3.8cqw,22px)}\n.extract{display:grid;gap:20px}\n#exStatus{font-size:13px;color:var(--dim)}\nnav{max-width:780px}\nnav button{overflow-wrap:anywhere}\n@container(min-width:740px){.extract{grid-template-columns:1fr 1fr;align-items:center;gap:34px}}\n@container(max-width:540px){nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}nav:has([data-tab="4"][hidden]){grid-template-columns:1fr 1fr}}\n@container(max-width:375px){.extractTop{grid-template-columns:1fr}.exRead{margin-top:12px}#exSide svg{max-width:124px}}\n.fold{margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:12px}\n.fold summary{cursor:pointer;font-weight:550}\n#exCharts{display:grid;gap:12px;margin-top:8px}\n#tab4 .quick{grid-template-columns:repeat(2,minmax(0,1fr))}\n#tab4 .details strong{display:block;font-size:18px;margin-top:4px}\n@container(min-width:740px){#exCharts{grid-template-columns:1fr 1fr}#tab4 .fold .details{grid-template-columns:repeat(4,1fr)}}\n',
     tag = "vmc-smart-card";
   const svg = (body) =>
     `<svg viewBox="0 0 100 100" aria-hidden="true">${body}</svg>`;
@@ -153,12 +153,33 @@ ${ring("arc" + j, 44, 2)}
         "end",
         "status",
         "level0",
+        "volume",
+        "flow",
+        "ach",
+        "q0",
+        "changes",
+        "climate",
+        "high",
+        "temp",
+        "rh",
+        ...Array.from({ length: 10 }, (_, i) => "q0_" + (i + 1)),
       ]) {
         const [d, n] = (
           k === "level0" ? "sensor.livello_estrazione" : ids[k]
         ).split(".");
         map[k] = `${d}.${p}_${n}`;
       }
+      map.run = "number." + p + "_minuti_accesa";
+      map.pause = "number." + p + "_minuti_pausa";
+      [
+        "lunedi",
+        "martedi",
+        "mercoledi",
+        "giovedi",
+        "venerdi",
+        "sabato",
+        "domenica",
+      ].forEach((d, i) => (map["day" + i] = "switch." + p + "_" + d));
       return map;
     }
     exClock() {
@@ -246,6 +267,13 @@ ${ring("arc" + j, 44, 2)}
       $("exStatus").textContent = s("status") || "Stato assente";
       $("exMode").textContent = mode || "—";
       $("exLevel").textContent = lv == null ? "—" : lv + " / 10";
+      $("exFlow").textContent = this.fmt(num("q0")) + " m³/h";
+      $("exAch").textContent = this.fmt(num("changes"), 2) + " ACH";
+      $("exDemand").textContent = s("climate") || "—";
+      $("exHint").textContent =
+        num("volume") > 0 && num("flow") > 0
+          ? "Stima totale di estrazione. La quota di aria esterna è sconosciuta."
+          : "Imposta volume e portata in Monitor per abilitare ACH.";
       $("exHours").textContent = this.fmt(num("hours0"), 2) + " h oggi";
       $("exSide").classList.toggle(
         "running",
@@ -263,7 +291,13 @@ ${ring("arc" + j, 44, 2)}
       const ready =
         !this.exBusy && obj("mode")?.attributes?.options?.includes(mode);
       this.shadowRoot.querySelectorAll("[data-exmode]").forEach((b) => {
-        b.disabled = !ready;
+        b.hidden = !obj("mode")?.attributes?.options?.includes(
+          b.dataset.exmode,
+        );
+        b.disabled =
+          !ready ||
+          (b.dataset.exmode === "ACH" &&
+            !(num("volume") > 0 && num("flow") > 0));
         b.setAttribute("aria-pressed", String(mode === b.dataset.exmode));
       });
       $("exBoost").disabled =
@@ -280,11 +314,13 @@ ${ring("arc" + j, 44, 2)}
       }
       this.shadowRoot.querySelectorAll("[data-exinfo]").forEach((b) => {
         const k = b.dataset.exinfo;
-        b.disabled = !obj(k);
-        b.querySelector("b").textContent = (s(k) || "—").replace(
-          /^(\d\d:\d\d):00$/,
-          "$1",
-        );
+        b.disabled =
+          !obj(k) ||
+          (mode !== "Monitor" &&
+            (["volume", "flow"].includes(k) || k.startsWith("q0_")));
+        b.querySelector("b").textContent = (
+          s(k) === "on" ? "Attivo" : s(k) === "off" ? "Base" : s(k) || "—"
+        ).replace(/^(\d\d:\d\d):00$/, "$1");
       });
     }
 
@@ -306,12 +342,127 @@ ${ring("arc" + j, 44, 2)}
         : "Boost · 15 min";
       if (this.$("boost").textContent !== label)
         this.$("boost").textContent = label;
+      if (this.tab === 4 && this.$("exHistory").open && !document.hidden)
+        this.exLoad();
       if (
         this.tab === 3 &&
         Date.now() - (this.loaded || 0) > 300000 &&
         !document.hidden
       )
         this.loadHistory();
+    }
+    async exLoad(force = false) {
+      if (
+        !this.ex ||
+        !this.h ||
+        !this.$ ||
+        this.exReq ||
+        (!force && Date.now() - (this.exLoaded || 0) < 300000)
+      )
+        return;
+      const token = (this.exReq = {}),
+        end = Date.now(),
+        start = end - 86400000;
+      const sets = [
+        ["Temperatura · °C", "t0", "Interno"],
+        ["Umidità · %", "h0", "Interno"],
+        ["Livello", "level0", "Estrattore"],
+        ["Portata · m³/h", "q0", "Stima totale"],
+        ["ACH equivalenti", "changes", "Stima", "ach", "Obiettivo"],
+        ["Umidità assoluta · g/m³", "a0", "Interno"],
+      ];
+      const keys = sets
+        .flatMap((s) => [s[1], s[3]])
+        .filter((k) => k && this.h.states[this.ex[k]]);
+      const note = this.$("exPeriod");
+      note.textContent = "Caricamento…";
+      try {
+        if (!keys.length) throw Error();
+        const query = new URLSearchParams({
+          filter_entity_id: keys.map((k) => this.ex[k]).join(","),
+          end_time: new Date(end).toISOString(),
+          minimal_response: "1",
+          no_attributes: "1",
+          significant_changes_only: "0",
+        });
+        const rows = await this.h.callApi(
+          "GET",
+          "history/period/" + new Date(start).toISOString() + "?" + query,
+        );
+        if (this.exReq !== token) return;
+        const time = (x) =>
+          new Date(x).toLocaleTimeString("it-IT", {
+            hour: "2-digit",
+            minute: "2-digit",
+          });
+        const data = {};
+        for (const series of rows) {
+          if (!series.length) continue;
+          data[series[0].entity_id] = series
+            .map((s) => [
+              Math.max(
+                0,
+                Math.min(
+                  1,
+                  (Date.parse(s.last_changed || s.last_updated) - start) /
+                    86400000,
+                ),
+              ),
+              Number(s.state),
+            ])
+            .filter((d) => Number.isFinite(d[0]));
+        }
+        this.$("exCharts").innerHTML = sets
+          .map(([title, a, la, b, lb]) => {
+            const lines = [data[this.ex[a]] || [], data[this.ex[b]] || []];
+            let lo = Infinity,
+              hi = -Infinity;
+            for (const line of lines)
+              for (const [, v] of line)
+                if (Number.isFinite(v)) {
+                  lo = Math.min(lo, v);
+                  hi = Math.max(hi, v);
+                }
+            if (lo === Infinity)
+              return `<div class="plot">${title}<p>Nessun dato registrato</p></div>`;
+            const pad = hi === lo ? 1 : (hi - lo) * 0.1;
+            hi += pad;
+            lo -= pad;
+            const chart = lines
+              .map((l, i) => {
+                let path = "",
+                  last = null;
+                for (const [x, v] of l) {
+                  const px = (x * 342 + 44).toFixed(2);
+                  if (last !== null) path += "H" + px;
+                  if (!Number.isFinite(v)) {
+                    last = null;
+                    continue;
+                  }
+                  const y = (8 + (92 * (hi - v)) / (hi - lo)).toFixed(2);
+                  path += (last === null ? "M" + px + " " : "V") + y;
+                  last = y;
+                }
+                if (last !== null) path += "H386";
+                return `<path d="${path}" fill="none" stroke="var(--${i ? "amber" : "sky"})" stroke-width="2" ${i ? 'stroke-dasharray="5 3"' : ""}/>`;
+              })
+              .join("");
+            return `<div class="plot"><b>${title}</b><div class="legend"><span style="color:var(--sky)">━ ${la}</span>${lb ? '<span style="color:var(--amber)">┅ ' + lb + "</span>" : ""}</div><svg viewBox="0 0 390 120" role="img" aria-label="${title}">${[0, 0.5, 1].map((t) => `<path d="M44 ${8 + 92 * t}H386" stroke="var(--line)"/><text x="39" text-anchor="end" y="${12 + 92 * t}" font-size="11" fill="var(--dim)">${this.fmt(hi - t * (hi - lo))}</text>`).join("")}${chart}${[0, 0.25, 0.5, 0.75, 1].map((t) => `<text x="${44 + 342 * t}" y="118" text-anchor="${t === 0 ? "start" : t === 1 ? "end" : "middle"}" font-size="11" fill="var(--dim)">${time(start + t * 86400000)}</text>`).join("")}</svg></div>`;
+          })
+          .join("");
+        note.textContent = "Ultime 24 ore · " + time(start) + " – " + time(end);
+      } catch {
+        if (this.exReq === token) {
+          note.textContent =
+            "Storico non disponibile. Verifica Recorder e permessi.";
+          this.$("exCharts").replaceChildren();
+        }
+      } finally {
+        if (this.exReq === token) {
+          this.exReq = null;
+          this.exLoaded = Date.now();
+        }
+      }
     }
     async loadHistory(force = false) {
       if (
@@ -431,6 +582,8 @@ ${ring("arc" + j, 44, 2)}
       if (!/^[a-z0-9_]+$/.test(c.prefix || "vmc"))
         throw Error("Usa il prefisso degli ID in minuscolo");
       this.cfg = c;
+      this.exReq = null;
+      this.exLoaded = 0;
       this.ex = null;
       this.map = {};
       this.sig = null;
@@ -502,9 +655,11 @@ ${fan(0, "Estrattore", "amber").replace('id="side0"', 'id="exSide"').replace('id
             `<div class="box"><small>${label}</small><b id="ex${k}"></b></div>`,
         )
         .join("")}</div></div>
+<div class="details"><div class="box"><small>Estrazione stimata</small><strong id="exFlow"></strong></div><div class="box"><small>Ricambi equivalenti</small><strong id="exAch"></strong></div></div>
+<small id="exHint"></small><p>Richiesta · <b id="exDemand"></b></p>
 <div class="line"><span id="exStatus"></span><button id="exBoost"></button></div>
 </div><div><div class="caps">Programma indipendente</div>
-<div class="quick">${["Monitor", "Manuale", "Orario", "Base", "Spenta"].map((m) => `<button data-exmode="${m}">${m}</button>`).join("")}</div>
+<div class="quick">${["Monitor", "Manuale", "Orario", "Base", "Automatica", "Umidità", "Temperatura", "ACH", "Intermittente", "Spenta"].map((m) => `<button data-exmode="${m}">${m}</button>`).join("")}</div>
 <div class="line"><label for="exManual">Livello manuale</label><output id="exVal"></output></div><input id="exManual" type="range" min="1" max="10" step="1">
 <div class="details">${[
         ["start", "Inizio"],
@@ -517,7 +672,48 @@ ${fan(0, "Estrattore", "amber").replace('id="side0"', 'id="exSide"').replace('id
             `<button data-exinfo="${k}"><small>${t}</small><b></b></button>`,
         )
         .join("")}</div>
-<small>Orario usa il livello base fuori fascia. Monitor lascia invariato il motore. Spenta richiede l’arresto.</small><div class="warn" id="exError" role="alert"></div></div></div></section>
+<small>Orario usa il livello base fuori fascia. Monitor lascia invariato il motore. Spenta richiede l’arresto.</small><div class="warn" id="exError" role="alert"></div></div></div>
+<p class="warn">Le soglie usano la sonda locale. La temperatura e l’umidità dell’aria di reintegro non sono misurate.</p>
+${[
+  [
+    "Regolazione e cicli",
+    [
+      ["volume", "Volume totale · m³"],
+      ["flow", "Portata nominale · m³/h"],
+      ["ach", "Obiettivo ACH"],
+      ["high", "Massimo automatico"],
+      ["temp", "Temperatura · °C"],
+      ["rh", "Umidità · %"],
+      ["run", "Accesa · min"],
+      ["pause", "Pausa · min"],
+    ],
+  ],
+  [
+    "Settimana · fascia attiva o base",
+    [
+      "Lunedì",
+      "Martedì",
+      "Mercoledì",
+      "Giovedì",
+      "Venerdì",
+      "Sabato",
+      "Domenica",
+    ].map((n, i) => ["day" + i, n]),
+  ],
+  [
+    "Taratura · m³/h",
+    Array.from({ length: 10 }, (_, i) => [
+      "q0_" + (i + 1),
+      "Livello " + (i + 1),
+    ]),
+  ],
+]
+  .map(
+    ([title, list]) =>
+      `<details class="fold"><summary>${title}</summary><div class="details">${list.map(([k, t]) => `<button data-exinfo="${k}"><small>${t}</small><b></b></button>`).join("")}</div></details>`,
+  )
+  .join("")}
+<details class="fold" id="exHistory"><summary>Storico · ultime 24 ore</summary><small id="exPeriod"></small><div id="exCharts"></div></details></section>
 <details id="missing" hidden><summary>Entità mancanti</summary><small id="missingList"></small></details>
 </main><footer aria-live="polite" id="status"></footer></ha-card>`;
       this.$ = (k) => root.getElementById(k);
@@ -574,6 +770,9 @@ ${fan(0, "Estrattore", "amber").replace('id="side0"', 'id="exSide"').replace('id
       exSl.onpointercancel = () => {
         this.exDrag = false;
         this.refresh();
+      };
+      this.$("exHistory").ontoggle = () => {
+        if (this.$("exHistory").open) this.exLoad(true);
       };
       this.$("reload").onclick = () => this.loadHistory(true);
       root.querySelectorAll("[data-mode]").forEach(
