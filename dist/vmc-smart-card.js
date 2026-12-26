@@ -58,24 +58,29 @@
       pair: "fan.vmc",
     },
     css =
-      ':host{display:block;container-type:inline-size;--ink:#f2f7ff;--dim:#a1b6ca;--mint:#4fe4cd;--sky:#74c6ff;--amber:#ffb77c;--line:#ffffff1a}\n*{box-sizing:border-box}\nha-card{display:block;background:radial-gradient(ellipse at 12% 9%,#193345,transparent 58%),linear-gradient(145deg,#111e30,#0b1421);color:var(--ink);border:1px solid #33475b;border-radius:22px;overflow:hidden;font:14px/1.35 var(--primary-font-family,system-ui);font-variant-numeric:tabular-nums;box-shadow:0 12px 30px #04132721}\nmain{padding:clamp(12px,4cqw,25px)}\nheader,.line,nav,.between{display:flex;align-items:center;justify-content:space-between;gap:8px}\nheader{margin-bottom:18px}\nh2{font-size:clamp(18px,4cqw,24px);font-weight:600;letter-spacing:-.4px;margin:2px 0}\nsmall,.caps{display:block;color:var(--dim);font-size:12px}\n.caps{font-size:10px;font-weight:650;letter-spacing:1.55px;text-transform:uppercase}\n.badge{color:var(--mint);background:#50e5cb10;padding:7px 10px;border-radius:20px;font-size:12px}\n.badge:before{content:"";display:inline-block;width:7px;height:7px;background:currentColor;border-radius:50%;margin-right:7px;box-shadow:0 0 9px currentColor}\nbutton,input,select{font:inherit;color:inherit;min-width:0;cursor:pointer}\nbutton,select{border:1px solid var(--line);border-radius:11px;background:#ffffff06;padding:10px 12px;min-height:42px}\nbutton:hover,select:hover{background:#ffffff12}\nbutton:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--sky)}\nbutton:disabled,select:disabled,input:disabled{opacity:.45;cursor:default}\nbutton[aria-pressed=true]{color:var(--mint);border-color:#4fe4cd66;background:#4fe4cd13}\nnav{background:#0003;padding:4px;border-radius:13px;gap:3px}\nnav button{flex:1;background:none;border:0;color:var(--dim);font-size:13px;padding:7px;min-height:34px}\nnav button[aria-pressed=true]{background:#304458;color:white}\n.system{position:relative;display:grid;grid-template-columns:30% 40% 30%;text-align:center;align-items:center;padding:20px 0 16px}\n.system svg{display:block;width:100%;overflow:visible}\n.side{color:var(--tone)}\n.side strong{font-size:clamp(17px,4cqw,24px);color:var(--ink)}\n.side .caps{color:inherit;letter-spacing:.8px;font-size:clamp(9px,2.1cqw,11px)}\n.side svg{width:72%;margin:7px auto}\n.center{position:relative}\n.center>div{position:absolute;inset:0;display:grid;align-content:center;justify-items:center}\n.center b{font-size:clamp(24px,8cqw,48px);font-weight:550;line-height:1.2;letter-spacing:-1.5px}\n.center small{font-size:clamp(10px,2.25cqw,13px)}\n.rotor,.stream{animation:spin var(--speed,3s) linear infinite;animation-play-state:paused;transform-origin:50% 50%}\n.stream{animation-name:air;stroke-dasharray:6 6}\n.running .rotor,.running .stream{animation-play-state:running}\n@keyframes spin{to{transform:rotate(360deg)}}@keyframes air{to{stroke-dashoffset:-24}}\n@media(prefers-reduced-motion:reduce){.rotor,.stream{animation:none}}\n.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}\n.box{padding:clamp(9px,3cqw,17px);border:1px solid var(--line);background:#ffffff05;border-radius:15px;min-width:0}\n.box b{font-size:clamp(19px,5.4cqw,29px);font-weight:500;letter-spacing:-.7px}\n.box .line{margin:8px 0}\n.box svg{width:clamp(38px,11cqw,58px);height:auto}\n.box small{font-size:11px}\n.meta{color:var(--dim);font-size:12px;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:15px 0}\n.ctrl{border-top:1px solid var(--line);padding-top:15px}\nselect{background:#203346;flex:1;font-weight:550;max-width:60%}\ninput{accent-color:var(--mint);width:100%;margin:12px 0;height:22px}\noutput{color:var(--mint);font-size:17px}\n.details{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}\n.details button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;overflow-wrap:anywhere}\n.details b{font-weight:550;margin-top:3px;font-size:16px}\nh3{font-size:14px;margin:18px 0 6px}\nfooter{padding:12px 5%;font-size:12px;background:#0002;border-top:1px solid var(--line);color:var(--dim)}\n.warn{color:var(--amber);font-size:12px}\n[hidden]{display:none!important}\n@container(max-width:365px){.box .line{flex-direction:column;align-items:start}.center .caps{font-size:8px}.duo{gap:6px}.duo button{padding:7px;font-size:12px}.system{grid-template-columns:29% 42% 29%}.side small{font-size:10px}.details{grid-template-columns:1fr}nav button{font-size:12px}.badge{font-size:10px}}\n',
+      ':host{display:block;container-type:inline-size;--ink:#f2f7ff;--dim:#a1b6ca;--mint:#4fe4cd;--sky:#74c6ff;--amber:#ffb77c;--line:#ffffff1a}\n*{box-sizing:border-box}\nha-card{display:block;background:radial-gradient(ellipse at 12% 9%,#193345,transparent 58%),linear-gradient(145deg,#111e30,#0b1421);color:var(--ink);border:1px solid #33475b;border-radius:22px;overflow:hidden;font:14px/1.35 var(--primary-font-family,system-ui);font-variant-numeric:tabular-nums;box-shadow:0 12px 30px #04132721}\nmain{padding:clamp(12px,4cqw,25px)}\nheader,.line,nav,.between{display:flex;align-items:center;justify-content:space-between;gap:8px}\nheader{margin-bottom:18px}\nh2{font-size:clamp(18px,4cqw,24px);font-weight:600;letter-spacing:-.4px;margin:2px 0}\nsmall,.caps{display:block;color:var(--dim);font-size:12px}\n.caps{font-size:10px;font-weight:650;letter-spacing:1.55px;text-transform:uppercase}\n.badge{color:var(--mint);background:#50e5cb10;padding:7px 10px;border-radius:20px;font-size:12px}\n.badge:before{content:"";display:inline-block;width:7px;height:7px;background:currentColor;border-radius:50%;margin-right:7px;box-shadow:0 0 9px currentColor}\nbutton,input,select{font:inherit;color:inherit;min-width:0;cursor:pointer}\nbutton,select{border:1px solid var(--line);border-radius:11px;background:#ffffff06;padding:10px 12px;min-height:42px}\nbutton:hover,select:hover{background:#ffffff12}\nbutton:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--sky)}\nbutton:disabled,select:disabled,input:disabled{opacity:.45;cursor:default}\nbutton[aria-pressed=true]{color:var(--mint);border-color:#4fe4cd66;background:#4fe4cd13}\nnav{background:#0003;padding:4px;border-radius:13px;gap:3px}\nnav button{flex:1;background:none;border:0;color:var(--dim);font-size:13px;padding:7px;min-height:34px}\nnav button[aria-pressed=true]{background:#304458;color:white}\n.system{position:relative;display:grid;grid-template-columns:30% 40% 30%;text-align:center;align-items:center;padding:20px 0 16px}\n.system svg{display:block;width:100%;overflow:visible}\n.side{color:var(--tone)}\n.side strong{font-size:clamp(17px,4cqw,24px);color:var(--ink)}\n.side .caps{color:inherit;letter-spacing:.8px;font-size:clamp(9px,2.1cqw,11px)}\n.side svg{width:72%;margin:7px auto}\n.center{position:relative}\n.center>div{position:absolute;inset:0;display:grid;align-content:center;justify-items:center}\n.center b{font-size:clamp(24px,8cqw,48px);font-weight:550;line-height:1.2;letter-spacing:-1.5px}\n.center small{font-size:clamp(10px,2.25cqw,13px)}\n.rotor,.stream{animation:spin var(--speed,3s) linear infinite;animation-play-state:paused;transform-origin:50% 50%}\n.stream{animation-name:air;stroke-dasharray:6 6}\n.running .rotor,.running .stream{animation-play-state:running}\n@keyframes spin{to{transform:rotate(360deg)}}@keyframes air{to{stroke-dashoffset:-24}}\n@media(prefers-reduced-motion:reduce){.rotor,.stream{animation:none}}\n.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}\n.box{padding:clamp(9px,3cqw,17px);border:1px solid var(--line);background:#ffffff05;border-radius:15px;min-width:0}\n.box b{font-size:clamp(19px,5.4cqw,29px);font-weight:500;letter-spacing:-.7px}\n.box .line{margin:8px 0}\n.box svg{width:clamp(38px,11cqw,58px);height:auto}\n.box small{font-size:11px}\n.meta{color:var(--dim);font-size:12px;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:15px 0}\n.ctrl{border-top:1px solid var(--line);padding-top:15px}\nselect{background:#203346;flex:1;font-weight:550;max-width:60%}\ninput{accent-color:var(--mint);width:100%;margin:12px 0;height:22px}\noutput{color:var(--mint);font-size:17px}\n.details{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}\n.details button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;overflow-wrap:anywhere}\n.details b{font-weight:550;margin-top:3px;font-size:16px}\nh3{font-size:14px;margin:18px 0 6px}\nfooter{padding:12px 5%;font-size:12px;background:#0002;border-top:1px solid var(--line);color:var(--dim)}\n.warn{color:var(--amber);font-size:12px}\n[hidden]{display:none!important}\n@container(max-width:365px){.box .line{flex-direction:column;align-items:start}.center .caps{font-size:8px}.duo{gap:6px}.duo button{padding:7px;font-size:12px}.system{grid-template-columns:29% 42% 29%}.side small{font-size:10px}.details{grid-template-columns:1fr}nav button{font-size:12px}.badge{font-size:10px}}\nha-card{--track:#ffffff18;--surface:#ffffff06;--focus:#2c455d}\nha-card.light{--ink:#172e43;--dim:#4c6579;--mint:#007d6c;--sky:#096eac;--amber:#ac4917;--line:#153e5e25;--surface:#ffffffac;--track:#1a46621a;--focus:#225373;background:linear-gradient(135deg,#e9f4f9,#f9fbfe);border-color:#cddce8;box-shadow:0 6px 24px #172e4315}\n.light select{background:white}\n.light .box,.light button:not([aria-pressed=true]){background:var(--surface)}\n.light nav,.light footer{background:#21435f0d}\n.light .side svg{color:var(--tone)}\n.light .side:first-child svg{color:#50baff}\n.light .side:last-child svg{color:#ffa065}\n.light nav button:not([aria-pressed=true]){background:transparent}\n.light nav button[aria-pressed=true]{color:white}\n.light .box text{fill:var(--ink)}\nbutton[aria-pressed=true]:not(nav button){background:color-mix(in srgb,var(--mint) 12%,transparent);border-color:var(--mint)}\nnav button[aria-pressed=true]{background:var(--focus)}\nheader{margin-bottom:13px}\n.side svg{width:63%;max-width:165px}\n.side{position:relative}\n.level{font-weight:600;font-size:12px;letter-spacing:.3px;margin:3px 0}\n.side strong{font-size:clamp(17px,3cqw,22px)}\n.center{max-width:265px;margin:auto;width:100%}\n.center b{font-size:clamp(23px,7cqw,49px)}\n.center small{font-size:clamp(10px,2.25cqw,14px)}\n.center #target{color:var(--amber)}\n.center svg{overflow:visible}\n.system{padding:16px 0}\n.dust{opacity:0;filter:drop-shadow(0 0 2px currentColor)}\n.running .dust{animation:drift calc(var(--speed)*.65) linear infinite}\n@keyframes drift{0%{opacity:0;transform:translateX(0)}22%,74%{opacity:1}100%{opacity:0;transform:translateX(48px)}}\n@media(prefers-reduced-motion:reduce){.running .dust{animation:none}}\n.quick,.delta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}\n.quick{margin:10px 0 16px}\n.quick button{padding:6px;font-size:13px}\n.delta{padding:12px 0;margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;text-align:center}\n.delta>div+div{border-left:1px solid var(--line)}\n.delta b{font-size:clamp(13px,3.8cqw,18px);font-weight:550}\n.delta small{font-size:11px}\n.ctrl{min-width:0}\n.ctrl .caps{margin-top:4px}\n#charts{display:grid;gap:12px;margin:14px 0}\n.plot{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--surface);min-width:0}\n.plot svg{display:block;width:100%;margin:12px 0 4px;overflow:visible}\n.plot .between{font-size:11px;color:var(--dim)}\n.legend{display:flex;gap:14px;font-size:12px;margin-top:6px}\n#tab3{padding-top:10px}\n#tab3 button{min-height:32px;font-size:12px;padding:4px 10px}\n@container(min-width:740px){\n #tab0{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(14px,2cqw,32px);align-items:center}\n .ctrl{border:0;padding:0}\n .plant{padding-right:clamp(14px,2cqw,32px);border-right:1px solid var(--line)}\n .center b{font-size:clamp(29px,3.6cqw,50px)}\n .center small{font-size:13px}\n .system{padding:18px 0}\n .meta{margin-bottom:0}\n #charts{grid-template-columns:1fr 1fr}\n .details{grid-template-columns:repeat(4,1fr)}\n .box b{font-size:clamp(21px,2.3cqw,30px)}\n .box svg{width:clamp(42px,5cqw,59px)}\n nav{max-width:610px}\n #tab1,#tab2{padding-top:8px}\n}\n@container(max-width:440px){nav button{font-size:11px;padding:5px 2px}.quick button{font-size:12px;padding:4px}.caps{letter-spacing:.8px}.delta small{font-size:10px}.level{font-size:11px}.box b{font-size:18px}.box svg{width:40px}}\n@container(max-width:360px){nav{display:grid;grid-template-columns:1fr 1fr}.side .caps{font-size:8px}.center small{font-size:9px}.quick button{font-size:11px}}\n.ctrl{margin-top:16px}\n#context{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--dim);margin-bottom:13px}\n#context b{color:var(--ink);font-weight:550}\n@container(min-width:740px){\n .ctrl{margin-top:0}\n #context{margin-bottom:20px;padding:12px 0;border-bottom:1px solid var(--line)}\n .delta{margin-top:20px;padding:20px 0}\n .meta{gap:10px;display:grid;grid-template-columns:1fr 1fr}\n .meta span{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}\n .meta strong{display:block;color:var(--ink);font-size:20px;font-weight:500;margin-top:8px}\n .box .line{margin:18px 0}\n .box small{font-size:12px;line-height:1.6}\n}\n',
     tag = "vmc-smart-card";
   const svg = (body) =>
     `<svg viewBox="0 0 100 100" aria-hidden="true">${body}</svg>`;
   const ring = (id, r = 44, w = 5) =>
-    `<circle cx="50" cy="50" r="${r}" stroke="#ffffff14" stroke-width="${w}" fill="none"/><circle id="${id}" cx="50" cy="50" r="${r}" pathLength="100" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="0 100" transform="rotate(-90 50 50)"/>`;
+    `<circle cx="50" cy="50" r="${r}" stroke="var(--track)" stroke-width="${w}" fill="none"/><circle id="${id}" cx="50" cy="50" r="${r}" pathLength="100" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="0 100" transform="rotate(-90 50 50)"/>`;
   const fan = (j, label, tone) =>
     `<div class="side" id="side${j}" style="--tone:var(--${tone})"><span class="caps">${label}</span>${svg(`
-<g stroke="currentColor" fill="none" stroke-width="1.8" opacity=".8">${[-6, 0, 6].map((y) => `<path class="stream" d="M${j ? 95 : -30} ${50 + y}h34"/>`).join("")}<path d="M${j ? 123 : -2} 45l6 5-6 5"/></g>
-<circle cx="50" cy="50" r="44" fill="#101e2c" stroke="#ffffff20"/>
-${ring("arc" + j, 44, 2.4)}
-<g class="rotor" style="animation-direction:${j ? "normal" : "reverse"}">${Array.from({ length: 6 }, (_, i) => `<path transform="rotate(${60 * i} 50 50)" fill="currentColor" d="M47 46 Q28 30 47 17 Q59 10 69 21 Q51 22 54 44Z"/>`).join("")}</g>
-<circle cx="50" cy="50" r="8" fill="#102130" stroke="currentColor" stroke-width="3"/>`)}<strong id="q${j}"></strong><small>m³/h stimati</small></div>`;
+<defs>
+<linearGradient id="metal${j}" x2="0.8" y2="1"><stop stop-color="#f6fdff"/><stop offset=".25" stop-color="#819aaa"/><stop offset=".52" stop-color="#293b4e"/><stop offset=".85" stop-color="#a9becb"/><stop offset="1" stop-color="#354451"/></linearGradient>
+<linearGradient id="fin${j}" x1=".2" y1=".1" x2=".8" y2=".85"><stop stop-color="#edfaff"/><stop offset=".22" stop-color="currentColor"/><stop offset=".7" stop-color="${j ? "#226ea9" : "#ab552b"}"/><stop offset="1" stop-color="#132338"/></linearGradient>
+<radialGradient id="hub${j}" cx=".34" cy=".2" r=".8"><stop stop-color="white"/><stop offset=".45" stop-color="#8ba1b3"/><stop offset="1" stop-color="#253849"/></radialGradient></defs>
+<g transform="translate(${j ? 94 : -42},50)">${[-9, 0, 9].map((y, i) => `<g transform="translate(0,${y})"><path d="M0 0h48" stroke="currentColor" opacity=".18"/>${[0, 1, 2].map((a) => `<circle class="dust" r="${i === 1 ? 1.55 : 1.1}" fill="currentColor" style="animation-delay:-${a * 0.52 + i * 0.18}s"/>`).join("")}</g>`).join("")}</g>
+<circle cx="50" cy="50" r="44" fill="#08101d"/>
+<circle cx="50" cy="50" r="40" fill="none" stroke="url(#metal${j})" stroke-width="3"/>
+${ring("arc" + j, 44, 2)}
+<g class="rotor" style="animation-direction:${j ? "normal" : "reverse"}">${Array.from({ length: 7 }, (_, i) => `<g transform="rotate(${(360 * i) / 7} 50 50)"><path d="M45 43 Q30 23 48 14 Q58 11 67 18 Q51 22 54 43Z" fill="url(#fin${j})"/><path d="M46 42 Q30 22 49 14 Q58 12 66 18" stroke="#fff" opacity=".46" stroke-width=".65" fill="none"/><path d="M49 40 Q39 21 63 18 Q45 24 52 41" fill="#fff" opacity=".16"/></g>`).join("")}</g>
+<circle cx="50" cy="50" r="11" fill="url(#hub${j})" stroke="#122330" stroke-width="2"/><circle cx="50" cy="50" r="5" fill="#192a3a"/><circle cx="50" cy="50" r="2" fill="currentColor"/>`)}<div class="level" id="level${j}"></div><strong id="q${j}"></strong><small>m³/h stimati</small></div>`;
   const climate = (j, title) =>
     `<div class="box"><div class="caps">${title}</div><div class="line"><b id="t${j}"></b>${svg(ring("hum" + j, 43, 9) + `<text x="50" y="58" text-anchor="middle" fill="#f3f8ff" font-size="26" id="h${j}"></text>`)}</div><small id="a${j}"></small><small id="d${j}"></small></div>`;
   const group = (title, list) =>
     `<h3>${title}</h3><div class="details">${list.map(([k, label]) => `<button data-info="${k}"><small>${label}</small><b id="info-${k}"></b></button>`).join("")}</div>`;
-  const tabs = ["Impianto", "Regolazione", "Taratura"];
+  const tabs = ["Impianto", "Regolazione", "Taratura", "Storico"];
   const modeList = [
     "Monitor",
     "Manuale",
@@ -106,7 +111,155 @@ ${ring("arc" + j, 44, 2.4)}
     getGridOptions() {
       return { columns: 12, rows: "auto", min_columns: 6 };
     }
+    connectedCallback() {
+      this.clock();
+      clearInterval(this.clockId);
+      this.clockId = setInterval(() => this.clock(), 1000);
+      if (this.tab === 3) this.loadHistory();
+    }
+    disconnectedCallback() {
+      clearInterval(this.clockId);
+      this.req = null;
+    }
+    clock() {
+      if (!this.h || !this.$) return;
+      const active = this.state("boost") === "on",
+        end = Number(
+          this.h.states[this.map.boost]?.attributes?.boost_end_epoch,
+        );
+      let sec = Math.max(0, Math.ceil(end - Date.now() / 1000));
+      const label = active
+        ? end
+          ? "Boost · " +
+            Math.floor(sec / 60) +
+            ":" +
+            String(sec % 60).padStart(2, "0")
+          : "Boost attivo"
+        : "Boost · 15 min";
+      if (this.$("boost").textContent !== label)
+        this.$("boost").textContent = label;
+      if (
+        this.tab === 3 &&
+        Date.now() - (this.loaded || 0) > 300000 &&
+        !document.hidden
+      )
+        this.loadHistory();
+    }
+    async loadHistory(force = false) {
+      if (
+        !this.h ||
+        !this.$ ||
+        this.req ||
+        (!force && Date.now() - (this.loaded || 0) < 300000)
+      )
+        return;
+      const token = (this.req = {}),
+        end = Date.now(),
+        start = end - 86400000;
+      const sets = [
+        ["Ricambi · ACH", "changes", "Stimati", "ach", "Obiettivo"],
+        ["Portate · m³/h", "q1", "Immissione", "q0", "Estrazione"],
+        ["Temperatura · °C", "t1", "Esterno", "t0", "Interno"],
+        ["Umidità relativa · %", "h1", "Esterno", "h0", "Interno"],
+        ["Umidità assoluta · g/m³", "a1", "Esterno", "a0", "Interno"],
+        ["Dispersione · W", "power", "Stimata"],
+      ];
+      const keys = sets
+        .flatMap((s) => [s[1], s[3]])
+        .filter((k) => k && this.h.states[this.map[k]]);
+      const note = this.$("period");
+      note.textContent = "Caricamento…";
+      try {
+        if (!keys.length) throw Error();
+        const query = new URLSearchParams({
+          filter_entity_id: keys.map((k) => this.map[k]).join(","),
+          end_time: new Date(end).toISOString(),
+          minimal_response: "1",
+          no_attributes: "1",
+          significant_changes_only: "0",
+        });
+        const rows = await this.h.callApi(
+          "GET",
+          "history/period/" + new Date(start).toISOString() + "?" + query,
+        );
+        if (this.req !== token) return;
+        const time = (x) =>
+          new Date(x).toLocaleTimeString("it-IT", {
+            hour: "2-digit",
+            minute: "2-digit",
+          });
+        const data = {};
+        for (const series of rows) {
+          if (!series.length) continue;
+          data[series[0].entity_id] = series
+            .map((s) => [
+              Math.max(
+                0,
+                Math.min(
+                  1,
+                  (Date.parse(s.last_changed || s.last_updated) - start) /
+                    86400000,
+                ),
+              ),
+              Number(s.state),
+            ])
+            .filter((d) => Number.isFinite(d[0]));
+        }
+        this.$("charts").innerHTML = sets
+          .map(([title, a, la, b, lb]) => {
+            const lines = [data[this.map[a]] || [], data[this.map[b]] || []];
+            let lo = Infinity,
+              hi = -Infinity;
+            for (const line of lines)
+              for (const [, v] of line)
+                if (Number.isFinite(v)) {
+                  lo = Math.min(lo, v);
+                  hi = Math.max(hi, v);
+                }
+            if (lo === Infinity)
+              return `<div class="plot">${title}<p>Nessun dato registrato</p></div>`;
+            const pad = hi === lo ? 1 : (hi - lo) * 0.1;
+            hi += pad;
+            lo -= pad;
+            const chart = lines
+              .map((l, i) => {
+                let path = "",
+                  last = null;
+                for (const [x, v] of l) {
+                  const px = (x * 342 + 44).toFixed(2);
+                  if (last !== null) path += "H" + px;
+                  if (!Number.isFinite(v)) {
+                    last = null;
+                    continue;
+                  }
+                  const y = (8 + (92 * (hi - v)) / (hi - lo)).toFixed(2);
+                  path += (last === null ? "M" + px + " " : "V") + y;
+                  last = y;
+                }
+                if (last !== null) path += "H386";
+                return `<path d="${path}" fill="none" stroke="var(--${i ? "amber" : "sky"})" stroke-width="2" ${i ? 'stroke-dasharray="5 3"' : ""}/>`;
+              })
+              .join("");
+            return `<div class="plot"><b>${title}</b><div class="legend"><span style="color:var(--sky)">━ ${la}</span>${lb ? '<span style="color:var(--amber)">┅ ' + lb + "</span>" : ""}</div><svg viewBox="0 0 390 120" role="img" aria-label="${title}">${[0, 0.5, 1].map((t) => `<path d="M44 ${8 + 92 * t}H386" stroke="var(--line)"/><text x="39" text-anchor="end" y="${12 + 92 * t}" font-size="11" fill="var(--dim)">${this.fmt(hi - t * (hi - lo))}</text>`).join("")}${chart}${[0, 0.25, 0.5, 0.75, 1].map((t) => `<text x="${44 + 342 * t}" y="118" text-anchor="${t === 0 ? "start" : t === 1 ? "end" : "middle"}" font-size="11" fill="var(--dim)">${time(start + t * 86400000)}</text>`).join("")}</svg></div>`;
+          })
+          .join("");
+        note.textContent = "Ultime 24 ore · " + time(start) + " – " + time(end);
+      } catch {
+        if (this.req === token) {
+          note.textContent =
+            "Storico non disponibile. Verifica Recorder e permessi.";
+          this.$("charts").replaceChildren();
+        }
+      } finally {
+        if (this.req === token) {
+          this.req = null;
+          this.loaded = Date.now();
+        }
+      }
+    }
     setConfig(c) {
+      this.req = null;
+      this.loaded = 0;
       if (!/^[a-z0-9_]+$/.test(c.prefix || "vmc"))
         throw Error("Usa il prefisso degli ID in minuscolo");
       this.cfg = c;
@@ -124,13 +277,14 @@ ${ring("arc" + j, 44, 2.4)}
       root.innerHTML = `<style>${css}</style><ha-card><main><header><div><div class="caps">VMC SMART &nbsp; / &nbsp; CLIMA</div><h2 id="title"></h2></div><div class="badge" id="badge"></div></header>
 <nav>${tabs.map((t, i) => `<button data-tab="${i}">${t}</button>`).join("")}</nav>
 <div class="warn" role="alert" id="err"></div>
-<section id="tab0"><div class="system">${fan(1, "Immissione", "sky")}<div class="center">${svg(ring("achArc", 45, 4))}<div><span class="caps">ACH</span><b id="changes"></b><small id="target"></small></div></div>${fan(0, "Estrazione", "amber")}</div>
-<div class="duo">${climate(1, "Esterno")}${climate(0, "Interno")}</div>
-<div class="meta"><span id="power"></span><span id="energy"></span></div>
-<div class="ctrl"><label class="line">Programma<select id="mode">${modeList.map((m) => `<option>${m}</option>`).join("")}</select></label>
-<div id="setpoint"><label class="between" style="margin-top:12px" for="slider"><span id="label"></span><output id="out"></output></label><input id="slider" type="range"></div>
+<section id="tab0"><div class="plant"><div class="system">${fan(1, "Immissione", "sky")}<div class="center">${svg(ring("achArc", 44, 4) + '<g id="marker"><path d="M50 40m0 -39v10" stroke="var(--amber)" stroke-width="2.6" stroke-linecap="round"/><circle cx="50" cy="6" r="2" fill="var(--amber)"/></g>')}<div><span class="caps">ACH stimati</span><b id="changes"></b><small id="target"></small></div></div>${fan(0, "Estrazione", "amber")}</div>
+<div class="commands"><label class="line">Programma<select id="mode">${modeList.map((m) => `<option>${m}</option>`).join("")}</select></label>
+<div class="quick">${modeList.map((m) => `<button data-mode="${m}">${m}</button>`).join("")}</div><div id="setpoint"><label class="between" style="margin-top:12px" for="slider"><span id="label"></span><output id="out"></output></label><input id="slider" type="range"></div>
 <div class="duo" style="margin-top:10px"><button id="boost">Boost · 15 min</button><button id="cool">Free cooling</button></div></div>
-</section>
+</div><div class="ctrl"><div id="context"><span>Stagione · <b id="seasonText"></b></span><span>Richiesta · <b id="requestText"></b></span></div><div class="duo">${climate(1, "Esterno")}${climate(0, "Interno")}</div>
+<div class="delta">${["Δ T · °C", "Δ UR · punti", "Δ Ass. · g/m³"].map((x, i) => `<div><small>${x}</small><b id="delta${i}"></b></div>`).join("")}</div><small style="margin-top:5px;text-align:center">Interno meno esterno</small>
+<div class="meta"><span>Dispersione · <strong id="power"></strong></span><span>Oggi · <strong id="energy"></strong></span></div>
+</div></section>
 <section id="tab1">${group("Programmazione", [
         ["start", "Inizio"],
         ["end", "Fine"],
@@ -164,7 +318,7 @@ ${ring("arc" + j, 44, 2.4)}
           [`q0_${i + 1}`, `Estrazione ${i + 1}`],
         ]).flat(),
       )}</section>
-<details id="missing" hidden><summary>Entità mancanti</summary><small id="missingList"></small></details>
+<section id="tab3"><div class="between"><small id="period"></small><button id="reload">Aggiorna</button></div><div id="charts"></div></section><details id="missing" hidden><summary>Entità mancanti</summary><small id="missingList"></small></details>
 </main><footer aria-live="polite" id="status"></footer></ha-card>`;
       this.$ = (k) => root.getElementById(k);
       this.$("title").textContent = c.title || "Ventilazione";
@@ -188,6 +342,14 @@ ${ring("arc" + j, 44, 2.4)}
                 }),
               )),
         );
+      this.$("reload").onclick = () => this.loadHistory(true);
+      root.querySelectorAll("[data-mode]").forEach(
+        (b) =>
+          (b.onclick = () => {
+            if (this.state("mode") !== b.dataset.mode)
+              this.send("mode", b.dataset.mode);
+          }),
+      );
       this.$("mode").onchange = (e) => this.send("mode", e.target.value);
       for (let k of ["boost", "cool"])
         this.$(k).onclick = () => this.send(k, this.state(k) !== "on");
@@ -209,6 +371,7 @@ ${ring("arc" + j, 44, 2.4)}
     }
     set hass(h) {
       this.h = h;
+      this.applyTheme();
       if (!this.map) return;
       const sig = Object.values(this.map).map((id) => h.states[id]);
       if (this.sig && sig.every((s, i) => s === this.sig[i])) return;
@@ -275,8 +438,21 @@ ${ring("arc" + j, 44, 2.4)}
         this.refresh();
       }
     }
+    applyTheme() {
+      if (!this.cfg) return;
+      const dark =
+        this.cfg.theme === "dark" ||
+        (!["light", "dark"].includes(this.cfg.theme) &&
+          (this.h?.themes?.darkMode ??
+            matchMedia("(prefers-color-scheme: dark)").matches));
+      this.shadowRoot
+        .querySelector("ha-card")
+        ?.classList.toggle("light", !dark);
+    }
     refresh() {
       if (!this.h || !this.$) return;
+      this.applyTheme();
+      this.clock();
       const $ = this.$,
         text = (k, v) => ($(k).textContent = v),
         n = (k) => this.num(k),
@@ -321,6 +497,8 @@ ${ring("arc" + j, 44, 2.4)}
         $(k).style.color = color;
       };
       for (let j of [0, 1]) {
+        const level = this.h.states[this.map["q" + j]]?.attributes?.fan_level;
+        text("level" + j, Number.isInteger(level) ? level + " / 10" : "— / 10");
         const q = n("q" + j),
           r = q / Math.max(1, n("flow") || q || 1),
           h = n("h" + j),
@@ -343,15 +521,42 @@ ${ring("arc" + j, 44, 2.4)}
         text("d" + j, "Rugiada · " + f("d" + j) + " °C");
       }
       let ratio = n("ach") ? n("changes") / n("ach") : 0;
+      const scale =
+        Math.max(n("flow") / (n("volume") || 1), n("changes"), n("ach"), 1) *
+        1.1;
+      $("marker").style.display = n("ach") === null ? "none" : "";
+      $("marker").setAttribute(
+        "transform",
+        "rotate(" + (360 * n("ach")) / scale + " 50 50)",
+      );
+      this.shadowRoot.querySelectorAll("[data-mode]").forEach((b) => {
+        b.disabled = !ok || !!this.busy;
+        b.setAttribute("aria-pressed", String(mode === b.dataset.mode));
+      });
+      ["t", "h", "a"].forEach((k, i) => {
+        const a = n(k + 0),
+          b = n(k + 1);
+        text(
+          "delta" + i,
+          a === null || b === null
+            ? "—"
+            : (a > b ? "+" : "") + this.fmt(a - b, i === 2 ? 2 : 1),
+        );
+      });
       arc(
         "achArc",
-        ratio,
-        mode === "ACH" && ratio < 1 ? "var(--amber)" : "var(--mint)",
+        n("changes") / scale,
+        mode === "ACH" && ratio < 1 ? "#ff7585" : "var(--mint)",
       );
       text("changes", f("changes", 2));
       text("target", "Obiettivo " + f("ach"));
-      text("power", "Dispersione · " + f("power", 0) + " W");
-      text("energy", "Oggi · " + f("energy", 2) + " kWh");
+      text(
+        "seasonText",
+        this.good("season_now") ? this.state("season_now") : "—",
+      );
+      text("requestText", this.good("climate") ? this.state("climate") : "—");
+      text("power", f("power", 0) + " W");
+      text("energy", f("energy", 2) + " kWh");
       $("mode").value = mode;
       $("mode").disabled = !ok || !!this.busy;
       for (let k of ["boost", "cool"]) {
@@ -414,7 +619,7 @@ ${ring("arc" + j, 44, 2.4)}
         this.attachShadow({ mode: "open" });
         this.shadowRoot.innerHTML = `<style>label{display:block;margin:14px 0}input[type=text]{box-sizing:border-box;width:100%;padding:12px;background:var(--secondary-background-color);color:var(--primary-text-color);border:1px solid var(--divider-color);border-radius:8px}</style>
  <label>Titolo<input type="text" id="title" placeholder="Ventilazione"></label><label>Prefisso entità<input type="text" id="prefix" pattern="[a-z0-9_]+" required></label>
- <small>Per select.zona_programma usa zona.</small><label><input id="animate" type="checkbox"> Anima ventole e flussi</label>`;
+ <small>Per select.zona_programma usa zona.</small><label>Tema <select id="theme"><option value="auto">Automatico</option><option value="dark">Scuro</option><option value="light">Chiaro</option></select></label><label><input id="animate" type="checkbox"> Anima ventole e flussi</label>`;
         this.shadowRoot.addEventListener("change", (e) => {
           let el = e.target;
           if (!el.reportValidity()) return;
@@ -433,6 +638,7 @@ ${ring("arc" + j, 44, 2.4)}
       }
       setConfig(c) {
         this.cfg = c;
+        this.shadowRoot.getElementById("theme").value = c.theme || "auto";
         this.shadowRoot.getElementById("title").value = c.title || "";
         this.shadowRoot.getElementById("prefix").value = c.prefix || "vmc";
         this.shadowRoot.getElementById("animate").checked = c.animate !== false;

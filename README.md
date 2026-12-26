@@ -1,6 +1,6 @@
 # VMC Smart Card
 
-Scheda Lovelace per [VMC Smart](https://github.com/post43/ha-vmc-smart) 3.0.0. Interfaccia in italiano, senza librerie esterne. I dati sono letti dalle entità di Home Assistant.
+Scheda Lovelace per [VMC Smart](https://github.com/post43/ha-vmc-smart) 3.0.2. Interfaccia in italiano, senza librerie esterne. I dati sono letti dalle entità di Home Assistant.
 
 ## Installazione con HACS
 
@@ -43,3 +43,15 @@ entities:
 - Monitor lascia le ventole nello stato attuale. Per arrestarle seleziona Spenta e verifica entrambe le unità. In caso di problemi usa i comandi locali.
 
 Per installazione manuale copia dist/vmc-smart-card.js in /config/www/ e registra /local/vmc-smart-card.js come modulo JavaScript al posto della risorsa HACS.
+
+## Versione 1.1.0
+
+Aggiorna prima VMC Smart a 3.0.2 e riavvia Home Assistant. Con le versioni precedenti i livelli e il tempo residuo non sono disponibili. Non servono nuove associazioni. Aggiorna poi la scheda da HACS e ricarica il browser.
+
+La disposizione orizzontale si attiva da 740 px di larghezza assegnata alla scheda. Per una plancia dedicata usa la vista Pannello con una sola scheda. In una vista Sezioni allarga la sezione e abilita la larghezza completa della scheda. Sotto i 740 px la disposizione è verticale. Scegli il tema nell'editor oppure usa theme con valore auto, dark o light. Automatico segue Home Assistant e, in assenza di indicazioni, il browser.
+
+- Il livello mostrato è quello del regolatore associato. A motore fermo viene indicato 0. Un trattino indica un dato assente. Le pale con sfumature e particelle sono disegnate in SVG.
+- La corona rappresenta la stima ACH, la tacca arancione indica il valore richiesto. Scala comune adattiva alla portata nominale, alla stima e al valore richiesto.
+- I differenziali sono interno meno esterno. Δ UR è in punti percentuali, Δ Ass. in g/m³.
+- I pulsanti rapidi selezionano gli stessi programmi del menu. Il conto alla rovescia di Boost legge la scadenza del controller e usa l'orologio del dispositivo su cui si visualizza la scheda.
+- Storico carica su richiesta le ultime 24 ore da Home Assistant, con dati di Recorder. Aggiornamento ogni cinque minuti mentre lo storico è aperto. Orari nel fuso del browser. I grafici possono avere intervalli senza dati. Nessun servizio esterno.
