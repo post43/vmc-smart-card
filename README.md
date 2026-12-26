@@ -55,3 +55,7 @@ La disposizione orizzontale si attiva da 740 px di larghezza assegnata alla sche
 - I differenziali sono interno meno esterno. Δ UR è in punti percentuali, Δ Ass. in g/m³.
 - I pulsanti rapidi selezionano gli stessi programmi del menu. Il conto alla rovescia di Boost legge la scadenza del controller e usa l'orologio del dispositivo su cui si visualizza la scheda.
 - Storico carica su richiesta le ultime 24 ore da Home Assistant, con dati di Recorder. Aggiornamento ogni cinque minuti mentre lo storico è aperto. Orari nel fuso del browser. I grafici possono avere intervalli senza dati. Nessun servizio esterno.
+
+## 1.2.0 · Zona di estrazione
+
+Con VMC Smart 3.1.0 puoi aggiungere un estrattore indipendente dalla pagina Dispositivi e servizi. La scheda del doppio flusso rileva un solo estrattore con identificativi standard e mostra una scheda aggiuntiva con il nome del dispositivo. Per più estrattori scegli il prefisso dall’editor grafico o tramite extract_prefix nel YAML. Per esempio, per select.zona_b_programma usa zona_b. Il nome visualizzato può essere sostituito con extract_title. Orario usa il livello base fuori fascia. Le quattro viste originali restano relative al doppio flusso.
