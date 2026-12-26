@@ -58,7 +58,7 @@
       pair: "fan.vmc",
     },
     css =
-      ':host{display:block;container-type:inline-size;--ink:#f2f7ff;--dim:#a1b6ca;--mint:#4fe4cd;--sky:#74c6ff;--amber:#ffb77c;--line:#ffffff1a}\n*{box-sizing:border-box}\nha-card{display:block;background:radial-gradient(ellipse at 12% 9%,#193345,transparent 58%),linear-gradient(145deg,#111e30,#0b1421);color:var(--ink);border:1px solid #33475b;border-radius:22px;overflow:hidden;font:14px/1.35 var(--primary-font-family,system-ui);font-variant-numeric:tabular-nums;box-shadow:0 12px 30px #04132721}\nmain{padding:clamp(12px,4cqw,25px)}\nheader,.line,nav,.between{display:flex;align-items:center;justify-content:space-between;gap:8px}\nheader{margin-bottom:18px}\nh2{font-size:clamp(18px,4cqw,24px);font-weight:600;letter-spacing:-.4px;margin:2px 0}\nsmall,.caps{display:block;color:var(--dim);font-size:12px}\n.caps{font-size:10px;font-weight:650;letter-spacing:1.55px;text-transform:uppercase}\n.badge{color:var(--mint);background:#50e5cb10;padding:7px 10px;border-radius:20px;font-size:12px}\n.badge:before{content:"";display:inline-block;width:7px;height:7px;background:currentColor;border-radius:50%;margin-right:7px;box-shadow:0 0 9px currentColor}\nbutton,input,select{font:inherit;color:inherit;min-width:0;cursor:pointer}\nbutton,select{border:1px solid var(--line);border-radius:11px;background:#ffffff06;padding:10px 12px;min-height:42px}\nbutton:hover,select:hover{background:#ffffff12}\nbutton:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--sky)}\nbutton:disabled,select:disabled,input:disabled{opacity:.45;cursor:default}\nbutton[aria-pressed=true]{color:var(--mint);border-color:#4fe4cd66;background:#4fe4cd13}\nnav{background:#0003;padding:4px;border-radius:13px;gap:3px}\nnav button{flex:1;background:none;border:0;color:var(--dim);font-size:13px;padding:7px;min-height:34px}\nnav button[aria-pressed=true]{background:#304458;color:white}\n.system{position:relative;display:grid;grid-template-columns:30% 40% 30%;text-align:center;align-items:center;padding:20px 0 16px}\n.system svg{display:block;width:100%;overflow:visible}\n.side{color:var(--tone)}\n.side strong{font-size:clamp(17px,4cqw,24px);color:var(--ink)}\n.side .caps{color:inherit;letter-spacing:.8px;font-size:clamp(9px,2.1cqw,11px)}\n.side svg{width:72%;margin:7px auto}\n.center{position:relative}\n.center>div{position:absolute;inset:0;display:grid;align-content:center;justify-items:center}\n.center b{font-size:clamp(24px,8cqw,48px);font-weight:550;line-height:1.2;letter-spacing:-1.5px}\n.center small{font-size:clamp(10px,2.25cqw,13px)}\n.rotor,.stream{animation:spin var(--speed,3s) linear infinite;animation-play-state:paused;transform-origin:50% 50%}\n.stream{animation-name:air;stroke-dasharray:6 6}\n.running .rotor,.running .stream{animation-play-state:running}\n@keyframes spin{to{transform:rotate(360deg)}}@keyframes air{to{stroke-dashoffset:-24}}\n@media(prefers-reduced-motion:reduce){.rotor,.stream{animation:none}}\n.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}\n.box{padding:clamp(9px,3cqw,17px);border:1px solid var(--line);background:#ffffff05;border-radius:15px;min-width:0}\n.box b{font-size:clamp(19px,5.4cqw,29px);font-weight:500;letter-spacing:-.7px}\n.box .line{margin:8px 0}\n.box svg{width:clamp(38px,11cqw,58px);height:auto}\n.box small{font-size:11px}\n.meta{color:var(--dim);font-size:12px;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:15px 0}\n.ctrl{border-top:1px solid var(--line);padding-top:15px}\nselect{background:#203346;flex:1;font-weight:550;max-width:60%}\ninput{accent-color:var(--mint);width:100%;margin:12px 0;height:22px}\noutput{color:var(--mint);font-size:17px}\n.details{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}\n.details button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;overflow-wrap:anywhere}\n.details b{font-weight:550;margin-top:3px;font-size:16px}\nh3{font-size:14px;margin:18px 0 6px}\nfooter{padding:12px 5%;font-size:12px;background:#0002;border-top:1px solid var(--line);color:var(--dim)}\n.warn{color:var(--amber);font-size:12px}\n[hidden]{display:none!important}\n@container(max-width:365px){.box .line{flex-direction:column;align-items:start}.center .caps{font-size:8px}.duo{gap:6px}.duo button{padding:7px;font-size:12px}.system{grid-template-columns:29% 42% 29%}.side small{font-size:10px}.details{grid-template-columns:1fr}nav button{font-size:12px}.badge{font-size:10px}}\nha-card{--track:#ffffff18;--surface:#ffffff06;--focus:#2c455d}\nha-card.light{--ink:#172e43;--dim:#4c6579;--mint:#007d6c;--sky:#096eac;--amber:#ac4917;--line:#153e5e25;--surface:#ffffffac;--track:#1a46621a;--focus:#225373;background:linear-gradient(135deg,#e9f4f9,#f9fbfe);border-color:#cddce8;box-shadow:0 6px 24px #172e4315}\n.light select{background:white}\n.light .box,.light button:not([aria-pressed=true]){background:var(--surface)}\n.light nav,.light footer{background:#21435f0d}\n.light .side svg{color:var(--tone)}\n.light .side:first-child svg{color:#50baff}\n.light .side:last-child svg{color:#ffa065}\n.light nav button:not([aria-pressed=true]){background:transparent}\n.light nav button[aria-pressed=true]{color:white}\n.light .box text{fill:var(--ink)}\nbutton[aria-pressed=true]:not(nav button){background:color-mix(in srgb,var(--mint) 12%,transparent);border-color:var(--mint)}\nnav button[aria-pressed=true]{background:var(--focus)}\nheader{margin-bottom:13px}\n.side svg{width:63%;max-width:165px}\n.side{position:relative}\n.level{font-weight:600;font-size:12px;letter-spacing:.3px;margin:3px 0}\n.side strong{font-size:clamp(17px,3cqw,22px)}\n.center{max-width:265px;margin:auto;width:100%}\n.center b{font-size:clamp(23px,7cqw,49px)}\n.center small{font-size:clamp(10px,2.25cqw,14px)}\n.center #target{color:var(--amber)}\n.center svg{overflow:visible}\n.system{padding:16px 0}\n.dust{opacity:0;filter:drop-shadow(0 0 2px currentColor)}\n.running .dust{animation:drift calc(var(--speed)*.65) linear infinite}\n@keyframes drift{0%{opacity:0;transform:translateX(0)}22%,74%{opacity:1}100%{opacity:0;transform:translateX(48px)}}\n@media(prefers-reduced-motion:reduce){.running .dust{animation:none}}\n.quick,.delta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}\n.quick{margin:10px 0 16px}\n.quick button{padding:6px;font-size:13px}\n.delta{padding:12px 0;margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;text-align:center}\n.delta>div+div{border-left:1px solid var(--line)}\n.delta b{font-size:clamp(13px,3.8cqw,18px);font-weight:550}\n.delta small{font-size:11px}\n.ctrl{min-width:0}\n.ctrl .caps{margin-top:4px}\n#charts{display:grid;gap:12px;margin:14px 0}\n.plot{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--surface);min-width:0}\n.plot svg{display:block;width:100%;margin:12px 0 4px;overflow:visible}\n.plot .between{font-size:11px;color:var(--dim)}\n.legend{display:flex;gap:14px;font-size:12px;margin-top:6px}\n#tab3{padding-top:10px}\n#tab3 button{min-height:32px;font-size:12px;padding:4px 10px}\n@container(min-width:740px){\n #tab0{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(14px,2cqw,32px);align-items:center}\n .ctrl{border:0;padding:0}\n .plant{padding-right:clamp(14px,2cqw,32px);border-right:1px solid var(--line)}\n .center b{font-size:clamp(29px,3.6cqw,50px)}\n .center small{font-size:13px}\n .system{padding:18px 0}\n .meta{margin-bottom:0}\n #charts{grid-template-columns:1fr 1fr}\n .details{grid-template-columns:repeat(4,1fr)}\n .box b{font-size:clamp(21px,2.3cqw,30px)}\n .box svg{width:clamp(42px,5cqw,59px)}\n nav{max-width:610px}\n #tab1,#tab2{padding-top:8px}\n}\n@container(max-width:440px){nav button{font-size:11px;padding:5px 2px}.quick button{font-size:12px;padding:4px}.caps{letter-spacing:.8px}.delta small{font-size:10px}.level{font-size:11px}.box b{font-size:18px}.box svg{width:40px}}\n@container(max-width:360px){nav{display:grid;grid-template-columns:1fr 1fr}.side .caps{font-size:8px}.center small{font-size:9px}.quick button{font-size:11px}}\n.ctrl{margin-top:16px}\n#context{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--dim);margin-bottom:13px}\n#context b{color:var(--ink);font-weight:550}\n@container(min-width:740px){\n .ctrl{margin-top:0}\n #context{margin-bottom:20px;padding:12px 0;border-bottom:1px solid var(--line)}\n .delta{margin-top:20px;padding:20px 0}\n .meta{gap:10px;display:grid;grid-template-columns:1fr 1fr}\n .meta span{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}\n .meta strong{display:block;color:var(--ink);font-size:20px;font-weight:500;margin-top:8px}\n .box .line{margin:18px 0}\n .box small{font-size:12px;line-height:1.6}\n}\n#tab4{padding-top:18px}\n#tab4 .details{grid-template-columns:1fr 1fr}\n.extractTop{display:grid;grid-template-columns:36% 64%;align-items:center;margin-bottom:16px}\n#exSide{text-align:center}\n#exSide svg{width:80%;max-width:185px}\n#exSide strong{font-size:14px}\n#exSide .level{font-size:18px}\n.exRead{display:grid;grid-template-columns:1fr 1fr;gap:6px}\n.exRead .box{padding:10px}\n.exRead b{font-size:clamp(15px,3.8cqw,22px)}\n.extract{display:grid;gap:20px}\n#exStatus{font-size:13px;color:var(--dim)}\nnav{max-width:780px}\nnav button{overflow-wrap:anywhere}\n@container(min-width:740px){.extract{grid-template-columns:1fr 1fr;align-items:center;gap:34px}}\n@container(max-width:540px){nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}nav:has([data-tab="4"][hidden]){grid-template-columns:1fr 1fr}}\n@container(max-width:375px){.extractTop{grid-template-columns:1fr}.exRead{margin-top:12px}#exSide svg{max-width:124px}}\n.fold{margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:12px}\n.fold summary{cursor:pointer;font-weight:550}\n#exCharts{display:grid;gap:12px;margin-top:8px}\n#tab4 .quick{grid-template-columns:repeat(2,minmax(0,1fr))}\n#tab4 .details strong{display:block;font-size:18px;margin-top:4px}\n@container(min-width:740px){#exCharts{grid-template-columns:1fr 1fr}#tab4 .fold .details{grid-template-columns:repeat(4,1fr)}}\n.zonepick{margin-top:16px;justify-content:start}\n.mg{display:grid;gap:12px}\n.mg>div{min-width:0}\n.mg .details{grid-template-columns:repeat(2,minmax(0,1fr))}\n.mg button{overflow-wrap:anywhere}\n.mg strong{font-weight:550;font-size:15px;display:block;margin-top:3px}\n.schedule,.energytable{display:grid;gap:6px;grid-template-columns:1.15fr 1fr 1fr}\n.schedule button{text-align:left;padding:7px 10px}\n.schedule button:first-child{margin:0}\n.energytable{align-items:center;text-align:center;grid-template-columns:.75fr 1fr 1fr}\n.energytable span{text-transform:capitalize}\n#maintenanceNote{margin:10px 0;color:var(--amber)}\n@container(min-width:740px){.mg{grid-template-columns:1fr 1fr;gap:24px}}\n@container(max-width:680px){nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}}\n',
+      ':host{display:block;container-type:inline-size;--ink:#f2f7ff;--dim:#a1b6ca;--mint:#4fe4cd;--sky:#74c6ff;--amber:#ffb77c;--line:#ffffff1a}\n*{box-sizing:border-box}\nha-card{display:block;background:radial-gradient(ellipse at 12% 9%,#193345,transparent 58%),linear-gradient(145deg,#111e30,#0b1421);color:var(--ink);border:1px solid #33475b;border-radius:22px;overflow:hidden;font:14px/1.35 var(--primary-font-family,system-ui);font-variant-numeric:tabular-nums;box-shadow:0 12px 30px #04132721}\nmain{padding:clamp(12px,4cqw,25px)}\nheader,.line,nav,.between{display:flex;align-items:center;justify-content:space-between;gap:8px}\nheader{margin-bottom:18px}\nh2{font-size:clamp(18px,4cqw,24px);font-weight:600;letter-spacing:-.4px;margin:2px 0}\nsmall,.caps{display:block;color:var(--dim);font-size:12px}\n.caps{font-size:10px;font-weight:650;letter-spacing:1.55px;text-transform:uppercase}\n.badge{color:var(--mint);background:#50e5cb10;padding:7px 10px;border-radius:20px;font-size:12px}\n.badge:before{content:"";display:inline-block;width:7px;height:7px;background:currentColor;border-radius:50%;margin-right:7px;box-shadow:0 0 9px currentColor}\nbutton,input,select{font:inherit;color:inherit;min-width:0;cursor:pointer}\nbutton,select{border:1px solid var(--line);border-radius:11px;background:#ffffff06;padding:10px 12px;min-height:42px}\nbutton:hover,select:hover{background:#ffffff12}\nbutton:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--sky)}\nbutton:disabled,select:disabled,input:disabled{opacity:.45;cursor:default}\nbutton[aria-pressed=true]{color:var(--mint);border-color:#4fe4cd66;background:#4fe4cd13}\nnav{background:#0003;padding:4px;border-radius:13px;gap:3px}\nnav button{flex:1;background:none;border:0;color:var(--dim);font-size:13px;padding:7px;min-height:34px}\nnav button[aria-pressed=true]{background:#304458;color:white}\n.system{position:relative;display:grid;grid-template-columns:30% 40% 30%;text-align:center;align-items:center;padding:20px 0 16px}\n.system svg{display:block;width:100%;overflow:visible}\n.side{color:var(--tone)}\n.side strong{font-size:clamp(17px,4cqw,24px);color:var(--ink)}\n.side .caps{color:inherit;letter-spacing:.8px;font-size:clamp(9px,2.1cqw,11px)}\n.side svg{width:72%;margin:7px auto}\n.center{position:relative}\n.center>div{position:absolute;inset:0;display:grid;align-content:center;justify-items:center}\n.center b{font-size:clamp(24px,8cqw,48px);font-weight:550;line-height:1.2;letter-spacing:-1.5px}\n.center small{font-size:clamp(10px,2.25cqw,13px)}\n.rotor,.stream{animation:spin var(--speed,3s) linear infinite;animation-play-state:paused;transform-origin:50% 50%}\n.stream{animation-name:air;stroke-dasharray:6 6}\n.running .rotor,.running .stream{animation-play-state:running}\n@keyframes spin{to{transform:rotate(360deg)}}@keyframes air{to{stroke-dashoffset:-24}}\n@media(prefers-reduced-motion:reduce){.rotor,.stream{animation:none}}\n.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}\n.box{padding:clamp(9px,3cqw,17px);border:1px solid var(--line);background:#ffffff05;border-radius:15px;min-width:0}\n.box b{font-size:clamp(19px,5.4cqw,29px);font-weight:500;letter-spacing:-.7px}\n.box .line{margin:8px 0}\n.box svg{width:clamp(38px,11cqw,58px);height:auto}\n.box small{font-size:11px}\n.meta{color:var(--dim);font-size:12px;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:15px 0}\n.ctrl{border-top:1px solid var(--line);padding-top:15px}\nselect{background:#203346;flex:1;font-weight:550;max-width:60%}\ninput{accent-color:var(--mint);width:100%;margin:12px 0;height:22px}\noutput{color:var(--mint);font-size:17px}\n.details{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}\n.details button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;overflow-wrap:anywhere}\n.details b{font-weight:550;margin-top:3px;font-size:16px}\nh3{font-size:14px;margin:18px 0 6px}\nfooter{padding:12px 5%;font-size:12px;background:#0002;border-top:1px solid var(--line);color:var(--dim)}\n.warn{color:var(--amber);font-size:12px}\n[hidden]{display:none!important}\n@container(max-width:365px){.box .line{flex-direction:column;align-items:start}.center .caps{font-size:8px}.duo{gap:6px}.duo button{padding:7px;font-size:12px}.system{grid-template-columns:29% 42% 29%}.side small{font-size:10px}.details{grid-template-columns:1fr}nav button{font-size:12px}.badge{font-size:10px}}\nha-card{--track:#ffffff18;--surface:#ffffff06;--focus:#2c455d}\nha-card.light{--ink:#172e43;--dim:#4c6579;--mint:#007d6c;--sky:#096eac;--amber:#ac4917;--line:#153e5e25;--surface:#ffffffac;--track:#1a46621a;--focus:#225373;background:linear-gradient(135deg,#e9f4f9,#f9fbfe);border-color:#cddce8;box-shadow:0 6px 24px #172e4315}\n.light select{background:white}\n.light .box,.light button:not([aria-pressed=true]){background:var(--surface)}\n.light nav,.light footer{background:#21435f0d}\n.light .side svg{color:var(--tone)}\n.light .side:first-child svg{color:#50baff}\n.light .side:last-child svg{color:#ffa065}\n.light nav button:not([aria-pressed=true]){background:transparent}\n.light nav button[aria-pressed=true]{color:white}\n.light .box text{fill:var(--ink)}\nbutton[aria-pressed=true]:not(nav button){background:color-mix(in srgb,var(--mint) 12%,transparent);border-color:var(--mint)}\nnav button[aria-pressed=true]{background:var(--focus)}\nheader{margin-bottom:13px}\n.side svg{width:63%;max-width:165px}\n.side{position:relative}\n.level{font-weight:600;font-size:12px;letter-spacing:.3px;margin:3px 0}\n.side strong{font-size:clamp(17px,3cqw,22px)}\n.center{max-width:265px;margin:auto;width:100%}\n.center b{font-size:clamp(23px,7cqw,49px)}\n.center small{font-size:clamp(10px,2.25cqw,14px)}\n.center #target{color:var(--amber)}\n.center svg{overflow:visible}\n.system{padding:16px 0}\n.dust{opacity:0;filter:drop-shadow(0 0 2px currentColor)}\n.running .dust{animation:drift calc(var(--speed)*.65) linear infinite}\n@keyframes drift{0%{opacity:0;transform:translateX(0)}22%,74%{opacity:1}100%{opacity:0;transform:translateX(48px)}}\n@media(prefers-reduced-motion:reduce){.running .dust{animation:none}}\n.quick,.delta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}\n.quick{margin:10px 0 16px}\n.quick button{padding:6px;font-size:13px}\n.delta{padding:12px 0;margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;text-align:center}\n.delta>div+div{border-left:1px solid var(--line)}\n.delta b{font-size:clamp(13px,3.8cqw,18px);font-weight:550}\n.delta small{font-size:11px}\n.ctrl{min-width:0}\n.ctrl .caps{margin-top:4px}\n#charts{display:grid;gap:12px;margin:14px 0}\n.plot{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--surface);min-width:0}\n.plot svg{display:block;width:100%;margin:12px 0 4px;overflow:visible}\n.plot .between{font-size:11px;color:var(--dim)}\n.legend{display:flex;gap:14px;font-size:12px;margin-top:6px}\n#tab3{padding-top:10px}\n#tab3 button{min-height:32px;font-size:12px;padding:4px 10px}\n@container(min-width:740px){\n #tab0{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(14px,2cqw,32px);align-items:center}\n .ctrl{border:0;padding:0}\n .plant{padding-right:clamp(14px,2cqw,32px);border-right:1px solid var(--line)}\n .center b{font-size:clamp(29px,3.6cqw,50px)}\n .center small{font-size:13px}\n .system{padding:18px 0}\n .meta{margin-bottom:0}\n #charts{grid-template-columns:1fr 1fr}\n .details{grid-template-columns:repeat(4,1fr)}\n .box b{font-size:clamp(21px,2.3cqw,30px)}\n .box svg{width:clamp(42px,5cqw,59px)}\n nav{max-width:610px}\n #tab1,#tab2{padding-top:8px}\n}\n@container(max-width:440px){nav button{font-size:11px;padding:5px 2px}.quick button{font-size:12px;padding:4px}.caps{letter-spacing:.8px}.delta small{font-size:10px}.level{font-size:11px}.box b{font-size:18px}.box svg{width:40px}}\n@container(max-width:360px){nav{display:grid;grid-template-columns:1fr 1fr}.side .caps{font-size:8px}.center small{font-size:9px}.quick button{font-size:11px}}\n.ctrl{margin-top:16px}\n#context{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--dim);margin-bottom:13px}\n#context b{color:var(--ink);font-weight:550}\n@container(min-width:740px){\n .ctrl{margin-top:0}\n #context{margin-bottom:20px;padding:12px 0;border-bottom:1px solid var(--line)}\n .delta{margin-top:20px;padding:20px 0}\n .meta{gap:10px;display:grid;grid-template-columns:1fr 1fr}\n .meta span{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}\n .meta strong{display:block;color:var(--ink);font-size:20px;font-weight:500;margin-top:8px}\n .box .line{margin:18px 0}\n .box small{font-size:12px;line-height:1.6}\n}\n#tab4{padding-top:18px}\n#tab4 .details{grid-template-columns:1fr 1fr}\n.extractTop{display:grid;grid-template-columns:36% 64%;align-items:center;margin-bottom:16px}\n#exSide{text-align:center}\n#exSide svg{width:80%;max-width:185px}\n#exSide strong{font-size:14px}\n#exSide .level{font-size:18px}\n.exRead{display:grid;grid-template-columns:1fr 1fr;gap:6px}\n.exRead .box{padding:10px}\n.exRead b{font-size:clamp(15px,3.8cqw,22px)}\n.extract{display:grid;gap:20px}\n#exStatus{font-size:13px;color:var(--dim)}\nnav{max-width:780px}\nnav button{overflow-wrap:anywhere}\n@container(min-width:740px){.extract{grid-template-columns:1fr 1fr;align-items:center;gap:34px}}\n@container(max-width:540px){nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}nav:has([data-tab="4"][hidden]){grid-template-columns:1fr 1fr}}\n@container(max-width:375px){.extractTop{grid-template-columns:1fr}.exRead{margin-top:12px}#exSide svg{max-width:124px}}\n.fold{margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:12px}\n.fold summary{cursor:pointer;font-weight:550}\n#exCharts{display:grid;gap:12px;margin-top:8px}\n#tab4 .quick{grid-template-columns:repeat(2,minmax(0,1fr))}\n#tab4 .details strong{display:block;font-size:18px;margin-top:4px}\n@container(min-width:740px){#exCharts{grid-template-columns:1fr 1fr}#tab4 .fold .details{grid-template-columns:repeat(4,1fr)}}\n.zonepick{margin-top:16px;justify-content:start}\n.mg{display:grid;gap:12px}\n.mg>div{min-width:0}\n.mg .details{grid-template-columns:repeat(2,minmax(0,1fr))}\n.mg button{overflow-wrap:anywhere}\n.mg strong{font-weight:550;font-size:15px;display:block;margin-top:3px}\n.schedule,.energytable{display:grid;gap:6px;grid-template-columns:1.15fr 1fr 1fr}\n.schedule button{text-align:left;padding:7px 10px}\n.schedule button:first-child{margin:0}\n.energytable{align-items:center;text-align:center;grid-template-columns:.75fr 1fr 1fr}\n.energytable span{text-transform:capitalize}\n#maintenanceNote{margin:10px 0;color:var(--amber)}\n@container(min-width:740px){.mg{grid-template-columns:1fr 1fr;gap:24px}}\n@container(max-width:680px){nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}}\n.acGrid{display:grid;gap:18px}\n.acTop{margin:18px 0}\n.acTop h3{margin:4px 0;overflow-wrap:anywhere}\n#nativeSplit{flex-shrink:0}\n.acGrid .details{grid-template-columns:repeat(2,minmax(0,1fr))}\n.acGrid strong{font-size:15px;font-weight:550;margin-top:3px}\n.acGrid [data-consent]{display:block;width:100%;margin-top:7px;text-align:left;position:relative;padding-right:56px}\n.acGrid [data-consent]:after{content:attr(data-value);position:absolute;top:50%;right:12px;transform:translateY(-50%);font-size:12px;font-weight:bold}\n.acGrid [data-consent] small{margin-top:4px}\n#splitStatus{font-size:16px;margin:12px 0 4px}\n#tab6 .box b{font-size:clamp(20px,4cqw,30px)}\n@container(min-width:740px){.acGrid{grid-template-columns:1fr 1fr}}\n@container(max-width:850px){nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}}\n',
     tag = "vmc-smart-card";
   const svg = (body) =>
     `<svg viewBox="0 0 100 100" aria-hidden="true">${body}</svg>`;
@@ -87,6 +87,7 @@ ${ring("arc" + j, 44, 2)}
     "Storico",
     "Estrazione",
     "Gestione",
+    "Clima",
   ];
   const modeList = [
     "Monitor",
@@ -164,6 +165,80 @@ ${ring("arc" + j, 44, 2)}
 <p><small>Il giorno disattivato usa il livello base. Le richieste automatiche possono aumentarlo. Orari uguali coprono la giornata.</small></p>
 <small>Configura sensori, soglie e smartphone dalle opzioni di VMC Smart in Dispositivi e servizi.</small>
 </div></div><div class="warn" id="manageError"></div></section>`;
+  const splitPanel = `<section id="tab6">
+<div class="between acTop"><div><small>Zona a doppio flusso</small><h3 id="splitTitle"></h3></div><button id="nativeSplit">Apri split ↗</button></div>
+<div class="acGrid">
+<div>
+<div class="duo"><div class="box"><small>Sonda VMC</small><b id="vmcTemp"></b></div><div class="box"><small>Sonda split</small><b id="splitTemp"></b></div></div>
+<div class="details">${[
+    ["mode", "Modalità split"],
+    ["set", "Temperatura impostata"],
+    ["fan", "Ventola interna"],
+    ["usage", "Energia oggi"],
+    ["swing", "Alette verticali"],
+    ["direction", "Alette orizzontali"],
+  ]
+    .map(
+      ([k, label]) =>
+        `<button data-native="${k}"><small>${label}</small><strong></strong></button>`,
+    )
+    .join("")}</div>
+<div class="duo"><button id="ecoSplit">ECO</button><button id="splitPower">Alimentazione</button></div>
+<h3>Obiettivi automatici</h3><div class="details">${[
+    ["heat", "Inverno"],
+    ["cool", "Estate"],
+    ["hold", "Pausa manuale"],
+    ["season", "Stagione"],
+  ]
+    .map(
+      ([k, l]) =>
+        `<button data-acfield="${k}"><small>${l}</small><strong></strong></button>`,
+    )
+    .join("")}</div>
+</div>
+<div><div class="box"><div class="caps">Autorizzazione VMC</div><button data-consent="enabled">Controllo automatico</button><p id="splitStatus"></p><small>Solo in Automatica o ACH. Disattivare il controllo lascia invariato lo split.</small></div>
+<h3>Permessi e condizioni</h3>
+${[
+  ["start", "Avvio in fascia", "Richiede anche il permesso temperatura"],
+  ["stop", "Arresto fuori fascia", "Solo se avviato dalla VMC"],
+  ["set", "Regola temperatura", "Usa gli obiettivi inverno ed estate"],
+  ["presence", "Estendi con presenza", "Anche fuori dall’orario programmato"],
+  ["free", "Risparmio estivo", "Alza di 1 °C con free cooling favorevole"],
+]
+  .map(
+    ([k, l, d]) =>
+      `<button data-consent="${k}">${l}<small>${d}</small></button>`,
+  )
+  .join("")}
+</div></div><p class="warn" id="splitError"></p>
+</section>`;
+  function acIds(map, states) {
+    const prefix = map.mode.slice(7, -10);
+    const out = { season: map.season };
+    for (const [k, s] of Object.entries({
+      status: "sensor.stato_split",
+      enabled: "switch.controllo_split",
+      start: "switch.avvio_split",
+      stop: "switch.arresto_split",
+      set: "switch.setpoint_split",
+      presence: "switch.presenza_split",
+      free: "switch.risparmio_split",
+      heat: "number.obiettivo_inverno",
+      cool: "number.obiettivo_estate",
+      hold: "number.pausa_manuale",
+    }))
+      out[k] = s.replace(".", "." + prefix + "_");
+    const id = states[out.status]?.attributes?.split_entity;
+    if (/^climate\.[a-z0-9_]+$/.test(id)) {
+      out.split = id;
+      if (id.endsWith("_climate")) {
+        const base = id.slice(8, -8);
+        out.eco = "switch." + base + "_eco_switch";
+        out.usage = "sensor." + base + "_today_energy_consumption";
+      }
+    }
+    return out;
+  }
   class SmartCard extends HTMLElement {
     static getConfigElement() {
       return document.createElement(tag + "-editor");
@@ -185,6 +260,127 @@ ${ring("arc" + j, 44, 2)}
     }
     getGridOptions() {
       return { columns: 12, rows: "auto", min_columns: 6 };
+    }
+    setupSplit() {
+      const $ = this.$;
+      const info = (k) => {
+        const entityId = this.ac?.[k];
+        if (entityId)
+          this.dispatchEvent(
+            new CustomEvent("hass-more-info", {
+              detail: { entityId },
+              bubbles: true,
+              composed: true,
+            }),
+          );
+      };
+      $("nativeSplit").onclick = () => info("split");
+      $("splitPower").onclick = () => info("split");
+      $("ecoSplit").onclick = () => info("eco");
+      this.shadowRoot
+        .querySelectorAll("[data-native]")
+        .forEach(
+          (b) =>
+            (b.onclick = () =>
+              info(b.dataset.native === "usage" ? "usage" : "split")),
+        );
+      this.shadowRoot
+        .querySelectorAll("[data-acfield]")
+        .forEach((b) => (b.onclick = () => info(b.dataset.acfield)));
+      this.shadowRoot.querySelectorAll("[data-consent]").forEach(
+        (b) =>
+          (b.onclick = async () => {
+            const k = b.dataset.consent,
+              id = this.ac[k],
+              value = this.h.states[id]?.state;
+            if (!["on", "off"].includes(value) || this.acBusy) return;
+            if (
+              value === "off" &&
+              !window.confirm(
+                `Abilitare «${b.firstChild.textContent}» per ${this.ac.split}? Con il controllo attivo la VMC può inviare comandi allo split.`,
+              )
+            )
+              return;
+            this.acBusy = true;
+            $("splitError").textContent = "";
+            this.refreshSplit();
+            try {
+              await this.h.callService(
+                "switch",
+                value === "on" ? "turn_off" : "turn_on",
+                { entity_id: id },
+              );
+            } catch (e) {
+              $("splitError").textContent = e.message || "Comando non riuscito";
+            } finally {
+              this.acBusy = false;
+              this.refreshSplit();
+            }
+          }),
+      );
+    }
+    refreshSplit() {
+      this.ac = acIds(this.map, this.h.states);
+      if (this.tab !== 6) return;
+      const $ = this.$,
+        obj = (k) => this.h.states[this.ac[k]],
+        state = (k) => obj(k)?.state,
+        a = obj("split")?.attributes || {},
+        temp = (v) => (v == null ? "—" : this.fmt(+v) + " °C"),
+        online =
+          !!obj("split") &&
+          !["unknown", "unavailable"].includes(state("split"));
+      $("splitTitle").textContent =
+        a.friendly_name || "Configura lo split nelle opzioni di VMC Smart";
+      $("nativeSplit").disabled = !online;
+      $("splitPower").disabled = !online;
+      $("ecoSplit").disabled = !obj("eco");
+      $("ecoSplit").textContent = "ECO · " + (state("eco") || "—");
+      $("splitPower").textContent = "Accensione / arresto ↗";
+      $("vmcTemp").textContent = temp(this.num("t0"));
+      $("splitTemp").textContent = temp(a.current_temperature);
+      $("splitStatus").textContent =
+        state("status") || "Richiede VMC Smart 3.4.0";
+      const labels = {
+        mode: {
+          heat: "Riscaldamento",
+          cool: "Raffrescamento",
+          dry: "Deumidificazione",
+          off: "Spento",
+          auto: "Auto",
+          fan_only: "Ventilazione",
+        }[state("split")],
+        set: temp(a.temperature),
+        fan: a.fan_mode,
+        usage: obj("usage")
+          ? state("usage") +
+            " " +
+            (obj("usage").attributes.unit_of_measurement || "")
+          : "—",
+        swing: a.swing_mode,
+        direction: a.swing_horizontal_mode,
+      };
+      this.shadowRoot.querySelectorAll("[data-native]").forEach((b) => {
+        b.disabled = b.dataset.native === "usage" ? !obj("usage") : !online;
+        b.querySelector("strong").textContent = labels[b.dataset.native] || "—";
+      });
+      this.shadowRoot.querySelectorAll("[data-acfield]").forEach((b) => {
+        const k = b.dataset.acfield;
+        b.disabled = !obj(k);
+        b.querySelector("strong").textContent = obj(k)
+          ? state(k) + " " + (obj(k).attributes.unit_of_measurement || "")
+          : "—";
+      });
+      this.shadowRoot.querySelectorAll("[data-consent]").forEach((b) => {
+        const k = b.dataset.consent,
+          on = state(k) === "on";
+        b.disabled =
+          !!this.acBusy ||
+          !["on", "off"].includes(state(k)) ||
+          (!on && !online);
+        b.setAttribute("aria-pressed", String(on));
+        b.dataset.value = on ? "ON" : "OFF";
+      });
     }
     setupManagement() {
       const $ = this.$;
@@ -889,10 +1085,11 @@ ${[
   )
   .join("")}
 <details class="fold" id="exHistory"><summary>Storico · ultime 24 ore</summary><small id="exPeriod"></small><div id="exCharts"></div></details></section>
-${managePanel}<details id="missing" hidden><summary>Entità mancanti</summary><small id="missingList"></small></details>
+${managePanel}${splitPanel}<details id="missing" hidden><summary>Entità mancanti</summary><small id="missingList"></small></details>
 </main><footer aria-live="polite" id="status"></footer></ha-card>`;
       this.$ = (k) => root.getElementById(k);
       this.setupManagement();
+      this.setupSplit();
       this.$("title").textContent = c.title || "Ventilazione";
       root.querySelectorAll("[data-tab]").forEach(
         (b) =>
@@ -987,6 +1184,7 @@ ${managePanel}<details id="missing" hidden><summary>Entità mancanti</summary><s
         ...Object.values(this.ex || {}),
         ...Object.values(managementIds(this.map)),
         ...Object.values(managementIds(this.ex)),
+        ...Object.values(acIds(this.map, h.states)),
       ].map((id) => h.states[id]);
       if (this.sig && sig.every((s, i) => s === this.sig[i])) return;
       this.sig = sig;
@@ -1068,6 +1266,7 @@ ${managePanel}<details id="missing" hidden><summary>Entità mancanti</summary><s
       this.applyTheme();
       if (!this.ex) this.ex = this.findExtract();
       this.refreshExtract();
+      this.refreshSplit();
       this.management();
       this.clock();
       const $ = this.$,
