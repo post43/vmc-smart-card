@@ -89,3 +89,7 @@ Con VMC Smart Card 1.6.1 caricata, scegli `vmcsmart:fan` come icona della planci
 ## Regolazione • 1.6.2
 
 In Regolazione e Clima gli obiettivi invernale ed estivo comandano le stesse entità del climatizzatore. Il controllo automatico richiede i relativi permessi. Free cooling · estate regola separatamente la soglia interna per aumentare la ventilazione con aria esterna favorevole.
+
+## Clima • 1.7.0
+
+Con VMC Smart 3.7.0 scegli in Clima → Obiettivi automatici il profilo Sincronizzata, Continua 24h o Ridotta fuori fascia. Tocca Anticipo per impostare da 0 a 180 minuti prima dell’apertura. Imposta i due obiettivi ridotti per inverno ed estate. Fascia prevista segue il programma anche con controllo disattivato. Verifica lo stato del controllo e i permessi prima di attivare la gestione.

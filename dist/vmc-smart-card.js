@@ -199,18 +199,24 @@ ${ring("arc" + j, 44, 2)}
     ["cool", "Estate"],
     ["hold", "Pausa manuale"],
     ["season", "Stagione"],
+    ["profile", "Profilo split"],
+    ["lead", "Anticipo"],
+    ["lowTemp", "Inverno fuori fascia"],
+    ["highTemp", "Estate fuori fascia"],
+    ["period", "Fascia prevista"],
+    ["goal", "Obiettivo attivo"],
   ]
     .map(
       ([k, l]) =>
-        `<button data-acfield="${k}"><small>${l}</small><strong></strong></button>`,
+        `<button style="white-space:normal;overflow-wrap:anywhere" data-acfield="${k}"><small>${l}</small><strong></strong></button>`,
     )
     .join("")}</div>
-</div>
+<small>Anticipo prima dell’apertura in modalità Sincronizzata o Ridotta. Le temperature fuori fascia valgono solo in Ridotta. Continua 24h usa sempre gli obiettivi ordinari.</small></div>
 <div><div class="box"><div class="caps">Autorizzazione VMC</div><button data-consent="enabled">Controllo automatico</button><p id="splitStatus"></p><small>Solo in Automatica o ACH. Disattivare il controllo lascia invariato lo split.</small></div>
 <h3>Permessi e condizioni</h3>
 ${[
-  ["start", "Avvio in fascia", "Richiede anche il permesso temperatura"],
-  ["stop", "Arresto fuori fascia", "Solo se avviato dalla VMC"],
+  ["start", "Avvio automatico", "Richiede anche il permesso temperatura"],
+  ["stop", "Arresto fuori fascia", "Solo in Sincronizzata e se avviato dalla VMC"],
   ["set", "Regola temperatura", "Usa gli obiettivi inverno ed estate"],
   ["presence", "Estendi con presenza", "Anche fuori dall’orario programmato"],
   ["free", "Risparmio estivo", "Alza di 1 °C con free cooling favorevole"],
@@ -227,6 +233,12 @@ ${[
     const out = { season: map.season };
     for (const [k, s] of Object.entries({
       status: "sensor.stato_split",
+      profile: "select.profilo_split",
+      lead: "number.anticipo_split",
+      lowTemp: "number.inverno_fuori_fascia",
+      highTemp: "number.estate_fuori_fascia",
+      period: "sensor.fascia_split",
+      goal: "sensor.obiettivo_split",
       duct: "sensor.temperatura_aspirazione",
       supply: "sensor.temperatura_esterno",
       gap: "sensor.scostamento_sonde",
