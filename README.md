@@ -1,3 +1,5 @@
+<img width="80" alt="VMC Smart" src="https://raw.githubusercontent.com/post43/ha-vmc-smart/main/custom_components/vmc_smart/brand/icon.png">
+
 # VMC Smart Card
 
 Scheda Lovelace per [VMC Smart](https://github.com/post43/ha-vmc-smart) 3.6.0. Interfaccia in italiano, senza librerie esterne. I dati sono letti dalle entità di Home Assistant.
@@ -79,3 +81,7 @@ Apri split mostra i comandi manuali nativi anche con automazione disattivata. EC
 ## Sonde • 1.6.0
 
 Con VMC Smart 3.6.0 la schermata Clima mostra la temperatura interna combinata, i valori dei condotti e dello split, lo scostamento e lo stato delle sonde. Tocca i pesi di aspirazione, il tempo di stabilizzazione o la soglia per modificarli. Il peso dello split è il complemento a 100%. La scheda Impianto e lo storico usano la temperatura interna combinata dal momento dell’aggiornamento. I dati storici precedenti restano invariati.
+
+## Icona della plancia
+
+Con VMC Smart Card 1.6.1 caricata, scegli `vmcsmart:fan` come icona della plancia in Impostazioni → Plance. Come alternativa sempre disponibile usa `mdi:fan`.
