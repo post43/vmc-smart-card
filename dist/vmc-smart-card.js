@@ -213,10 +213,17 @@ ${ring("arc" + j, 44, 2)}
     .join("")}</div>
 <small>Anticipo prima dell’apertura in modalità Sincronizzata o Ridotta. Le temperature fuori fascia valgono solo in Ridotta. Continua 24h usa sempre gli obiettivi ordinari.</small></div>
 <div><div class="box"><div class="caps">Autorizzazione VMC</div><button data-consent="enabled">Controllo automatico</button><p id="splitStatus"></p><small>Solo in Automatica o ACH. Disattivare il controllo lascia invariato lo split.</small></div>
+<h3>Termostato virtuale</h3>
+<div id="thermoPanel">
+<button data-consent="thermostat">Termostato virtuale split<small>Regola accensione e arresto in base alla temperatura interna VMC.</small></button>
+<button data-acfield="band" style="width:100%;margin:8px 0;white-space:normal"><small>Isteresi split · per lato ↗</small><strong></strong></button>
+<small id="thermoHint"></small>
+</div>
+<small id="thermoMissing">Richiede VMC Smart 3.11.0 o successiva. Verifica le entità del dispositivo.</small>
 <h3>Permessi e condizioni</h3>
 ${[
   ["start", "Avvio automatico", "Richiede anche il permesso temperatura"],
-  ["stop", "Arresto fuori fascia", "Solo in Sincronizzata e se avviato dalla VMC"],
+  ["stop", "Arresto automatico", "A fine fascia se avviato dalla VMC e in fascia con termostato virtuale attivo"],
   ["set", "Regola temperatura", "Usa gli obiettivi inverno ed estate"],
   ["presence", "Estendi con presenza", "Anche fuori dall’orario programmato"],
   ["free", "Risparmio estivo", "Alza di 1 °C con free cooling favorevole"],
@@ -251,6 +258,8 @@ ${[
       settle: "number.stabilizzazione_sonde",
       limit: "number.soglia_scostamento",
       probe: "sensor.temperatura_split",
+      thermostat: "switch.termostato_virtuale_split",
+      band: "number.isteresi_split",
       enabled: "switch.controllo_split",
       start: "switch.avvio_split",
       stop: "switch.arresto_split",
@@ -333,7 +342,7 @@ ${[
             if (
               value === "off" &&
               !window.confirm(
-                `Abilitare «${b.firstChild.textContent}» per ${this.ac.split}? Con il controllo attivo la VMC può inviare comandi allo split.`,
+                k === "thermostat" ? `Attivare il termostato virtuale per ${this.ac.split}? In fascia può spegnere anche uno split già acceso dopo la pausa manuale.` : `Abilitare «${b.firstChild.textContent}» per ${this.ac.split}? Con il controllo attivo la VMC può inviare comandi allo split.`,
               )
             )
               return;
@@ -380,6 +389,18 @@ ${[
         : !obj("inside") ? "Sonde combinate disponibili con VMC Smart 3.6.0" : "";
       $("splitStatus").textContent =
         state("status") || "Richiede VMC Smart 3.4.0";
+      const available = !!obj("thermostat") && !!obj("band");
+      $("thermoPanel").hidden = !available;
+      $("thermoMissing").hidden = available;
+      const band = Number(state("band"));
+      const missing = ["enabled", "start", "stop", "set"]
+        .filter(k => state(k) !== "on")
+        .map(k => ({enabled:"controllo automatico", start:"avvio", stop:"arresto", set:"regolazione temperatura"})[k]);
+      $("thermoHint").textContent =
+        !["on","off"].includes(state("thermostat")) || !(band > 0) ? "Controlli non disponibili" :
+        state("thermostat") === "off" ? "Disattivato. Lo split regola il mantenimento della temperatura." :
+        missing.length ? "Per il ciclo completo abilita " + missing.join(", ") + "." :
+        "In inverno avvia sotto l’obiettivo e spegne sopra, con margine di " + this.fmt(band) + " °C per lato. In estate le soglie si invertono. Restano validi gli orari.";
       const labels = {
         mode: {
           heat: "Riscaldamento",
@@ -405,7 +426,7 @@ ${[
       });
       this.shadowRoot.querySelectorAll("[data-acfield]").forEach((b) => {
         const k = b.dataset.acfield;
-        b.disabled = !obj(k);
+        b.disabled = !obj(k) || ["unknown", "unavailable"].includes(state(k));
         b.querySelector("strong").textContent = obj(k) && !["unknown", "unavailable"].includes(state(k))
           ? state(k) + " " + (obj(k).attributes.unit_of_measurement || "")
           : "—";
