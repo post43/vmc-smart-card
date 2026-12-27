@@ -1,0 +1,20 @@
+name: Release card 1.8.0
+on:
+  push:
+    branches: ['release/card-180-once']
+    paths: ['.github/workflows/card-180-once.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'post43/vmc-smart-card' && github.event.before == '17e78ae452ebe146048ab33844fa4813f22aa405'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish card
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/post43/vmc-smart-card/contents/dist/vmc-smart-card.js?ref=17e78ae452ebe146048ab33844fa4813f22aa405 --jq .content | base64 -d > vmc-smart-card.js
+          test -s vmc-smart-card.js
+          node --check vmc-smart-card.js
+          gh release create v1.8.0 vmc-smart-card.js --repo post43/vmc-smart-card --target 17e78ae452ebe146048ab33844fa4813f22aa405 --title "VMC Smart Card 1.8.0" --notes "Clima • Termostato virtuale split e regolazione isteresi con VMC Smart 3.11.0. Verifica dei permessi e avviso se le entità mancano. Aggiornare la card in HACS e ricaricare la plancia."
