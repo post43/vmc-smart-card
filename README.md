@@ -97,3 +97,7 @@ Con VMC Smart 3.7.0 scegli in Clima → Obiettivi automatici il profilo Sincroni
 ## Clima • 1.8.0
 
 Con VMC Smart 3.11.0 o successiva apri Clima → Termostato virtuale. Usa Termostato virtuale split per attivare o disattivare la funzione e tocca Isteresi split per modificare il margine per lato nella finestra di Home Assistant. Con 21 °C e 0,5 °C in inverno avvia a 20,5 °C o meno e arresta a 21,5 °C o più. In estate le soglie si invertono. Verifica gli orari e i permessi di avvio, arresto e regolazione. L’aggiornamento della card non attiva la funzione.
+
+## Forza spegnimento fuori fascia
+
+Con VMC Smart 3.12.0 e VMC Smart Card 1.9.0 apri **Clima → Termostato virtuale → Forza spegnimento fuori fascia**. L’opzione è spenta di default. Con profilo Sincronizzata, controllo automatico, termostato virtuale e arresto attivi, la VMC può spegnere lo split anche se avviato da altri. Se è già fuori fascia, può spegnerlo subito. Restano valide la pausa manuale, la protezione di 5 minuti tra comandi, le modalità protette e la verifica della stagione. La presenza autorizzata e l’anticipo estendono la fascia. Continua 24h e Ridotta mantengono le rispettive regole. Disattivare la forzatura non riaccende lo split.
