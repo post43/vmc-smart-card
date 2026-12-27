@@ -37,6 +37,8 @@
       trim: "number.correzione_immissione",
       rh: "number.umidita_obiettivo",
       temp: "number.soglia_estiva",
+      winterTarget: "number.obiettivo_inverno",
+      summerTarget: "number.obiettivo_estate",
       q0_1: "number.estrazione_taratura_1",
       q0_2: "number.estrazione_taratura_2",
       q0_3: "number.estrazione_taratura_3",
@@ -248,6 +250,8 @@ ${[
       hold: "number.pausa_manuale",
     }))
       out[k] = s.replace(".", "." + prefix + "_");
+    out.heat = map.winterTarget;
+    out.cool = map.summerTarget;
     const id = states[out.status]?.attributes?.split_entity;
     if (/^climate\.[a-z0-9_]+$/.test(id)) {
       out.split = id;
@@ -1008,9 +1012,12 @@ ${[
         ["day", "Livello in fascia"],
         ["high", "Massimo"],
         ["manual", "Livello manuale"],
-      ])}${group("Clima", [
+      ])}${group("Climatizzatore · obiettivi", [
+        ["winterTarget", "Inverno · riscaldamento"],
+        ["summerTarget", "Estate · raffrescamento"],
+      ])}<small>Usati dal controllo automatico dello split secondo i permessi in Clima.</small>${group("Ventilazione", [
         ["rh", "Umidità obiettivo"],
-        ["temp", "Soglia estiva"],
+        ["temp", "Free cooling · estate"],
         ["season", "Stagione"],
         ["season_now", "Stagione attiva"],
         ["climate", "Richiesta"],

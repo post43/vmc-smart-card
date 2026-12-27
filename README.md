@@ -85,3 +85,7 @@ Con VMC Smart 3.6.0 la schermata Clima mostra la temperatura interna combinata, 
 ## Icona della plancia
 
 Con VMC Smart Card 1.6.1 caricata, scegli `vmcsmart:fan` come icona della plancia in Impostazioni → Plance. Come alternativa sempre disponibile usa `mdi:fan`.
+
+## Regolazione • 1.6.2
+
+In Regolazione e Clima gli obiettivi invernale ed estivo comandano le stesse entità del climatizzatore. Il controllo automatico richiede i relativi permessi. Free cooling · estate regola separatamente la soglia interna per aumentare la ventilazione con aria esterna favorevole.
