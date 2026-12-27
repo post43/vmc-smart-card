@@ -1,6 +1,6 @@
 # VMC Smart Card
 
-Scheda Lovelace per [VMC Smart](https://github.com/post43/ha-vmc-smart) 3.4.0. Interfaccia in italiano, senza librerie esterne. I dati sono letti dalle entità di Home Assistant.
+Scheda Lovelace per [VMC Smart](https://github.com/post43/ha-vmc-smart) 3.6.0. Interfaccia in italiano, senza librerie esterne. I dati sono letti dalle entità di Home Assistant.
 
 ## Installazione con HACS
 
@@ -75,3 +75,7 @@ Se Orari distinti è disattivato, i campi orari modificano la fascia comune. Att
 Richiede VMC Smart 3.4.0 per il controllo dello split. Seleziona lo split nelle opzioni della zona a doppio flusso. Nella scheda Clima verifica il nome, configura gli obiettivi e i permessi, poi abilita Controllo automatico. Avvio richiede Regola temperatura, che può intervenire anche su uno split già acceso. L’arresto fuori fascia richiede un avvio da parte della VMC. Usa Automatica o ACH.
 
 Apri split mostra i comandi manuali nativi anche con automazione disattivata. ECO ed energia sono facoltativi e dipendono dalle entità disponibili. La zona di sola estrazione resta indipendente.
+
+## Sonde • 1.6.0
+
+Con VMC Smart 3.6.0 la schermata Clima mostra la temperatura interna combinata, i valori dei condotti e dello split, lo scostamento e lo stato delle sonde. Tocca i pesi di aspirazione, il tempo di stabilizzazione o la soglia per modificarli. Il peso dello split è il complemento a 100%. La scheda Impianto e lo storico usano la temperatura interna combinata dal momento dell’aggiornamento. I dati storici precedenti restano invariati.

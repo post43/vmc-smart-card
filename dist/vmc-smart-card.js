@@ -169,7 +169,7 @@ ${ring("arc" + j, 44, 2)}
 <div class="between acTop"><div><small>Zona a doppio flusso</small><h3 id="splitTitle"></h3></div><button id="nativeSplit">Apri split ↗</button></div>
 <div class="acGrid">
 <div>
-<div class="duo"><div class="box"><small>Sonda VMC</small><b id="vmcTemp"></b></div><div class="box"><small>Sonda split</small><b id="splitTemp"></b></div></div>
+<div class="duo"><div class="box"><small>Interna combinata</small><b id="vmcTemp"></b></div><div class="box"><small>Sonda split</small><b id="splitTemp"></b></div></div>
 <div class="details">${[
     ["mode", "Modalità split"],
     ["set", "Temperatura impostata"],
@@ -184,7 +184,7 @@ ${ring("arc" + j, 44, 2)}
     )
     .join("")}</div>
 <div class="duo"><button id="ecoSplit">ECO</button><button id="splitPower">Alimentazione</button></div>
-<h3>Obiettivi automatici</h3><div class="details">${[
+<h3>Sonde e flussi</h3><div class="details"><button data-acfield="duct" style="white-space:normal;overflow-wrap:anywhere"><small>Aspirazione</small><strong></strong></button><button data-acfield="supply" style="white-space:normal;overflow-wrap:anywhere"><small>Immissione</small><strong></strong></button><button data-acfield="gap" style="white-space:normal;overflow-wrap:anywhere"><small>Scostamento</small><strong></strong></button><button data-acfield="weight" style="white-space:normal;overflow-wrap:anywhere"><small>Peso aspirazione</small><strong></strong></button><button data-acfield="inside" style="white-space:normal;overflow-wrap:anywhere"><small>Sonde interne</small><strong></strong></button><button data-acfield="outside" style="white-space:normal;overflow-wrap:anywhere"><small>Sonda esterna</small><strong></strong></button></div><p class="warn" id="probeWarn"></p><h3>Obiettivi automatici</h3><div class="details">${[
     ["heat", "Inverno"],
     ["cool", "Estate"],
     ["hold", "Pausa manuale"],
@@ -210,13 +210,25 @@ ${[
       `<button data-consent="${k}">${l}<small>${d}</small></button>`,
   )
   .join("")}
-</div></div><p class="warn" id="splitError"></p>
+<h3>Peso della sonda di aspirazione</h3><small>La quota restante proviene dallo split. Umidità e rugiada usano le sonde nei condotti.</small><div class="details"><button data-acfield="idle" style="white-space:normal;overflow-wrap:anywhere"><small>Estrazione ferma</small><strong></strong></button><button data-acfield="warm" style="white-space:normal;overflow-wrap:anywhere"><small>In avvio</small><strong></strong></button><button data-acfield="run" style="white-space:normal;overflow-wrap:anywhere"><small>A regime</small><strong></strong></button><button data-acfield="settle" style="white-space:normal;overflow-wrap:anywhere"><small>Stabilizzazione</small><strong></strong></button><button data-acfield="limit" style="white-space:normal;overflow-wrap:anywhere"><small>Soglia di allarme</small><strong></strong></button></div></div></div><p class="warn" id="splitError"></p>
 </section>`;
   function acIds(map, states) {
     const prefix = map.mode.slice(7, -10);
     const out = { season: map.season };
     for (const [k, s] of Object.entries({
       status: "sensor.stato_split",
+      duct: "sensor.temperatura_aspirazione",
+      supply: "sensor.temperatura_esterno",
+      gap: "sensor.scostamento_sonde",
+      weight: "sensor.peso_aspirazione_attivo",
+      inside: "sensor.stato_sonde_interne",
+      outside: "sensor.stato_sonda_esterna",
+      idle: "number.peso_aspirazione_ferma",
+      warm: "number.peso_aspirazione_avvio",
+      run: "number.peso_aspirazione_stabile",
+      settle: "number.stabilizzazione_sonde",
+      limit: "number.soglia_scostamento",
+      probe: "sensor.temperatura_split",
       enabled: "switch.controllo_split",
       start: "switch.avvio_split",
       stop: "switch.arresto_split",
@@ -338,7 +350,10 @@ ${[
       $("ecoSplit").textContent = "ECO · " + (state("eco") || "—");
       $("splitPower").textContent = "Accensione / arresto ↗";
       $("vmcTemp").textContent = temp(this.num("t0"));
-      $("splitTemp").textContent = temp(a.current_temperature);
+      $("splitTemp").textContent = obj("probe") ? temp(Number.isFinite(+state("probe")) ? +state("probe") : null) : temp(online ? a.current_temperature : null);
+      $("probeWarn").textContent = state("inside") === "Scostamento elevato"
+        ? "Sonde discordanti • avvio e regolazione dello split sospesi"
+        : !obj("inside") ? "Sonde combinate disponibili con VMC Smart 3.6.0" : "";
       $("splitStatus").textContent =
         state("status") || "Richiede VMC Smart 3.4.0";
       const labels = {
@@ -367,7 +382,7 @@ ${[
       this.shadowRoot.querySelectorAll("[data-acfield]").forEach((b) => {
         const k = b.dataset.acfield;
         b.disabled = !obj(k);
-        b.querySelector("strong").textContent = obj(k)
+        b.querySelector("strong").textContent = obj(k) && !["unknown", "unavailable"].includes(state(k))
           ? state(k) + " " + (obj(k).attributes.unit_of_measurement || "")
           : "—";
       });
