@@ -218,12 +218,13 @@ ${ring("arc" + j, 44, 2)}
 <button data-consent="thermostat">Termostato virtuale split<small>Regola accensione e arresto in base alla temperatura interna VMC.</small></button>
 <button data-acfield="band" style="width:100%;margin:8px 0;white-space:normal"><small>Isteresi split · per lato ↗</small><strong></strong></button>
 <small id="thermoHint"></small>
+<button data-consent="forceStop">Forza spegnimento fuori fascia<small id="forceHint"></small></button>
 </div>
 <small id="thermoMissing">Richiede VMC Smart 3.11.0 o successiva. Verifica le entità del dispositivo.</small>
 <h3>Permessi e condizioni</h3>
 ${[
   ["start", "Avvio automatico", "Richiede anche il permesso temperatura"],
-  ["stop", "Arresto automatico", "A fine fascia se avviato dalla VMC e in fascia con termostato virtuale attivo"],
+  ["stop", "Arresto automatico", "Consente gli arresti programmati e quelli del termostato virtuale"],
   ["set", "Regola temperatura", "Usa gli obiettivi inverno ed estate"],
   ["presence", "Estendi con presenza", "Anche fuori dall’orario programmato"],
   ["free", "Risparmio estivo", "Alza di 1 °C con free cooling favorevole"],
@@ -258,6 +259,7 @@ ${[
       settle: "number.stabilizzazione_sonde",
       limit: "number.soglia_scostamento",
       probe: "sensor.temperatura_split",
+      forceStop: "switch.forza_spegnimento_fuori_fascia",
       thermostat: "switch.termostato_virtuale_split",
       band: "number.isteresi_split",
       enabled: "switch.controllo_split",
@@ -342,6 +344,7 @@ ${[
             if (
               value === "off" &&
               !window.confirm(
+                k === "forceStop" ? `Forzare lo spegnimento fuori fascia per ${this.ac.split}? Con profilo Sincronizzata e termostato attivo può spegnersi subito, anche se acceso manualmente. La pausa manuale resta valida.` :
                 k === "thermostat" ? `Attivare il termostato virtuale per ${this.ac.split}? In fascia può spegnere anche uno split già acceso dopo la pausa manuale.` : `Abilitare «${b.firstChild.textContent}» per ${this.ac.split}? Con il controllo attivo la VMC può inviare comandi allo split.`,
               )
             )
@@ -393,6 +396,14 @@ ${[
       $("thermoPanel").hidden = !available;
       $("thermoMissing").hidden = available;
       const band = Number(state("band"));
+      $("forceHint").textContent =
+        !obj("forceStop") ? "Richiede VMC Smart 3.12.0 o successiva." :
+        !["on","off"].includes(state("forceStop")) ? "Opzione non disponibile." :
+        state("profile") !== "Sincronizzata" ? "Si applica solo al profilo Sincronizzata." :
+        ["thermostat","enabled","stop"].some(k => state(k) !== "on") ?
+          "Richiede termostato virtuale, controllo automatico e arresto attivi." :
+        state("forceStop") === "on" ? "Include gli split accesi manualmente dopo la pausa. Restano valide le protezioni." :
+          "Fuori fascia la VMC spegne solo lo split avviato da lei.";
       const missing = ["enabled", "start", "stop", "set"]
         .filter(k => state(k) !== "on")
         .map(k => ({enabled:"controllo automatico", start:"avvio", stop:"arresto", set:"regolazione temperatura"})[k]);
@@ -439,7 +450,7 @@ ${[
           !["on", "off"].includes(state(k)) ||
           (!on && !online);
         b.setAttribute("aria-pressed", String(on));
-        b.dataset.value = on ? "ON" : "OFF";
+        b.dataset.value = on ? "ON" : state(k) === "off" ? "OFF" : "—";
       });
     }
     setupManagement() {
