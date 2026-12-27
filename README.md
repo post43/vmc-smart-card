@@ -93,3 +93,7 @@ In Regolazione e Clima gli obiettivi invernale ed estivo comandano le stesse ent
 ## Clima • 1.7.0
 
 Con VMC Smart 3.7.0 scegli in Clima → Obiettivi automatici il profilo Sincronizzata, Continua 24h o Ridotta fuori fascia. Tocca Anticipo per impostare da 0 a 180 minuti prima dell’apertura. Imposta i due obiettivi ridotti per inverno ed estate. Fascia prevista segue il programma anche con controllo disattivato. Verifica lo stato del controllo e i permessi prima di attivare la gestione.
+
+## Clima • 1.8.0
+
+Con VMC Smart 3.11.0 o successiva apri Clima → Termostato virtuale. Usa Termostato virtuale split per attivare o disattivare la funzione e tocca Isteresi split per modificare il margine per lato nella finestra di Home Assistant. Con 21 °C e 0,5 °C in inverno avvia a 20,5 °C o meno e arresta a 21,5 °C o più. In estate le soglie si invertono. Verifica gli orari e i permessi di avvio, arresto e regolazione. L’aggiornamento della card non attiva la funzione.
