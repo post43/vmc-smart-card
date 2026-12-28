@@ -224,7 +224,7 @@ ${ring("arc" + j, 44, 2)}
 <button data-consent="forceStop">Forza spegnimento fuori fascia<small id="forceHint"></small></button>
 </div>
 <small id="thermoMissing">Richiede VMC Smart 3.11.0 o successiva. Verifica le entità del dispositivo.</small>
-<h3>Permessi e condizioni</h3>
+<h3>Permessi e condizioni</h3><div class="acPermissions">
 ${[
   ["start", "Avvio automatico", "Richiede anche il permesso temperatura"],
   ["stop", "Arresto automatico", "Consente gli arresti programmati e quelli del termostato virtuale"],
@@ -237,7 +237,7 @@ ${[
       `<button data-consent="${k}">${l}<small>${d}</small></button>`,
   )
   .join("")}
-<h3>Peso della sonda di aspirazione</h3><small>La quota restante proviene dallo split. Umidità e rugiada usano le sonde nei condotti.</small><div class="details"><button data-acfield="idle" style="white-space:normal;overflow-wrap:anywhere"><small>Estrazione ferma</small><strong></strong></button><button data-acfield="warm" style="white-space:normal;overflow-wrap:anywhere"><small>In avvio</small><strong></strong></button><button data-acfield="run" style="white-space:normal;overflow-wrap:anywhere"><small>A regime</small><strong></strong></button><button data-acfield="settle" style="white-space:normal;overflow-wrap:anywhere"><small>Stabilizzazione</small><strong></strong></button><button data-acfield="limit" style="white-space:normal;overflow-wrap:anywhere"><small>Soglia di allarme</small><strong></strong></button></div></div></div><p class="warn" id="splitError"></p>
+</div><h3>Peso della sonda di aspirazione</h3><small>La quota restante proviene dallo split. Umidità e rugiada usano le sonde nei condotti.</small><div class="details"><button data-acfield="idle" style="white-space:normal;overflow-wrap:anywhere"><small>Estrazione ferma</small><strong></strong></button><button data-acfield="warm" style="white-space:normal;overflow-wrap:anywhere"><small>In avvio</small><strong></strong></button><button data-acfield="run" style="white-space:normal;overflow-wrap:anywhere"><small>A regime</small><strong></strong></button><button data-acfield="settle" style="white-space:normal;overflow-wrap:anywhere"><small>Stabilizzazione</small><strong></strong></button><button data-acfield="limit" style="white-space:normal;overflow-wrap:anywhere"><small>Soglia di allarme</small><strong></strong></button></div></div></div><p class="warn" id="splitError"></p>
 </section>`;
   function acIds(map, states) {
     const prefix = map.mode.slice(7, -10);
@@ -1847,7 +1847,7 @@ ${fan(0, "Estrattore", "amber").replace('id="side0"', 'id="exSide"').replace('id
         )
         .join("")}</div>
 <small>Orario usa il livello base fuori fascia. Monitor lascia invariato il motore. Spenta richiede l’arresto.</small><div class="warn" id="exError" role="alert"></div></div></div>
-<p class="warn">Le soglie usano la sonda locale. La temperatura e l’umidità dell’aria di reintegro non sono misurate.</p>
+<p class="warn">Le soglie usano la sonda locale. La temperatura e l’umidità dell’aria di reintegro non sono misurate.</p><div class="extractFolds">
 ${[
   [
     "Regolazione e cicli",
@@ -1887,7 +1887,7 @@ ${[
       `<details class="fold"><summary>${title}</summary><div class="details">${list.map(([k, t]) => `<button data-exinfo="${k}"><small>${t}</small><b></b></button>`).join("")}</div></details>`,
   )
   .join("")}
-<details class="fold" id="exHistory"><summary>Storico · ultime 24 ore</summary><small id="exPeriod"></small><div id="exCharts"></div></details></section>
+<details class="fold" id="exHistory"><summary>Storico · ultime 24 ore</summary><small id="exPeriod"></small><div id="exCharts"></div></details></div></section>
 ${managePanel}${splitPanel}
 <style>
 @container(min-width:740px){
@@ -2005,6 +2005,23 @@ ${managePanel}${splitPanel}
   #ductPanel .curveRow>div{display:grid;grid-template-columns:minmax(76px,1fr) 1fr;align-items:center;gap:5px}
   #ductPanel .curveRow small{font-size:11px}
   #tab5 .mg .details:has(>:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@container(min-width:1000px){
+  #tab4 .extract .details{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #tab4 .quick button{min-height:36px}
+  #tab4>.warn{margin:8px 0}
+  #tab4 .fold{margin:0}
+  .extractFolds{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:7px;align-items:start}
+  .extractFolds:has([open]){grid-template-columns:1fr}
+  .mg :is(.energytable,.schedule) button{padding:5px 8px;min-height:36px}
+  .mg .schedule button small{display:inline;margin-right:6px}
+  .mg .schedule button strong{display:inline}
+  .acPermissions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .acPermissions [data-consent]{margin:0;overflow-wrap:anywhere}
+  .acPermissions button:last-child{grid-column:1/-1}
+}
+@container(min-width:1160px){
+  #tab4 .quick{grid-template-columns:repeat(5,minmax(0,1fr))}
 }
 </style>
 <section id="tab7" hidden><div class="caps">PROFILI · DOPPIO FLUSSO</div><strong id="pfState"></strong><div id="pfList"></div><div role="alert" id="pfError"></div></section><details id="missing" hidden><summary>Entità mancanti</summary><small id="missingList"></small></details>
