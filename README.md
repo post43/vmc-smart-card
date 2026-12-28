@@ -121,3 +121,15 @@ La stagione attiva comunica il ciclo richiesto a Clima Smart. Per i dual configu
 Con VMC Smart 3.16.0 la schermata principale del doppio flusso mostra il tempo per un volume e i tempi al 95% e 99% in minuti e secondi. Premi **Ricambio rapido** e conferma per richiedere il livello 10 su entrambe le ventole. Durante il ciclo compaiono avanzamento e tempi residui. Puoi annullare in qualsiasi momento. Al 99% stimato o dopo 60 minuti riprende il programma. Il Boost da 15 minuti resta separato.
 
 L'entità attesa è switch.<prefisso>_ricambio_rapido. Per un identificativo personalizzato usa la chiave renewal sotto entities. Senza questa entità il pannello rimane nascosto. Le stime dipendono dalle portate configurate e da una miscelazione ideale. Non indicano la sicurezza sanitaria del locale.
+
+## Profili · 2.0.0
+
+Aggiorna VMC Smart alla 4.0.0 e riavvia Home Assistant. Con un utente amministratore apri **Profili** sulla scheda della VMC a doppio flusso. Il gestore parte disattivato. La scheda usa lo stesso identificativo renewal del ricambio rapido.
+
+1. Scegli un modello, premi **Modifica** oppure **Duplica**. Una copia nasce senza fasce e senza entità per evitare di attivare due regole insieme.
+2. Imposta nome, emoji, colore, priorità, ventilazione, gestione dello split e durata. Le temperature sono applicate solo con i permessi già concessi. Pausa sospende i comandi allo split senza spegnerlo.
+3. Aggiungi le fasce orarie e scegli i giorni. La condizione opzionale usa lo stato grezzo, ad esempio on per un sensore binario oppure > 900 per una soglia numerica di esempio. Non usare dati identificativi dei pazienti.
+4. **Salva** riporta al programma di base con gestore spento. Terminata la configurazione, scegli **Usa regole**. **Attiva** seleziona direttamente un profilo, ignorando i suoi orari. Durata zero mantiene la selezione fino al cambio manuale, salvo Ricambio. Le regole vengono rivalutate ogni 20 secondi circa.
+5. Per concatenare una visita e un ricambio, configura una condizione adatta per **Visita in corso**, seleziona **Tra pazienti** alla fine e lascia **Riprendi regole** in quest'ultimo. Per una visita avviata a mano indica una durata, oppure avvia il ricambio a mano. Il 99% è una stima e non certifica la sicurezza del locale.
+
+I profili e le sequenze sono descritti nel [manuale dell'integrazione](https://github.com/post43/ha-vmc-smart#profili--400).
