@@ -313,6 +313,100 @@ ${[
     getGridOptions() {
       return { columns: 12, rows: "auto", min_columns: 6 };
     }
+    nextProfile(cfg, active, data, now=new Date()) {
+      const zone=this.h.config?.time_zone;
+      const next=cfg.items.find(x=>x.id===active?.next);
+      const suffix=next?" → "+next.name:" → rivalutazione regole";
+      const format=d=>d.toLocaleString("it-IT",{timeZone:zone,weekday:"short",hour:"2-digit",minute:"2-digit"});
+      if(active?.mode==="Ricambio" && this.state("renewal")==="on"){
+        const estimate=data.to99==null?"":" · circa "+Math.ceil(data.to99/60)+" min";
+        return "Al 99% stimato"+estimate+(next?" → "+next.name:" → ripresa");
+      }
+      const deadline=cfg.until ? "Scadenza "+format(new Date(cfg.until*1000))+suffix : "";
+      if(cfg.manual) return deadline||"Fino a un cambio manuale";
+      const parts=Object.fromEntries(new Intl.DateTimeFormat("en-GB",{
+        timeZone:zone,year:"numeric",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23"
+      }).formatToParts(now).map(x=>[x.type,x.value]));
+      const day=(new Date(Date.UTC(+parts.year,+parts.month-1,+parts.day)).getUTCDay()+6)%7;
+      const minute=+parts.hour*60 + +parts.minute;
+      const mins=s=>Number(s.slice(0,2))*60+Number(s.slice(3));
+      const spans=[], times=new Set();
+      for(const x of cfg.items) for(const slot of x.slots){
+        const full=slot.start===slot.end;
+        const start=full?0:mins(slot.start);
+        let end=full?1440:mins(slot.end);
+        if(end<=start)end+=1440;
+        for(let d=-1;d<=8;d++)if(slot.days.includes((day+d+7)%7)){
+          const a=d*1440+start,b=d*1440+end;
+          spans.push({x,a,b});times.add(a);times.add(b);
+        }
+      }
+      const scheduled=t=>{
+        const present=new Set(spans.filter(s=>s.a<=t&&t<s.b).map(s=>s.x));
+        return cfg.items.filter(x=>present.has(x)&&!x.entity).sort((a,b)=>b.priority-a.priority)[0];
+      };
+      if(active?.entity) return [deadline,"Cambio legato al sensore"+(next?" → "+next.name:"")].filter(Boolean).join(" · ");
+      if(scheduled(minute)?.id!==active?.id)
+        return deadline||"In attesa della prossima regola";
+      for(const t of [...times].sort((a,b)=>a-b)){
+        if(t<=minute||t>minute+10080)continue;
+        const upcoming=scheduled(t);
+        if(upcoming?.id===active?.id)continue;
+        const when=(Math.floor(t/1440)===0?"oggi":weekdays[(day+Math.floor(t/1440))%7])+
+          " "+String(Math.floor(t/60)%24).padStart(2,"0")+":"+String(t%60).padStart(2,"0");
+        const ends=active&&!spans.some(s=>s.x===active&&s.a<=t&&t<s.b);
+        const label=((ends&&next)||upcoming)?.name||"programma di base";
+        return deadline||"Da orario · "+when+" → "+label;
+      }
+      return deadline||(cfg.items.some(x=>x.entity)?"In attesa dei sensori":"Nessun cambio programmato");
+    }
+    refreshProfileHome() {
+      const $=this.$, data=this.profileData(), cfg=data?.profiles;
+      const enabled=cfg?.enabled===true && this.good("renewal");
+      $("pfHome").hidden=!enabled;
+      const advanced=$("pfAdvanced");
+      if(this.homeEnabled!==enabled){
+        this.homeEnabled=enabled;
+        advanced.open=false;
+        advanced.hidden=!enabled;
+        const mode=$("mode").parentElement;
+        const controls=[mode,mode.nextElementSibling,$("setpoint")];
+        if(enabled)advanced.append(...controls);
+        else advanced.after(...controls);
+        $("pfSummary").hidden=!enabled;
+        $("pfWarning").hidden=!enabled;
+        $("pfHomeError").textContent="";
+      }
+      if(!enabled)return;
+      const x=cfg.items.find(t=>t.id===cfg.active);
+      const direct=!!cfg.manual;
+      $("pfHome").style.borderLeftColor=x?.color||"var(--mint)";
+      $("pfHomeName").textContent=x?x.icon+" "+x.name:"Programma di base";
+      $("pfHomeType").textContent=direct?"PROFILO SELEZIONATO":"AUTO PROFILI";
+      const reason=direct?"Selezione diretta o sequenza":!x?"Nessuna regola applicabile":
+        [x.slots.length?"Fascia oraria":"",x.entity?x.entity+" "+x.op+" "+x.value:"","Priorità "+x.priority].filter(Boolean).join(" · ");
+      $("pfHomeReason").textContent=reason+(cfg.missing?.length?" · Sensore non disponibile":"");
+      const override=this.state("renewal")==="on"?"Ricambio rapido":this.state("boost")==="on"?"Boost":"";
+      const program=x?.mode==="Intermittente"?"Intermittente":this.state("mode");
+      $("pfHomeMode").textContent=[override,"Programma "+program,
+        program==="ACH"&&this.good("ach")?this.fmt(this.num("ach"))+" ricambi/h":"",
+        x?"Split · "+x.climate:""].filter(Boolean).join(" · ");
+      this.pfMinute=Math.floor(Date.now()/60000);
+      $("pfHomeNext").textContent=this.nextProfile(cfg,x,data);
+      const admin=!!this.h.user?.is_admin;
+      $("pfHomeControls").hidden=!admin;
+      $("pfAuto").setAttribute("aria-pressed",String(!direct));
+      $("pfAuto").disabled=!direct||!!this.profileBusy;
+      const picker=$("pfPicker"), key=JSON.stringify(cfg.items.map(t=>[t.id,t.name,t.icon]));
+      if(this.pickerKey!==key){
+        this.pickerKey=key;
+        picker.replaceChildren();
+        for(const [id,label] of [["","Scegli un profilo…"],...cfg.items.map(t=>[t.id,t.icon+" "+t.name])]){
+          const opt=document.createElement("option");opt.value=id;opt.textContent=label;picker.append(opt);
+        }
+      }
+      picker.disabled=!!this.profileBusy;
+    }
     profileData() {
       return this.h.states[this.map.renewal]?.attributes;
     }
@@ -320,7 +414,7 @@ ${[
       const data=this.profileData(), cfg=data?.profiles;
       if (!cfg || this.profileBusy || !this.h.user?.is_admin) return;
       if (this.draft && (this.draft.rev!==cfg.rev || this.draft.entry!==data.profile_entry)) {
-        this.$("pfError").textContent="Sono presenti modifiche più recenti. Annulla e riapri.";
+        this.$("pfHomeError").textContent=this.$("pfError").textContent="Sono presenti modifiche più recenti. Annulla e riapri.";
         return;
       }
       const message={
@@ -330,6 +424,7 @@ ${[
         disable:"Disattivare i profili e ripristinare il programma di base?"
       };
       if (!window.confirm(message[action])) return;
+      this.$("pfHomeError").textContent="";
       this.profileBusy=true;
       this.$("pfError").textContent="";
       try {
@@ -339,7 +434,9 @@ ${[
       } catch(e) {
         this.$("pfError").textContent=e.message||"Operazione non riuscita";
       } finally {
+        this.$("pfHomeError").textContent=this.$("pfError").textContent;
         this.profileBusy=false;
+        this.refreshProfileHome();
         this.refreshProfiles();
       }
     }
@@ -989,6 +1086,7 @@ ${[
     clock() {
       if (!this.h || !this.$) return;
       this.airClock();
+      if(this.homeEnabled && this.tab===0 && this.pfMinute!==Math.floor(Date.now()/60000)) this.refreshProfileHome();
       this.exClock();
       const active = this.state("boost") === "on",
         end = Number(
@@ -1244,6 +1342,7 @@ ${[
       this.loaded = 0;
       if (!/^[a-z0-9_]+$/.test(c.prefix || "vmc"))
         throw Error("Usa il prefisso degli ID in minuscolo");
+      this.homeEnabled=null; this.pickerKey=null;
       this.draft=null; this.pfSignature=null;
       this.cfg = c;
       this.exReq = null;
@@ -1264,8 +1363,24 @@ ${[
 <nav>${tabs.map((t, i) => `<button data-tab="${i}">${t}</button>`).join("")}</nav>
 <div class="warn" role="alert" id="err"></div>
 <section id="tab0"><div class="plant"><div class="system">${fan(1, "Immissione", "sky")}<div class="center">${svg(ring("achArc", 44, 4) + '<g id="marker"><path d="M50 40m0 -39v10" stroke="var(--amber)" stroke-width="2.6" stroke-linecap="round"/><circle cx="50" cy="6" r="2" fill="var(--amber)"/></g>')}<div><span class="caps">ACH stimati</span><b id="changes"></b><small id="target"></small></div></div>${fan(0, "Estrazione", "amber")}</div>
-<div class="commands"><label class="line">Programma<select id="mode">${modeList.map((m) => `<option>${m}</option>`).join("")}</select></label>
-<div class="quick">${modeList.map((m) => `<button data-mode="${m}">${m}</button>`).join("")}</div><div id="setpoint"><label class="between" style="margin-top:12px" for="slider"><span id="label"></span><output id="out"></output></label><input id="slider" type="range"></div>
+<div class="commands">
+<div id="pfHome" hidden>
+<div class="caps" id="pfHomeType"></div>
+<strong id="pfHomeName"></strong>
+<small id="pfHomeReason"></small>
+<div id="pfHomeMode"></div>
+<div id="pfHomeNext"></div>
+<div id="pfHomeControls">
+<select id="pfPicker" aria-label="Attiva profilo"></select>
+<div class="pfGrid"><button id="pfAuto">Auto profili</button><button id="pfOff">Disattiva profili</button></div>
+</div>
+<button id="pfManage">Gestisci profili</button>
+<div role="alert" id="pfHomeError"></div>
+</div>
+<details id="pfAdvanced" open><summary id="pfSummary" hidden>Regolazione avanzata</summary>
+<small id="pfWarning" hidden>Cambiare programma o obiettivo disattiva i profili.</small>
+<label class="line">Programma<select id="mode">${modeList.map((m) => `<option>${m}</option>`).join("")}</select></label>
+<div class="quick">${modeList.map((m) => `<button data-mode="${m}">${m}</button>`).join("")}</div><div id="setpoint"><label class="between" style="margin-top:12px" for="slider"><span id="label"></span><output id="out"></output></label><input id="slider" type="range"></div></details>
 <div class="duo" style="margin-top:10px"><button id="boost">Boost · 15 min</button><button id="cool">Free cooling</button></div>
 <div id="airPanel" hidden style="margin-top:14px;border-top:1px solid currentColor;padding-top:10px">
 <div class="caps">RICAMBIO ARIA · STIMA</div>
@@ -1391,6 +1506,15 @@ ${[
 <details class="fold" id="exHistory"><summary>Storico · ultime 24 ore</summary><small id="exPeriod"></small><div id="exCharts"></div></details></section>
 ${managePanel}${splitPanel}
 <style>
+#pfHome{display:grid;gap:8px;min-width:0;padding:14px;border:1px solid var(--line);border-left:4px solid var(--mint);border-radius:16px;background:#8881;overflow-wrap:anywhere}
+#pfHomeName{font-size:1.2em}
+#pfHomeNext{color:var(--mint);font-size:.92em}
+#pfHomeControls{display:grid;gap:8px}
+#pfHome button,#pfPicker{min-width:0;width:100%;white-space:normal}
+#pfSummary{cursor:pointer;padding:12px 0}
+#pfWarning,#pfHomeError{color:var(--amber)}
+#pfSummary[hidden]::marker{content:""}
+#pfAdvanced:has(#pfSummary[hidden]){display:contents}
 #tab7,#pfList,.pfRow{display:grid;gap:10px;min-width:0;overflow-wrap:anywhere}
 #tab7[hidden]{display:none}
 .pfRow{border:1px solid var(--line);border-radius:16px;padding:12px}
@@ -1406,6 +1530,14 @@ ${managePanel}${splitPanel}
 <section id="tab7" hidden><div class="caps">PROFILI · DOPPIO FLUSSO</div><strong id="pfState"></strong><div id="pfList"></div><div role="alert" id="pfError"></div></section><details id="missing" hidden><summary>Entità mancanti</summary><small id="missingList"></small></details>
 </main><footer aria-live="polite" id="status"></footer></ha-card>`;
       this.$ = (k) => root.getElementById(k);
+      this.$("pfPicker").onchange=e=>{
+        const profile=e.target.value;
+        e.target.value="";
+        if(profile)this.profileCommand("select",{profile});
+      };
+      this.$("pfAuto").onclick=()=>this.profileCommand("auto");
+      this.$("pfOff").onclick=()=>this.profileCommand("disable");
+      this.$("pfManage").onclick=()=>{this.tab=7;this.refresh();};
       this.setupManagement();
       this.setupSplit();
       this.$("title").textContent = c.title || "Ventilazione";
@@ -1527,11 +1659,13 @@ ${managePanel}${splitPanel}
       const mode = this.state("mode");
       this.refresh();
       if (this.busy || !this.good(k) || !this.good("mode")) return;
+      if (["manual","ach","rh"].includes(k) && this.profileData()?.profiles?.enabled &&
+          !window.confirm("Modificare il valore e disattivare i profili?")) return;
       if (
         k === "mode" &&
         val !== mode &&
         !window.confirm(
-          `Selezionare ${val}? ` +
+          `Selezionare ${val}? ` + (this.profileData()?.profiles?.enabled?"I profili saranno disattivati. ":"") +
             (val === "Monitor"
               ? "Le ventole mantengono lo stato attuale."
               : "Il programma può comandare entrambe le ventole."),
@@ -1588,6 +1722,7 @@ ${managePanel}${splitPanel}
       this.refreshExtract();
       this.refreshSplit();
       this.refreshProfiles();
+      this.refreshProfileHome();
       this.management();
       this.clock();
       const $ = this.$,
