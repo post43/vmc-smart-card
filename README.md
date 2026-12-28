@@ -107,3 +107,11 @@ Con VMC Smart 3.12.0 e VMC Smart Card 1.9.0 apri **Clima → Termostato virtuale
 Con VMC Smart 3.13.0 e VMC Smart Card 1.10.0, durante la pausa manuale apri **Clima → Autorizzazione VMC → Riprendi automazione**. Il pulsante termina la pausa e rivaluta subito la fascia e la temperatura. Lo split può accendersi o spegnersi secondo le regole attive. I permessi, le protezioni e l’intervallo tra comandi restano validi.
 
 Lo stato split mostra negli attributi la scadenza e la variazione rilevata (modalità o temperatura impostata). La variazione non identifica chi ha inviato il comando. Un valore di temperatura temporaneamente assente e la sua prima lettura valida a modalità invariata non avviano una pausa.
+
+## Auto caldo/freddo · VMC Smart 3.14.0 e Card 1.11.0
+
+In **Clima → Termostato virtuale** abilita Auto caldo/freddo per il singolo split. La funzione è disattivata all’installazione. Richiede controllo automatico, termostato virtuale, avvio, arresto e setpoint per un ciclo completo. Se disattivi Auto, torna la scelta stagionale. La funzione usa le modalità heat e cool dello split.
+
+Gli obiettivi Inverno ed Estate definiscono la zona di comfort. Con 21–26 °C e isteresi di 0,5 °C il riscaldamento parte a 20,5 °C o meno e si ferma a 21 °C. Il raffrescamento parte a 26,5 °C o più e si ferma a 26 °C. I comandi rispettano la pausa manuale e l’intervallo di cinque minuti. Per invertire il ciclo occorrono almeno dieci minuti dallo spegnimento rilevato. Con Ridotta si usano i limiti ridotti fuori orario. Sincronizzata conserva le regole di arresto fuori fascia.
+
+La stagione attiva comunica il ciclo richiesto a Clima Smart. Per i dual configura entrambe le unità nello stesso gruppo di Clima Smart e abilita la zona. Se lo split è registrato in Clima Smart, Auto attende un consenso aggiornato per la direzione richiesta e verifica le altre unità del gruppo prima di partire. Senza una zona associata non può riconoscere un dual. Con Free cooling e Risparmio estivo abilitati, in fascia ordinaria e con aria esterna favorevole, la VMC concede un ulteriore grado di margine prima di avviare il compressore in raffrescamento.
