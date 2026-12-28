@@ -101,3 +101,9 @@ Con VMC Smart 3.11.0 o successiva apri Clima → Termostato virtuale. Usa Termos
 ## Forza spegnimento fuori fascia
 
 Con VMC Smart 3.12.0 e VMC Smart Card 1.9.0 apri **Clima → Termostato virtuale → Forza spegnimento fuori fascia**. L’opzione è spenta di default. Con profilo Sincronizzata, controllo automatico, termostato virtuale e arresto attivi, la VMC può spegnere lo split anche se avviato da altri. Se è già fuori fascia, può spegnerlo subito. Restano valide la pausa manuale, la protezione di 5 minuti tra comandi, le modalità protette e la verifica della stagione. La presenza autorizzata e l’anticipo estendono la fascia. Continua 24h e Ridotta mantengono le rispettive regole. Disattivare la forzatura non riaccende lo split.
+
+## Ripresa della regolazione
+
+Con VMC Smart 3.13.0 e VMC Smart Card 1.10.0, durante la pausa manuale apri **Clima → Autorizzazione VMC → Riprendi automazione**. Il pulsante termina la pausa e rivaluta subito la fascia e la temperatura. Lo split può accendersi o spegnersi secondo le regole attive. I permessi, le protezioni e l’intervallo tra comandi restano validi.
+
+Lo stato split mostra negli attributi la scadenza e la variazione rilevata (modalità o temperatura impostata). La variazione non identifica chi ha inviato il comando. Un valore di temperatura temporaneamente assente e la sua prima lettura valida a modalità invariata non avviano una pausa.
