@@ -1,0 +1,20 @@
+name: Release 1.12.0
+on:
+  push:
+    branches: ['release/renewal-1.12.0']
+    paths: ['.github/workflows/renewal-once.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'post43/vmc-smart-card' && github.event.before == 'f61d59b543a12eb92f161af035b44179bb044d4f'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/post43/vmc-smart-card/contents/dist/vmc-smart-card.js?ref=f61d59b543a12eb92f161af035b44179bb044d4f --jq .content | base64 -d > vmc-smart-card.js
+          test -s vmc-smart-card.js
+          node --check vmc-smart-card.js
+          gh release create v1.12.0 vmc-smart-card.js --repo post43/vmc-smart-card --target f61d59b543a12eb92f161af035b44179bb044d4f --title "VMC Smart Card 1.12.0" --notes "Ricambio rapido al 99% stimato, tempi al 95% e 99%, annullamento e ripresa del programma. Stime indicative basate sulle portate configurate."
