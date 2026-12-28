@@ -164,3 +164,15 @@ Con VMC Smart 4.1.0 apri **Taratura**. Seleziona una copia per confrontare volum
 - **FA150 · nominale** usa 689 m³/h e azzera i punti di misura nella sola anteprima. Senza misure usa la proporzione lineare. Verifica volume e diametro prima di usarlo.
 - **Salva copia in HA** conserva i dati su Home Assistant con un nome nuovo, senza attivare la copia. Per la taratura strumentale trascrivi le portate verificate nella griglia dei dieci livelli. I campi di confronto in m/s, m³/h e Pa restano temporanei.
 - **Applica profilo** richiede conferma e può modificare i livelli richiesti dal programma attivo. **Elimina copia** è disponibile soltanto per tarature non protette. Questi comandi sono riservati agli amministratori.
+
+## Taratura unificata · 2.4.0
+
+Richiede VMC Smart 4.2.0. Il flusso seguente sostituisce le precedenti sezioni separate di confronto e trascrizione.
+
+1. In **Taratura** carica un profilo di partenza e controlla il volume servito e la portata nominale. Le modifiche rimangono in una bozza.
+2. In **Simulazione** inserisci diametri interni, lunghezze e numero di curve a 45°. Specifica il coefficiente per curva e la somma dei coefficienti degli altri raccordi, senza contare due volte le curve. Servono anche la pressione a portata zero e, in presenza di filtro, una perdita alla relativa portata di riferimento. **Calcola e compila le portate** aggiorna tutti i punti vuoti o simulati. Per ripartire da zero usa **Azzera portate della bozza**.
+3. In **Anemometro** seleziona il livello realmente in funzione. Inserisci direttamente m³/h o la velocità media in m/s di uno o entrambi i rami. Il calcolo usa Q = 3600 × v × π × (diametro interno in metri / 2)². Non usare una singola lettura al centro della bocchetta come velocità media. **Inserisci nella tabella** sostituisce i punti corrispondenti e avanza se sono stati compilati entrambi. La card non comanda le ventole per misurare.
+4. Controlla le 10 righe e gli ACH per livello. Le letture registrate e i valori manuali prevalgono sulla simulazione. Zero libera il punto e riattiva la stima lineare in assenza di ricalcolo. Una curva decrescente blocca il salvataggio. Se modifichi i parametri della simulazione ricalcola prima di salvare.
+5. Dai un nome e premi **Salva copia in HA**. Solo **Applica profilo**, dopo conferma, aggiorna il controllo. Le singole portate sono salvate in m³/h con origine e parametri del modello. Le velocità grezze non vengono archiviate.
+
+**Esempio FA150** imposta 689 m³/h nominali, diametro interno ipotizzato 118,6 mm, due rami da 4,5 m e due curve per ramo. I numeri di prova (300 Pa di pressione a portata zero, K 0,25 per curva, altri raccordi K 1, filtro 50 Pa a 100 m³/h) servono solo a esplorare il modello. Non rappresentano una curva FA150 verificata né la resistenza misurata del filtro. La tabella usa la minore delle due portate per calcolare gli ACH bilanciati. I risultati simulati non dimostrano l'effettivo ricambio di un locale.
