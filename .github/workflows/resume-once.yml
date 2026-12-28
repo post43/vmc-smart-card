@@ -1,0 +1,20 @@
+name: Release 1.10.0
+on:
+  push:
+    branches: ['release/resume-1.10.0']
+    paths: ['.github/workflows/resume-once.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'post43/vmc-smart-card' && github.event.before == '9878ee5c0ea7daa7d236b0e0809a47d56b4452fd'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/post43/vmc-smart-card/contents/dist/vmc-smart-card.js?ref=9878ee5c0ea7daa7d236b0e0809a47d56b4452fd --jq .content | base64 -d > vmc-smart-card.js
+          test -s vmc-smart-card.js
+          node --check vmc-smart-card.js
+          gh release create v1.10.0 vmc-smart-card.js --repo post43/vmc-smart-card --target 9878ee5c0ea7daa7d236b0e0809a47d56b4452fd --title "VMC Smart Card 1.10.0" --notes "Riprendi automazione nella sezione Clima durante la pausa manuale. Indicazione della variazione rilevata e gestione delle letture incomplete. Richiede VMC Smart 3.13.0 e Card 1.10.0. Restano valide le protezioni."
