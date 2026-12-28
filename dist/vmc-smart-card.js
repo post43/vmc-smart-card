@@ -1889,6 +1889,57 @@ ${[
 <details class="fold" id="exHistory"><summary>Storico · ultime 24 ore</summary><small id="exPeriod"></small><div id="exCharts"></div></details></section>
 ${managePanel}${splitPanel}
 <style>
+@container(min-width:740px){
+  main:has(#tab0:not([hidden])){padding:14px 18px 12px}
+  main:has(#tab0:not([hidden]))>header{margin-bottom:6px}
+  main:has(#tab0:not([hidden]))>nav{max-width:none}
+  #tab0{grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);grid-template-rows:min-content 1fr;align-items:start;gap:0 18px;margin-top:12px}
+  #tab0 .plant{display:contents}
+  #tab0 .system{grid-area:1/1;padding:0 0 6px}
+  #tab0 .center{max-width:198px}
+  #tab0 .center b{font-size:clamp(28px,3.2cqw,39px)}
+  #tab0 .side svg{width:62%;max-width:110px;margin:4px auto}
+  #tab0 .ctrl{grid-area:2/1;margin:0}
+  #tab0 .commands{grid-area:1/2/3/3;border-left:1px solid var(--line);padding-left:18px;min-width:0;align-self:stretch}
+  #tab0 #context{margin:0 0 8px;padding:7px 0;gap:8px;flex-wrap:wrap}
+  #tab0 .box{padding:9px 12px}
+  #tab0 .box .line{margin:5px 0}
+  #tab0 .box svg{width:clamp(36px,4cqw,46px)}
+  #tab0 .box small{line-height:1.35}
+  #tab0 .delta{margin-top:8px;padding:7px 0}
+  #tab0 .meta{margin:8px 0 0}
+  #tab0 .meta span{padding:9px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:3px}
+  #tab0 .meta strong{margin:0;font-size:16px}
+  #tab0 #pfHome{padding:11px 13px;gap:5px}
+  #tab0 #pfHomeControls{gap:6px}
+  #tab0 #pfHomeError:empty{display:none}
+  #tab0 #pfSummary{margin-top:7px;padding:7px 0}
+  #tab0 .commands :is(button,select){min-height:37px;padding:7px 8px}
+  #tab0 #achPreview{display:block;margin-top:6px}
+  #tab0 #airPanel{margin-top:10px!important;padding-top:9px!important;border-color:var(--line)!important;display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center}
+  #tab0 #airTime{margin:0!important;font-size:12px}
+  #tab0 #airBar,#tab0 #airState,#tab0 #airEta,#tab0 #renewal,#tab0 #airPanel small{grid-column:1/-1}
+  #tab0 #airEta{margin:0 0 3px!important;font-size:13px}
+  #tab0 #airPanel small{font-size:11px}
+  #tab0 .quick{margin:8px 0}
+  #tab0 #slider{margin:6px 0}
+  ha-card:has(#tab0:not([hidden])) #status{padding:8px 18px}
+}
+@container(min-width:1000px){
+  #tab0 #pfHome{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+  #tab0 #pfManage{grid-area:1/2/3/3}
+  #tab0 :is(#pfHomeReason,#pfHomeMode,#pfHomeNext,#pfHomeControls,#pfHomeError){grid-column:1/-1}
+  #tab0 #pfHomeControls{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);margin-top:4px}
+  #tab0 #pfHomeControls button{font-size:13px}
+  #tab0 #airState{grid-column:1}
+  #tab0 #airEta{grid-column:1/-1}
+  #tab0 #renewal{grid-area:3/2/4/3}
+}
+@container(min-width:1160px){
+  main:has(#tab0:not([hidden])){display:grid;grid-template-columns:minmax(345px,1fr) minmax(0,2fr);gap:0 16px;align-items:center}
+  main:has(#tab0:not([hidden]))>header{margin:0}
+  main:has(#tab0:not([hidden]))>:not(header,nav){grid-column:1/-1}
+}
 #pfHome{display:grid;gap:8px;min-width:0;padding:14px;border:1px solid var(--line);border-left:4px solid var(--mint);border-radius:16px;background:#8881;overflow-wrap:anywhere}
 #pfHomeName{font-size:1.2em}
 #pfHomeNext{color:var(--mint);font-size:.92em}
