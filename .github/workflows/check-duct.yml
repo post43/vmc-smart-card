@@ -1,0 +1,23 @@
+name: Test condotti
+on:
+  push:
+    branches: ['test/duct-3c09737']
+    paths: ['.github/workflows/check-duct.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    if: github.event.before == '3c09737ed67f0ea4530fcdb6d4de6d881f837886'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test card
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir dist
+          for file in dist/vmc-smart-card.js profiles.test.html; do
+            gh api "repos/post43/vmc-smart-card/contents/$file?ref=3c09737ed67f0ea4530fcdb6d4de6d881f837886" --jq .content | base64 -d > "$file"
+          done
+          unset GH_TOKEN
+          google-chrome --headless --disable-gpu --no-sandbox --virtual-time-budget=2000 --dump-dom "file://$PWD/profiles.test.html" > check.html
+          grep -q '<body>VMC_PROFILE_OK' check.html || { echo "::error::$(head -c 700 check.html)"; exit 1; }
