@@ -403,6 +403,69 @@ ${[
       }
       picker.disabled=!!this.profileBusy;
     }
+    achInfo() {
+      const volume=this.num("volume"), flow=this.num("flow");
+      const attrs=this.h.states[this.map.ach]?.attributes||{};
+      if(attrs.ach_error)return {error:attrs.ach_error};
+      if(!(volume>0 && flow>0))return {error:"Verifica volume e portata nominale"};
+      let calibrated=0;
+      const curves=[[],[]];
+      for(const j of [0,1])for(let i=1;i<=10;i++){
+        const raw=this.num("q"+j+"_"+i);
+        if(raw===null || raw<0)return {error:"Taratura non disponibile · verifica le entità"};
+        const q=raw||flow*i/10;
+        if(raw)calibrated++;
+        if(q<curves[j].at(-1))return {error:"Curva non crescente · "+(j?"immissione":"estrazione")+" livello "+i};
+        curves[j].push(q);
+      }
+      const capacity=Math.min(curves[0][9],curves[1][9])/volume;
+      const max=Math.min(50,attrs.max??50,attrs.ach_limit??50,Math.floor(capacity*10+1e-9)/10);
+      if(max<0.1)return {error:"Portata insufficiente per 0,1 ACH"};
+      return {capacity,max,curves,volume,calibrated};
+    }
+    previewAch(goal,info=this.achInfo()){
+      const msg=this.$("achPreview");
+      if(info.error){msg.textContent=info.error;return;}
+      const {capacity,max,curves,volume,calibrated}=info;
+      const note=calibrated===0?"Stima nominale":calibrated===20?"Da tarature inserite":"Taratura parziale";
+      const cap=note+" · capacità "+this.fmt(capacity,2)+" ACH · limite "+this.fmt(max);
+      if(goal==null || goal>max || goal<0.1){
+        msg.textContent=cap+" · "+(goal==null?"Obiettivo assente":"Obiettivo fuori scala");
+        return;
+      }
+      const [e,i]=curves.map(c=>c.findIndex(q=>q+1e-8>=goal*volume));
+      const rate=Math.min(curves[0][e],curves[1][i])/volume;
+      msg.textContent=cap+"\n"+(i===e?"Livello "+(i+1):"Immissione "+(i+1)+" · estrazione "+(e+1))+
+        " → "+this.fmt(rate,2)+" ACH stimati";
+    }
+    showAchTable(info){
+      const wrap=this.$("achTable"), key=JSON.stringify(info);
+      if(this.achKey===key)return;
+      this.achKey=key;
+      wrap.replaceChildren();
+      if(info.error){wrap.textContent=info.error;return;}
+      const {curves,volume,calibrated}=info;
+      const note=document.createElement("p");
+      note.textContent=calibrated+"/20 portate inserite · * stima lineare. ACH calcolati sulla portata minore a parità di livello.";
+      wrap.append(note);
+      const table=document.createElement("table");
+      table.style.cssText="width:100%;text-align:right;font-size:13px;font-variant-numeric:tabular-nums";
+      const row=(values,header=false)=>{
+        const tr=table.insertRow();
+        for(const v of values){
+          const cell=document.createElement(header?"th":"td");
+          cell.textContent=v;
+          cell.style.cssText="padding:5px 2px;border-bottom:1px solid var(--line)";
+          tr.append(cell);
+        }
+      };
+      row(["Liv.","Imm. m³/h","Estr. m³/h","ACH"],true);
+      for(let k=0;k<10;k++){
+        const q=j=>this.fmt(curves[j][k],1)+(this.num("q"+j+"_"+(k+1))?"":"*");
+        row([k+1,q(1),q(0),this.fmt(Math.min(curves[1][k],curves[0][k])/volume,2)]);
+      }
+      wrap.append(table);
+    }
     profileData() {
       return this.h.states[this.map.renewal]?.attributes;
     }
@@ -495,7 +558,11 @@ ${[
           field("mode","Ventilazione",["Automatica","ACH","Base","Manuale","Intermittente","Ricambio"]);
           field("climate","Split",["Eredita","Comfort","Ridotta","Pausa"]);
           const num=(key,label)=>field(key,label,"number");
-          if(x.mode==="ACH") num("ach","Ricambi/ora").step="0.1";
+          if(x.mode==="ACH"){
+            const info=this.achInfo();
+            const field=num("ach",info.error||"ACH · max "+this.fmt(info.max));
+            field.step="0.1";field.min="0.1";field.max=info.max??0.1;
+          }
           if(["Base","Automatica"].includes(x.mode)) num("low","Minimo");
           if(["Manuale","Intermittente","Automatica"].includes(x.mode)) num("day","Livello");
           if(x.mode==="Automatica"){num("high","Massimo");num("rh","Umidità %");}
@@ -532,6 +599,13 @@ ${[
           el(list,"small","Senza orari o sensore il profilo è manuale. Se configurati entrambi devono coincidere. Orari uguali coprono la giornata. Il numero di priorità più alto prevale.");
           const actions=el(list,"div",null,"pfGrid");
           btn(actions,"Salva",()=>{
+            if(x.mode==="ACH"){
+              const info=this.achInfo();
+              if(info.error||!Number.isFinite(x.ach)||x.ach<0.1||x.ach>info.max){
+                $("pfError").textContent=info.error||"Obiettivo ACH fuori scala · massimo "+this.fmt(info.max);
+                return;
+              }
+            }
             const items=cfg.items.filter(t=>t.id!==x.id);
             if(!src||copy) items.push(x);
             else items.splice(cfg.items.findIndex(t=>t.id===x.id),0,x);
@@ -1338,7 +1412,7 @@ ${[
       this.loaded = 0;
       if (!/^[a-z0-9_]+$/.test(c.prefix || "vmc"))
         throw Error("Usa il prefisso degli ID in minuscolo");
-      this.homeEnabled=null; this.pickerKey=null;
+      this.achKey=null; this.homeEnabled=null; this.pickerKey=null;
       this.draft=null; this.pfSignature=null;
       this.cfg = c;
       this.exReq = null;
@@ -1376,7 +1450,7 @@ ${[
 <button id="pfSummary" aria-controls="pfAdvanced" aria-expanded="false" hidden>Regolazione avanzata</button><div id="pfAdvanced">
 <small id="pfWarning" hidden>Cambiare programma o obiettivo disattiva i profili.</small>
 <label class="line">Programma<select id="mode">${modeList.map((m) => `<option>${m}</option>`).join("")}</select></label>
-<div class="quick">${modeList.map((m) => `<button data-mode="${m}">${m}</button>`).join("")}</div><div id="setpoint"><label class="between" style="margin-top:12px" for="slider"><span id="label"></span><output id="out"></output></label><input id="slider" type="range"></div></div>
+<div class="quick">${modeList.map((m) => `<button data-mode="${m}">${m}</button>`).join("")}</div><div id="setpoint"><label class="between" style="margin-top:12px" for="slider"><span id="label"></span><output id="out"></output></label><input id="slider" type="range"></div></div><small style="white-space:pre-line" id="achPreview" aria-live="polite"></small>
 <div class="duo" style="margin-top:10px"><button id="boost">Boost · 15 min</button><button id="cool">Free cooling</button></div>
 <div id="airPanel" hidden style="margin-top:14px;border-top:1px solid currentColor;padding-top:10px">
 <div class="caps">RICAMBIO ARIA · STIMA</div>
@@ -1411,7 +1485,7 @@ ${[
         ["hours1", "Ore immissione"],
         ["hours0", "Ore estrazione"],
       ])}</section>
-<section id="tab2"><p class="warn">Seleziona Monitor prima di tarare. Zero usa la stima lineare. Inserisci le portate misurate in ordine crescente.</p>${group(
+<section id="tab2"><div id="achTable"></div><p class="warn">Seleziona Monitor prima di tarare. Zero usa la stima lineare. Inserisci le portate misurate in ordine crescente.</p>${group(
         "Impianto",
         [
           ["volume", "Volume"],
@@ -1614,6 +1688,7 @@ ${managePanel}${splitPanel}
       const sl = this.$("slider");
       sl.oninput = () => {
         this.drag = sl.dataset.key;
+        if(this.drag==="ach")this.previewAch(+sl.value);
         this.$("out").textContent = this.fmt(+sl.value);
       };
       sl.onchange = () => {
@@ -1662,6 +1737,13 @@ ${managePanel}${splitPanel}
       const mode = this.state("mode");
       this.refresh();
       if (this.busy || !this.good(k) || !this.good("mode")) return;
+      if (k==="ach"){
+        const info=this.achInfo();
+        if(info.error||val>info.max||val<0.1){
+          this.$("err").textContent=info.error||"Obiettivo ACH fuori scala";
+          return;
+        }
+      }
       if (["manual","ach","rh"].includes(k) && this.profileData()?.profiles?.enabled &&
           !window.confirm("Modificare il valore e disattivare i profili?")) return;
       if (
@@ -1799,11 +1881,14 @@ ${managePanel}${splitPanel}
         text("a" + j, "Assoluta · " + f("a" + j) + " g/m³");
         text("d" + j, "Rugiada · " + f("d" + j) + " °C");
       }
+      const info=this.achInfo();
+      if(this.tab===2)this.showAchTable(info);
+      $("achPreview").hidden=mode!=="ACH";
+      if(mode==="ACH")this.previewAch(this.drag==="ach"?+$("slider").value:n("ach"),info);
       let ratio = n("ach") ? n("changes") / n("ach") : 0;
       const scale =
-        Math.max(n("flow") / (n("volume") || 1), n("changes"), n("ach"), 1) *
-        1.1;
-      $("marker").style.display = n("ach") === null ? "none" : "";
+        Math.max(info.capacity||0, n("changes")||0, 0.1);
+      $("marker").style.display = n("ach") === null || info.error || n("ach")>info.max ? "none" : "";
       $("marker").setAttribute(
         "transform",
         "rotate(" + (360 * n("ach")) / scale + " 50 50)",
@@ -1861,12 +1946,12 @@ ${managePanel}${splitPanel}
       if (this.drag !== key) {
         sl.dataset.key = key;
         sl.min = attrs?.min ?? 1;
-        sl.max = attrs?.max ?? { rh: 85, manual: 10, ach: 50 }[key];
+        sl.max = key==="ach" ? (info.max??0.1) : attrs?.max ?? { rh: 85, manual: 10 }[key];
         sl.step = attrs?.step ?? (key === "ach" ? 0.1 : 1);
         sl.value = n(key) ?? 0;
         text("out", f(key));
       }
-      sl.disabled = !!this.busy || !this.good(key);
+      sl.disabled = !!this.busy || !this.good(key) || (key==="ach" && !!info.error);
       const missing = Object.keys(ids).filter(
         (k) => k !== "renewal" && !this.h.states[this.map[k]],
       );
