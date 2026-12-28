@@ -31,6 +31,36 @@
  btn("Modifica").click();
  btn("Elimina profilo").click();await Promise.resolve();
  check(!calls[2][2].items.length,"delete");
+ root.querySelector('[data-tab="0"]').click();
+ const el=id=>root.getElementById(id);
+ const visible=id=>el(id).getClientRects().length>0;
+ const update=cfg=>{
+   Object.assign(attrs.profiles,cfg);
+   states[card.map.renewal]={state:"off",attributes:attrs};
+   render();
+ };
+ check(!visible("pfHome") && visible("mode") && visible("setpoint"),"classic");
+ const profile=attrs.profiles.items[0];
+ update({enabled:true,active:profile.id,manual:profile.id});
+ check(visible("pfHome")&&!visible("mode")&&visible("pfSummary"),"profiles");
+ check(el("pfHomeName").textContent.includes(profile.name),"active");
+ check(visible("renewal")&&visible("boost"),"overrides");
+ el("pfAuto").click();await Promise.resolve();
+ check(calls.at(-1)[2].action==="auto","auto");
+ update({manual:""});
+ check(el("pfHomeType").textContent==="AUTO PROFILI","automatic");
+ const day=new Date("2026-12-28T10:00:00Z");
+ card.h.config={time_zone:"Europe/Rome"};
+ check(card.nextProfile(attrs.profiles,profile,attrs,day).includes("18:00"),"end");
+ check(card.nextProfile({...attrs.profiles,active:""},undefined,attrs,new Date("2026-12-28T06:00:00Z")).includes("08:00"),"start");
+ el("pfSummary").click();check(visible("mode"),"advanced");
+ el("pfOff").click();await Promise.resolve();
+ check(calls.at(-1)[2].action==="disable","disable");
+ update({enabled:false});
+ check(!visible("pfHome")&&visible("mode")&&!visible("pfSummary"),"back");
+ update({enabled:true});check(!visible("mode"),"collapsed");
+ delete attrs.profiles;states[card.map.renewal]={state:"off",attributes:attrs};render();
+ check(!visible("pfHome")&&visible("mode"),"legacy");
  document.body.textContent="VMC_PROFILE_OK";
 })().catch(err=>document.body.textContent=String(err.stack||err));
 </script>
