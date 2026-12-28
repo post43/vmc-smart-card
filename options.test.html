@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><script src="dist/vmc-smart-card.js"></script><body><script>
+(async()=>{
+ const card=document.createElement("vmc-smart-card"),calls=[],states={};
+ document.body.append(card);
+ card.setConfig({prefix:"ambulatorio_vmc"});
+ const cfg={domain:"vmc_smart",entry_id:"test",split:"climate.s0",revision:3,profiles:{"*":"Base",eco:"Eco"},active:"eco",values:{},fields:{"switch.health":{label:"Health",choices:["on","off"]},swing_mode:{label:"Alette",choices:["auto","low"]}}};
+
+ states[card.map.mode]={state:"ACH",attributes:{}};
+ states["sensor.ambulatorio_vmc_stato_split"]={state:"OK",attributes:{split_entity:cfg.split,split_options:cfg}};
+ states[cfg.split]={state:"heat",attributes:{}};
+card.hass={states,user:{is_admin:true},callService:async(...a)=>calls.push(a)};
+ const root=card.shadowRoot;
+ root.querySelector('[data-tab="6"]')?.click();
+ const b=[...root.querySelectorAll("button")].find(x=>x.textContent==="Opzioni split per profilo");
+ if(!b||b.hidden)throw Error("missing options");
+ b.click();
+ const dlg=[...document.body.children].find(x=>x.shadowRoot?.querySelector("dialog"))?.shadowRoot.querySelector("dialog");
+ if(!dlg?.open)throw Error("dialog");
+ dlg.querySelector("input")?.click();
+ dlg.querySelector('[title="switch.health"]').value="on";
+ dlg.querySelector("footer button:last-child").click();
+ await Promise.resolve();
+ const [domain,service,data]=calls[0];
+ if(calls.length!==1||domain!==cfg.domain||service!=="split_options"||data.profile!=="eco"||JSON.stringify(data.options)!=='{"switch.health":"on"}')throw Error(JSON.stringify(calls));
+ document.body.textContent="OPTIONS_OK";
+})().catch(err=>document.body.textContent=String(err.stack||err));
+</script>
