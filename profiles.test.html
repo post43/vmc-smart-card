@@ -90,6 +90,24 @@
  check(calls.length===before,"read-only");
  set("q1_2",35);render();
  check(el("slider").disabled && el("achTable").textContent.includes("non crescente"),"invalid");
+ set("q1_2",0);set("q0_10",0);
+ const vals=Object.fromEntries(card.calKeys.map(k=>[k,card.num(k)]));
+ attrs.calibrations={rev:0,active:"original",items:[
+   {id:"original",name:"Iniziale",values:vals,duct:{}},
+   {id:"fa150",name:"FA150",values:{...vals,flow:689},duct:{ductd1:118.6,ductl1:4.5,ductelbows1:2,ductHEPA:true}}
+ ]};
+ states[card.map.renewal]={state:"off",attributes:attrs};render();
+ check(el("ca_flow").value==="590","original flow");
+ el("caSelect").value="fa150";el("caSelect").onchange();
+ check(el("caEstimate").textContent.includes("20,88"),"capacity");
+ check(el("ductHEPA").checked && calls.length===before,"preview");
+ el("ca_apply").click();await Promise.resolve();
+ check(calls.at(-1)[1]==="calibration" && calls.at(-1)[2].profile==="fa150","apply");
+ input("ca_flow",680);
+ check(el("ca_apply").disabled,"unsaved");
+ el("caName").value="Prova";
+ el("ca_save").click();await Promise.resolve();
+ check(calls.at(-1)[2].item.values.flow===680 && calls.at(-1)[2].item.duct.ductd1===118.6,"copy");
  document.body.textContent="VMC_PROFILE_OK";
 })().catch(err=>document.body.textContent=String(err.stack||err));
 </script>
