@@ -115,3 +115,9 @@ In **Clima → Termostato virtuale** abilita Auto caldo/freddo per il singolo sp
 Gli obiettivi Inverno ed Estate definiscono la zona di comfort. Con 21–26 °C e isteresi di 0,5 °C il riscaldamento parte a 20,5 °C o meno e si ferma a 21 °C. Il raffrescamento parte a 26,5 °C o più e si ferma a 26 °C. I comandi rispettano la pausa manuale e l’intervallo di cinque minuti. Per invertire il ciclo occorrono almeno dieci minuti dallo spegnimento rilevato. Con Ridotta si usano i limiti ridotti fuori orario. Sincronizzata conserva le regole di arresto fuori fascia.
 
 La stagione attiva comunica il ciclo richiesto a Clima Smart. Per i dual configura entrambe le unità nello stesso gruppo di Clima Smart e abilita la zona. Se lo split è registrato in Clima Smart, Auto attende un consenso aggiornato per la direzione richiesta e verifica le altre unità del gruppo prima di partire. Senza una zona associata non può riconoscere un dual. Con Free cooling e Risparmio estivo abilitati, in fascia ordinaria e con aria esterna favorevole, la VMC concede un ulteriore grado di margine prima di avviare il compressore in raffrescamento.
+
+## Ricambio rapido · 1.12.0
+
+Con VMC Smart 3.16.0 la schermata principale del doppio flusso mostra il tempo per un volume e i tempi al 95% e 99% in minuti e secondi. Premi **Ricambio rapido** e conferma per richiedere il livello 10 su entrambe le ventole. Durante il ciclo compaiono avanzamento e tempi residui. Puoi annullare in qualsiasi momento. Al 99% stimato o dopo 60 minuti riprende il programma. Il Boost da 15 minuti resta separato.
+
+L'entità attesa è switch.<prefisso>_ricambio_rapido. Per un identificativo personalizzato usa la chiave renewal sotto entities. Senza questa entità il pannello rimane nascosto. Le stime dipendono dalle portate configurate e da una miscelazione ideale. Non indicano la sicurezza sanitaria del locale.
