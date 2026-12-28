@@ -136,7 +136,7 @@
  check(calls.at(-1)[2].item.sources.q1_10==="meter"&&calls.at(-1)[2].item.sources.q0_1==="sim","sources");
  states["select.prova_programma"]={state:"Monitor",attributes:{vmc_zone:"extract"}};
  render();
- card.h.callApi=async()=>[];
+ card.h.callApi=async()=>["changes","q1","t1","h1","a1","power"].map(k=>[1,2].map(n=>({entity_id:card.map[k],last_changed:new Date(Date.now()-60000*n).toISOString(),state:String(n)})));
  for(let i=1;i<=7;i++){
    root.querySelector('[data-tab="'+i+'"]').click();
    if(i===3)await card.loadHistory(true);
@@ -146,7 +146,7 @@
    check(!panel.hidden,"hidden tab "+i);
    if(i===1)check(panel.querySelectorAll("[data-info]").length===16,"regulation");
    if(i===2)check(el("caPoints").querySelectorAll("input").length===20,"flow inputs");
-   if(i===3)check(panel.querySelectorAll(".plot").length===6,"history charts");
+   if(i===3)check(panel.querySelectorAll(".plot svg").length===6,"history charts");
    const heights=[];
    for(const width of [365,760,1024,1270]){
      card.style.width=width+"px";
