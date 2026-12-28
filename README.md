@@ -145,3 +145,13 @@ I comandi tradizionali sono raccolti in **Regolazione avanzata**. Cambiare progr
 ## Capacità e taratura · 2.1.1
 
 Con VMC Smart 4.0.1 lo slider ACH e l'editor profili rispettano la capacità del ramo limitante. L'anteprima indica i livelli richiesti e i ricambi stimati risultanti. Taratura mostra le dieci coppie di portate a parità di livello e distingue con un asterisco le portate calcolate linearmente. Sono stime finché non vengono inserite misure reali. Con dati mancanti o curva non crescente la card segnala il problema e blocca lo slider ACH. Correggere gli eventuali vecchi obiettivi fuori scala.
+
+## Condotti · 2.2.0
+
+Nella sezione **Taratura** puoi simulare i dieci livelli senza comandare le ventole. Il selettore confronta i rami allo stesso livello. La regolazione ACH può usare livelli differenti. Il modello non modifica la curva usata dall'integrazione.
+
+1. Scegli **Esempio FA150** o indica il diametro interno e la lunghezza rettilinea su ciascun ramo. L'esempio assume PVC 125 × 3,2 mm, interno 118,6 mm, 4,5 m per ramo, due curve a 45° e filtro in immissione. Controlla la marcatura. La portata nominale proviene da Home Assistant.
+2. **Teorica** valuta le perdite alla portata della tabella. Usa Darcy–Weisbach, densità 1,2 kg/m³ e viscosità cinematica 0,000015 m²/s. Il coefficiente di Darcy è 64/Re nel regime laminare e si calcola con Colebrook per tubo liscio nel turbolento. Tra 2300 e 4000 il calcolo della perdita viene sospeso. Riferimento tecnico [ASHRAE, Duct Design](https://handbook.ashrae.org/Handbooks/F25/IP/F25_Ch21/F25_Ch21_ip.aspx).
+3. Per le perdite locali puoi inserire la somma dei coefficienti K di curve, riduzioni e accessori riferita alla velocità nel tubo. Il numero di curve è descrittivo. Il filtro richiede una perdita in Pa alla portata considerata. Questa lettura si azzera al cambio di livello o geometria. Le perdite sconosciute restano escluse. Mancano le curve pressione-portata necessarie per determinare il punto di lavoro effettivo.
+4. **Salva sul dispositivo** conserva la geometria, i coefficienti e la presenza del filtro solo nel browser corrente per la zona. La simulazione non scrive in Home Assistant.
+5. **Strumentale** permette di confrontare le misure di un livello per volta, in m³/h oppure in m/s medi sulla sezione libera del tubo. Il cambio di livello o unità cancella le letture temporanee. Per registrare le portate verificate usa separatamente le entità di taratura in Monitor. Il confronto non certifica il ricambio sanitario.
