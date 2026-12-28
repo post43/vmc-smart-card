@@ -141,3 +141,7 @@ Con il gestore spento, Impianto mantiene i comandi tradizionali. Se il gestore �
 La previsione usa gli orari e il fuso orario di Home Assistant. I sensori possono cambiare la selezione prima dell'orario indicato. Per le regole dipendenti dai sensori la scheda indica la condizione o la scadenza, senza prevedere quando avverrà l'evento. Una selezione diretta senza scadenza rimane attiva fino a un cambio manuale.
 
 I comandi tradizionali sono raccolti in **Regolazione avanzata**. Cambiare programma o obiettivo da questi controlli disattiva la gestione dei profili. Con integrazioni precedenti alla 4.0 o dati dei profili assenti viene mostrata la vista tradizionale.
+
+## Capacità e taratura · 2.1.1
+
+Con VMC Smart 4.0.1 lo slider ACH e l'editor profili rispettano la capacità del ramo limitante. L'anteprima indica i livelli richiesti e i ricambi stimati risultanti. Taratura mostra le dieci coppie di portate a parità di livello e distingue con un asterisco le portate calcolate linearmente. Sono stime finché non vengono inserite misure reali. Con dati mancanti o curva non crescente la card segnala il problema e blocca lo slider ACH. Correggere gli eventuali vecchi obiettivi fuori scala.
