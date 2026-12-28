@@ -212,7 +212,7 @@ ${ring("arc" + j, 44, 2)}
     )
     .join("")}</div>
 <small>Anticipo prima dell’apertura in modalità Sincronizzata o Ridotta. Le temperature fuori fascia valgono solo in Ridotta. Continua 24h usa sempre gli obiettivi ordinari.</small></div>
-<div><div class="box"><div class="caps">Autorizzazione VMC</div><button data-consent="enabled">Controllo automatico</button><p id="splitStatus"></p><small>Solo in Automatica o ACH. Disattivare il controllo lascia invariato lo split.</small></div>
+<div><div class="box"><div class="caps">Autorizzazione VMC</div><button data-consent="enabled">Controllo automatico</button><p id="splitStatus"></p><div id="pauseBox" hidden><small id="pauseReason"></small><button id="resumeSplit" style="width:100%;margin:8px 0">Riprendi automazione</button></div><small>Solo in Automatica o ACH. Disattivare il controllo lascia invariato lo split.</small></div>
 <h3>Termostato virtuale</h3>
 <div id="thermoPanel">
 <button data-consent="thermostat">Termostato virtuale split<small>Regola accensione e arresto in base alla temperatura interna VMC.</small></button>
@@ -241,6 +241,7 @@ ${[
     const out = { season: map.season };
     for (const [k, s] of Object.entries({
       status: "sensor.stato_split",
+      resume: "button.riprendi_automazione",
       profile: "select.profilo_split",
       lead: "number.anticipo_split",
       lowTemp: "number.inverno_fuori_fascia",
@@ -321,6 +322,22 @@ ${[
             }),
           );
       };
+      $("resumeSplit").onclick = async () => {
+        const id = this.ac.resume;
+        if (this.acBusy || !this.h.states[id] ||
+            !this.h.states[this.ac.status]?.state?.startsWith("Pausa manuale")) return;
+        this.acBusy = true;
+        $("splitError").textContent = "";
+        this.refreshSplit();
+        try {
+          await this.h.callService("button", "press", {entity_id: id});
+        } catch (e) {
+          $("splitError").textContent = e.message || "Ripresa non riuscita";
+        } finally {
+          this.acBusy = false;
+          this.refreshSplit();
+        }
+      };
       $("nativeSplit").onclick = () => info("split");
       $("splitPower").onclick = () => info("split");
       $("ecoSplit").onclick = () => info("eco");
@@ -392,6 +409,12 @@ ${[
         : !obj("inside") ? "Sonde combinate disponibili con VMC Smart 3.6.0" : "";
       $("splitStatus").textContent =
         state("status") || "Richiede VMC Smart 3.4.0";
+      const paused = !!state("status")?.startsWith("Pausa manuale");
+      $("pauseBox").hidden = !paused;
+      $("resumeSplit").disabled = !paused || !online || !!this.acBusy ||
+        !obj("resume") || state("resume") === "unavailable";
+      $("pauseReason").textContent = !obj("resume") ? "Richiede VMC Smart 3.13.0." :
+        [obj("status")?.attributes?.pause_reason, "Riprendendo, lo split può accendersi o spegnersi secondo il programma."].filter(Boolean).join(" · ");
       const available = !!obj("thermostat") && !!obj("band");
       $("thermoPanel").hidden = !available;
       $("thermoMissing").hidden = available;
