@@ -9,6 +9,9 @@
  const root=card.shadowRoot, btn=name=>Array.from(root.querySelectorAll("#pfList button")).find(b=>b.textContent===name);
  const attrs={profile_entry:"test",profiles:{items:[],rev:0,enabled:false}};
  const states={[card.map.renewal]:{state:"off",attributes:attrs},[card.map.mode]:{state:"ACH",attributes:{}}};
+ const set=(key,v)=>states[card.map[key]]={state:String(v),attributes:{max:50,step:0.1,min:0.1}};
+ set("flow",590);set("volume",33);set("ach",2.7);
+ for(let j=0;j<2;j++)for(let i=1;i<=10;i++)set("q"+j+"_"+i,0);
  const render=()=>{card.hass={user:{is_admin:true},states,callService:async(...a)=>calls.push(a)}};
  window.confirm=()=>true;
  render();root.querySelector('[data-tab="7"]').click();
@@ -61,6 +64,16 @@
  update({enabled:true});check(!visible("mode"),"collapsed");
  delete attrs.profiles;states[card.map.renewal]={state:"off",attributes:attrs};render();
  check(!visible("pfHome")&&visible("mode"),"legacy");
+ check(el("slider").max==="17.8","17.8 cap");
+ check(el("achPreview").textContent.includes("3,58"),"preview");
+ set("q0_10",550);render();
+ check(el("slider").max==="16.6","calibration");
+ set("q1_2",87);render();
+ check(el("achPreview").textContent.includes("Immissione 3"),"asymmetry");
+ root.querySelector('[data-tab="2"]').click();
+ check(el("achTable").querySelectorAll("tr").length===11,"curve table");
+ set("q1_2",35);render();
+ check(el("slider").disabled && el("achTable").textContent.includes("non crescente"),"invalid");
  document.body.textContent="VMC_PROFILE_OK";
 })().catch(err=>document.body.textContent=String(err.stack||err));
 </script>
