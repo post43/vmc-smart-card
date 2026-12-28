@@ -1,0 +1,20 @@
+name: Release 2.1.0
+on:
+  push:
+    branches: ['release/home-2.1.0']
+    paths: ['.github/workflows/home-once.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'post43/vmc-smart-card' && github.event.before == '6376d917ceef3611eb2d6b4711657ea031b5c92a'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/post43/vmc-smart-card/contents/dist/vmc-smart-card.js?ref=6376d917ceef3611eb2d6b4711657ea031b5c92a --jq .content | base64 -d > vmc-smart-card.js
+          test -s vmc-smart-card.js
+          node --check vmc-smart-card.js
+          gh release create v2.1.0 vmc-smart-card.js --repo post43/vmc-smart-card --target 6376d917ceef3611eb2d6b4711657ea031b5c92a --title "VMC Smart Card 2.1.0" --notes "Impianto mostra Auto profili e regolazione avanzata solo a gestore attivo. Con gestore spento conserva i comandi tradizionali. Compatibile con VMC Smart 4.0."
