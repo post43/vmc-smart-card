@@ -417,6 +417,108 @@ ${[
       const dynamic=0.6*speed*speed, pipe=f*length/d*dynamic;
       return {speed,pipe,total:pipe+(k??0)*dynamic+(filter??0)};
     }
+    setupCalibrations(){
+      const $=this.$;
+      this.caSaved=null;
+      this.calVersion=null;
+      this.calPreview=null;
+      this.calKeys=["flow","volume",...Array.from({length:10},(_,i)=>["q1_"+(i+1),"q0_"+(i+1)]).flat()];
+      this.calDuct=["d0","d1","l0","l1","elbows0","elbows1","k0","k1"].map(k=>"duct"+k);
+      for(const key of this.calKeys){
+        const label=document.createElement("label"), input=document.createElement("input");
+        label.textContent=key==="flow"?"Nominale m³/h":key==="volume"?"Volume m³":(key[1]==="1"?"Imm. ":"Estr. ")+key.slice(3);
+        input.id="ca_"+key;input.type="number";input.required=true;
+        input.step=key==="flow"?1:0.1;input.min=key.startsWith("q")?0:1;input.max=5000;
+        label.append(input);$(key.startsWith("q")?"caPoints":"caInputs").append(label);
+        input.oninput=()=>{this.calRead();this.renderDuct();};
+      }
+      $("caSelect").onchange=()=>this.calLoad($("caSelect").value);
+      for(const action of ["save","apply","delete"])$("ca_"+action).onclick=()=>this.calCommand(action);
+    }
+    calLoad(id){
+      const $=this.$, cfg=this.profileData()?.calibrations;
+      const item=cfg?.items.find(x=>x.id===id);
+      $("caSelect").value=item?.id||"";
+      for(const k of this.calKeys)$("ca_"+k).value=(item?item.values[k]:this.num(k))??"";
+      const geom=(item||cfg?.items.find(x=>x.id===cfg.active))?.duct;
+      if(geom&&Object.keys(geom).length){
+        for(const k of this.calDuct)$(k).value=geom[k]??"";
+        $("ductHEPA").checked=!!geom.ductHEPA;
+      }else if(item){
+        for(const k of this.calDuct)$(k).value="";
+        $("ductHEPA").checked=false;
+      }
+      $("caName").value="";
+      $("caMsg").textContent="";
+      $("ductNote").textContent="";
+      $("ductFilter").value="";
+      $("meter0").value="";$("meter1").value="";
+      this.calRead();
+      this.renderDuct();
+    }
+    calRead(){
+      const $=this.$, cfg=this.profileData()?.calibrations;
+      if(!cfg)return;
+      const item=cfg.items.find(x=>x.id===$("caSelect").value);
+      const values=Object.fromEntries(this.calKeys.map(k=>[k,$("ca_"+k).valueAsNumber]));
+      const bad=this.calKeys.some(k=>!$("ca_"+k).validity.valid);
+      const info=bad?{error:"Controlla volume e portate"}:this.achInfo(values);
+      this.calPreview=info;
+      $("caEstimate").textContent=info.error||"Anteprima · "+this.fmt(info.capacity,2)+" ACH massimi · "+info.calibrated+"/20 punti inseriti";
+      const changed=item&&this.calKeys.some(k=>values[k]!==item.values[k]);
+      $("ca_apply").disabled=!!this.calBusy||!item||!!info.error||!!changed||item.id===cfg.active;
+      $("ca_delete").disabled=!!this.calBusy||!item||[cfg.active,"original","fa150"].includes(item.id);
+      $("ca_save").disabled=!!this.calBusy||!!info.error;
+      return values;
+    }
+    refreshCalibrations(){
+      const $=this.$, cfg=this.profileData()?.calibrations;
+      $("caPanel").hidden=!cfg;
+      if(!cfg){this.calPreview=null;this.calVersion=null;return;}
+      $("caActions").hidden=!this.h.user?.is_admin;
+      const version=this.profileData().profile_entry+":"+cfg.rev;
+      if(this.calVersion===version)return;
+      this.calVersion=version;
+      const current=cfg.items.find(x=>x.id===cfg.active);
+      $("caActive").textContent="In uso · "+(current?.name||"Valori personalizzati");
+      const sel=$("caSelect");
+      sel.replaceChildren();
+      for(const x of [{id:"",name:"Valori in uso"},...cfg.items]){
+        const opt=document.createElement("option");opt.value=x.id;opt.textContent=x.name;sel.append(opt);
+      }
+      this.calLoad(this.caSaved?cfg.items.find(x=>x.name===this.caSaved)?.id:"");
+      this.caSaved=null;
+    }
+    async calCommand(action){
+      const $=this.$, data=this.profileData(), cfg=data?.calibrations;
+      if(!cfg||this.calBusy||!this.h.user?.is_admin)return;
+      const values=this.calRead();
+      if($("ca_"+action).disabled)return;
+      const args={entry_id:data.profile_entry,revision:cfg.rev,action};
+      if(action==="save"){
+        const name=$("caName").value.trim();
+        if(!name){$("caMsg").textContent="Inserisci un nome per la copia";return;}
+        const duct={ductHEPA:$("ductHEPA").checked};
+        for(const k of this.calDuct){
+          if($(k).value==="")continue;
+          if(!$(k).reportValidity())return;
+          duct[k]=$(k).valueAsNumber;
+        }
+        args.item={name,values,duct};
+        this.caSaved=name;
+      }else{
+        args.profile=$("caSelect").value;
+        const name=cfg.items.find(x=>x.id===args.profile).name;
+        if(!window.confirm(action==="apply"?"Applicare "+name+" con "+values.flow+" m³/h e "+values.volume+" m³? Cambiano curve, stime e possibili velocità. Le modifiche non salvate alla geometria saranno scartate.":"Eliminare "+name+"?"))return;
+      }
+      this.calBusy=true;
+      this.calRead();
+      try{
+        await this.h.callService("vmc_smart","calibration",args);
+        $("caMsg").textContent=action==="save"?"Copia salvata in Home Assistant":action==="apply"?"Taratura applicata":"Taratura eliminata";
+      }catch(e){this.caSaved=null;$("caMsg").textContent=e.message||"Operazione non riuscita";}
+      finally{this.calBusy=false;this.calRead();}
+    }
     setupDuct(){
       const $=this.$, key="vmc.duct.v1."+this.map.ach;
       const ids=["d0","d1","l0","l1","k0","k1","elbows0","elbows1"].map(k=>"duct"+k);
@@ -455,6 +557,7 @@ ${[
         }catch{note("Salvataggio locale non disponibile");}
       };
       $("ductPanel").oninput=e=>{
+        if(e.target.id.startsWith("ca"))return;
         if(e.target.id!=="ductFilter" && !e.target.id.startsWith("meter"))resetFilter();
         if(e.target.id==="meterUnit"||e.target.id==="ductLevel"){
           $("meter0").value="";$("meter1").value="";
@@ -474,7 +577,7 @@ ${[
     renderDuct(){
       const $=this.$;
       const num=id=>$(id).validity.valid&&$(id).value!==""?$(id).valueAsNumber:null;
-      const info=this.achInfo(), level=+$("ductLevel").value;
+      const info=this.calPreview||this.achInfo(), level=+$("ductLevel").value;
       const filter=$("ductHEPA").checked;
       $("ductFilterBox").hidden=!filter;
       const qIn=info.curves?.[1][level-1];
@@ -505,7 +608,7 @@ ${[
         if(dp===null)lines.push("Perdita filtro sconosciuta · esclusa");
         out.textContent=lines.join("\n");
       }
-      const volume=this.num("volume");
+      const volume=info.volume||this.num("volume");
       $("meterSummary").textContent=measure[0]!=null&&measure[1]!=null&&volume>0?
         "Livello "+level+" · "+this.fmt(Math.min(...measure)/volume,2)+" ACH bilanciati · differenza immissione − estrazione "+this.fmt(measure[1]-measure[0],1)+" m³/h":
         "Inserisci entrambe le letture e verifica il volume.";
@@ -513,15 +616,15 @@ ${[
         "Livello "+level+" · "+this.fmt(Math.min(...theory)/volume,2)+" ACH ipotizzati · "+this.fmt(volume,1)+" m³":
         info.error||"Completa la geometria dei due rami.";
     }
-    achInfo() {
-      const volume=this.num("volume"), flow=this.num("flow");
-      const attrs=this.h.states[this.map.ach]?.attributes||{};
+    achInfo(values=null) {
+      const volume=values?.volume??this.num("volume"), flow=values?.flow??this.num("flow");
+      const attrs=values?{}:this.h.states[this.map.ach]?.attributes||{};
       if(attrs.ach_error)return {error:attrs.ach_error};
       if(!(volume>0 && flow>0))return {error:"Verifica volume e portata nominale"};
       let calibrated=0;
       const curves=[[],[]];
       for(const j of [0,1])for(let i=1;i<=10;i++){
-        const raw=this.num("q"+j+"_"+i);
+        const raw=values?values["q"+j+"_"+i]:this.num("q"+j+"_"+i);
         if(raw===null || raw<0)return {error:"Taratura non disponibile · verifica le entità"};
         const q=raw||flow*i/10;
         if(raw)calibrated++;
@@ -1604,7 +1707,23 @@ ${[
 #ductPanel .estimate{white-space:pre-line;background:#8881;border-radius:12px;padding:10px;margin:8px 0;font-size:13px;line-height:1.55}
 #ductPanel .caps{margin:8px 0;color:var(--mint)}
 </style>
-<div id="ductPanel">
+<div id="ductPanel"><div id="caPanel" hidden>
+<div class="caps">PROFILI DI TARATURA</div>
+<strong id="caActive"></strong>
+<label>Confronta senza applicare<select id="caSelect"></select></label>
+<div class="pfGrid" id="caInputs"></div>
+<details><summary>Portate dei 10 livelli · m³/h</summary>
+<small>Zero usa la stima lineare. Inserisci misure crescenti per ramo.</small>
+<div class="pfGrid" id="caPoints"></div></details>
+<div id="caEstimate" class="estimate"></div>
+<div id="caActions">
+<label>Nome della nuova copia<input id="caName" maxlength="60" placeholder="Es. FA150 con filtro nuovo"></label>
+<div class="pfGrid"><button id="ca_save">Salva copia in HA</button><button id="ca_apply">Applica profilo</button></div>
+<button id="ca_delete">Elimina copia</button></div>
+<div role="status" id="caMsg"></div>
+<small>La simulazione usa l’anteprima. La tabella in fondo e l’impianto usano la taratura attiva. Salva la geometria qui sotto insieme alle portate. Le pressioni e le letture temporanee restano escluse.</small>
+</div>
+
 <div class="caps">CONDOTTI · SIMULAZIONE</div>
 <div class="pfGrid"><button id="ductTheoBtn" aria-pressed="true">Teorica</button><button id="ductMeterBtn" aria-pressed="false">Strumentale</button></div>
 <label>Livello da confrontare · nessun comando<select id="ductLevel">${Array.from({length:10},(_,i)=>`<option value="${i+1}" ${i===1?"selected":""}>${i+1}</option>`).join("")}</select></label>
@@ -1762,6 +1881,7 @@ ${managePanel}${splitPanel}
       this.$("pfOff").onclick=()=>this.profileCommand("disable");
       this.$("pfManage").onclick=()=>{this.tab=7;this.refresh();};
       this.setupDuct();
+      this.setupCalibrations();
       this.setupManagement();
       this.setupSplit();
       this.$("title").textContent = c.title || "Ventilazione";
@@ -2029,7 +2149,7 @@ ${managePanel}${splitPanel}
         text("d" + j, "Rugiada · " + f("d" + j) + " °C");
       }
       const info=this.achInfo();
-      if(this.tab===2){this.showAchTable(info);this.renderDuct();}
+      if(this.tab===2){this.refreshCalibrations();this.showAchTable(info);this.renderDuct();}
       $("achPreview").hidden=mode!=="ACH";
       if(mode==="ACH")this.previewAch(this.drag==="ach"?+$("slider").value:n("ach"),info);
       let ratio = n("ach") ? n("changes") / n("ach") : 0;
