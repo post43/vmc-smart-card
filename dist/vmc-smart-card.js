@@ -218,6 +218,7 @@ ${ring("arc" + j, 44, 2)}
 <button data-consent="thermostat">Termostato virtuale split<small>Regola accensione e arresto in base alla temperatura interna VMC.</small></button>
 <button data-acfield="band" style="width:100%;margin:8px 0;white-space:normal"><small>Isteresi split · per lato ↗</small><strong></strong></button>
 <small id="thermoHint"></small>
+<button data-consent="comfort">Auto caldo/freddo<small id="comfortHint"></small></button>
 <button data-consent="forceStop">Forza spegnimento fuori fascia<small id="forceHint"></small></button>
 </div>
 <small id="thermoMissing">Richiede VMC Smart 3.11.0 o successiva. Verifica le entità del dispositivo.</small>
@@ -260,6 +261,7 @@ ${[
       settle: "number.stabilizzazione_sonde",
       limit: "number.soglia_scostamento",
       probe: "sensor.temperatura_split",
+      comfort: "switch.auto_caldo_freddo",
       forceStop: "switch.forza_spegnimento_fuori_fascia",
       thermostat: "switch.termostato_virtuale_split",
       band: "number.isteresi_split",
@@ -361,6 +363,7 @@ ${[
             if (
               value === "off" &&
               !window.confirm(
+                k === "comfort" ? `Attivare Auto caldo/freddo per ${this.ac.split}? Con termostato attivo la VMC potrà riscaldare o raffrescare in qualsiasi stagione.` :
                 k === "forceStop" ? `Forzare lo spegnimento fuori fascia per ${this.ac.split}? Con profilo Sincronizzata e termostato attivo può spegnersi subito, anche se acceso manualmente. La pausa manuale resta valida.` :
                 k === "thermostat" ? `Attivare il termostato virtuale per ${this.ac.split}? In fascia può spegnere anche uno split già acceso dopo la pausa manuale.` : `Abilitare «${b.firstChild.textContent}» per ${this.ac.split}? Con il controllo attivo la VMC può inviare comandi allo split.`,
               )
@@ -419,6 +422,15 @@ ${[
       $("thermoPanel").hidden = !available;
       $("thermoMissing").hidden = available;
       const band = Number(state("band"));
+      const reduced = state("period") === "Ridotta";
+      const low = reduced ? Math.min(+state("heat"), +state("lowTemp")) : +state("heat");
+      const high = reduced ? Math.max(+state("cool"), +state("highTemp")) : +state("cool");
+      $("comfortHint").textContent = !obj("comfort") ? "Richiede VMC Smart 3.14.0." :
+        state("comfort") !== "on" ? "Usa gli obiettivi inverno ed estate come limiti, indipendentemente dal calendario." :
+        state("thermostat") !== "on" ? "Attiva il termostato virtuale." :
+        !Number.isFinite(low+high+band) ? "Obiettivi non disponibili" :
+        low >= high ? "Imposta inverno sotto estate." :
+        `Comfort ${low}–${high} °C · avvio a ${this.fmt(low-band)} / ${this.fmt(high+band)} °C. Arresto al rientro. Inversione dopo almeno 10 min.`;
       $("forceHint").textContent =
         !obj("forceStop") ? "Richiede VMC Smart 3.12.0 o successiva." :
         !["on","off"].includes(state("forceStop")) ? "Opzione non disponibile." :
@@ -434,6 +446,7 @@ ${[
         !["on","off"].includes(state("thermostat")) || !(band > 0) ? "Controlli non disponibili" :
         state("thermostat") === "off" ? "Disattivato. Lo split regola il mantenimento della temperatura." :
         missing.length ? "Per il ciclo completo abilita " + missing.join(", ") + "." :
+        state("comfort") === "on" ? "Selezione automatica caldo/freddo nelle fasce attive." :
         "In inverno avvia sotto l’obiettivo e spegne sopra, con margine di " + this.fmt(band) + " °C per lato. In estate le soglie si invertono. Restano validi gli orari.";
       const labels = {
         mode: {
