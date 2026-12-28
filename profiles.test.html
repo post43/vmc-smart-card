@@ -1,0 +1,36 @@
+<!doctype html><meta charset="utf-8"><title>Profili VMC</title>
+<script src="dist/vmc-smart-card.js"></script>
+<body><script>
+(async()=>{
+ const check=(v,name)=>{if(!v) throw Error(name)};
+ const calls=[], card=document.createElement("vmc-smart-card");
+ card.style.width="365px";card.setConfig({prefix:"ambulatorio_vmc"});
+ document.body.append(card);
+ const root=card.shadowRoot, btn=name=>Array.from(root.querySelectorAll("#pfList button")).find(b=>b.textContent===name);
+ const attrs={profile_entry:"test",profiles:{items:[],rev:0,enabled:false}};
+ const states={[card.map.renewal]:{state:"off",attributes:attrs},[card.map.mode]:{state:"ACH",attributes:{}}};
+ const render=()=>{card.hass={user:{is_admin:true},states,callService:async(...a)=>calls.push(a)}};
+ window.confirm=()=>true;
+ render();root.querySelector('[data-tab="7"]').click();
+ check(btn("+ Nuovo profilo"),"Profili");
+ btn("+ Nuovo profilo").click();
+ btn("+ Fascia oraria").click();
+ check(root.querySelectorAll(".pfDays button").length===7,"days");
+ btn("Salva").click();
+ await Promise.resolve();
+ check(calls[0][2].items[0].slots.length===1,"save");
+ attrs.profiles.items=calls[0][2].items;
+ attrs.profiles.rev++;
+ states[card.map.renewal]={state:"off",attributes:attrs};
+ render();
+ btn("Duplica").click();
+ check(!root.querySelector(".pfDays"),"duplicate schedule");
+ btn("Annulla").click();
+ btn("Attiva").click();await Promise.resolve();
+ check(calls[1][2].profile===attrs.profiles.items[0].id,"select");
+ btn("Modifica").click();
+ btn("Elimina profilo").click();await Promise.resolve();
+ check(!calls[2][2].items.length,"delete");
+ document.body.textContent="VMC_PROFILE_OK";
+})().catch(err=>document.body.textContent=String(err.stack||err));
+</script>
