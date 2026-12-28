@@ -99,6 +99,7 @@ ${ring("arc" + j, 44, 2)}
     "Estrazione",
     "Gestione",
     "Clima",
+    "Profili",
   ];
   const modeList = [
     "Monitor",
@@ -311,6 +312,168 @@ ${[
     }
     getGridOptions() {
       return { columns: 12, rows: "auto", min_columns: 6 };
+    }
+    profileData() {
+      return this.h.states[this.map.renewal]?.attributes;
+    }
+    async profileCommand(action, extra={}) {
+      const data=this.profileData(), cfg=data?.profiles;
+      if (!cfg || this.profileBusy || !this.h.user?.is_admin) return;
+      if (this.draft && (this.draft.rev!==cfg.rev || this.draft.entry!==data.profile_entry)) {
+        this.$("pfError").textContent="Sono presenti modifiche più recenti. Annulla e riapri.";
+        return;
+      }
+      const message={
+        save:"Salvare le modifiche? Il gestore tornerà disattivato e riprenderà il programma di base.",
+        select:"Attivare il profilo selezionato? Può cambiare ventilazione e obiettivi dello split già autorizzato.",
+        auto:"Abilitare gli orari e i sensori dei profili? Le regole attive saranno applicate subito.",
+        disable:"Disattivare i profili e ripristinare il programma di base?"
+      };
+      if (!window.confirm(message[action])) return;
+      this.profileBusy=true;
+      this.$("pfError").textContent="";
+      try {
+        await this.h.callService("vmc_smart","profiles",{entry_id:data.profile_entry,revision:cfg.rev,action,...extra});
+        this.draft=null;
+        this.pfSignature=null;
+      } catch(e) {
+        this.$("pfError").textContent=e.message||"Operazione non riuscita";
+      } finally {
+        this.profileBusy=false;
+        this.refreshProfiles();
+      }
+    }
+    refreshProfiles() {
+      if (this.tab!==7) return;
+      const data=this.profileData(), cfg=data?.profiles, $=this.$;
+      const admin=!!this.h.user?.is_admin;
+      const current=cfg?.items.find(x=>x.id===cfg.active);
+      $("pfState").textContent=!cfg?"Richiede VMC Smart 4.0 e Ricambio rapido":
+        !cfg.enabled?"Gestore disattivato · programma di base":
+        (cfg.manual?"Selezione diretta":"Regole automatiche")+" · "+(current?.name||"Programma di base")+
+        (cfg.until?" · fino alle "+new Date(cfg.until*1000).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"}):"")+
+        (cfg.missing?.length?" · sensori non disponibili per "+cfg.items.filter(x=>cfg.missing.includes(x.id)).map(x=>x.name).join(", "):"");
+      const signature=JSON.stringify([cfg?.rev,cfg?.active,admin,data?.profile_entry]);
+      if(this.draft && cfg && admin) return;
+      if(signature===this.pfSignature) return;
+      this.pfSignature=signature;
+      const list=$("pfList");
+      list.replaceChildren();
+      if(!cfg) return;
+      const el=(parent,tag,text,cls)=>{
+        const node=document.createElement(tag);
+        if(cls) node.className=cls;
+        if(text!=null) node.textContent=text;
+        parent.append(node);
+        return node;
+      };
+      const btn=(p,label,fn)=>{
+        const b=el(p,"button",label);
+        b.onclick=fn;
+        return b;
+      };
+      const edit=(src,copy)=>{
+        const x=structuredClone(src||{id:"",name:"Nuovo profilo",icon:"🌬️",color:"#36bbaa",mode:"ACH",climate:"Eredita",low:1,high:10,day:3,ach:2.7,rh:55,heat:21,cool:26,duration:0,run:10,pause:20,priority:10,slots:[],entity:"",op:"=",value:"on",next:""});
+        if(copy || !src) x.id="p"+Date.now().toString(36);
+        if(copy) {
+          x.name+=" · copia";
+          x.slots=[]; x.entity="";
+        }
+        this.draft={entry:data.profile_entry,rev:cfg.rev};
+        const draw=()=>{
+          list.replaceChildren();
+          el(list,"strong",src&&!copy?"Modifica profilo":"Nuovo profilo");
+          const grid=el(list,"div",null,"pfGrid");
+          const field=(k,label,type="text",obj=x,parent=grid)=>{
+            const box=el(parent,"label",label);
+            const select=Array.isArray(type);
+            const input=el(box,select?"select":"input");
+            if(select) for(const option of type){
+              const [val,title]=Array.isArray(option)?option:[option,option];
+              el(input,"option",title).value=val;
+            } else input.type=type;
+            input.value=obj[k];
+            input.oninput=()=>{obj[k]=type==="number"?input.valueAsNumber:input.value;};
+            input.onchange=()=>{input.oninput();if(["mode","climate","op"].includes(k))draw();};
+            return input;
+          };
+          field("name","Nome");field("icon","Icona o emoji");field("color","Colore","color");
+          field("priority","Priorità · 1–99","number");
+          field("mode","Ventilazione",["Automatica","ACH","Base","Manuale","Intermittente","Ricambio"]);
+          field("climate","Split",["Eredita","Comfort","Ridotta","Pausa"]);
+          const num=(key,label)=>field(key,label,"number");
+          if(x.mode==="ACH") num("ach","Ricambi/ora").step="0.1";
+          if(["Base","Automatica"].includes(x.mode)) num("low","Minimo");
+          if(["Manuale","Intermittente","Automatica"].includes(x.mode)) num("day","Livello");
+          if(x.mode==="Automatica"){num("high","Massimo");num("rh","Umidità %");}
+          if(x.mode==="Intermittente"){num("run","Marcia · min");num("pause","Pausa · min");}
+          if(["Comfort","Ridotta"].includes(x.climate)){num("heat","Inverno °C");num("cool","Estate °C");}
+          if(x.mode!=="Ricambio")num("duration","Durata min · 0 libera");
+          field("next","Alla fine",[["","Riprendi regole"],...cfg.items.filter(t=>t.id!==x.id).map(t=>[t.id,t.name])]);
+          el(list,"small","Lo split richiede il controllo VMC già abilitato. Pausa sospende i comandi e non spegne lo split. Il ricambio termina al 99% stimato.");
+          el(list,"strong","Orari e condizione");
+          x.slots.forEach((s,i)=>{
+            const row=el(list,"div",null,"pfRow");
+            const days=el(row,"div",null,"pfDays");
+            weekdays.forEach((name,j)=>{
+              const b=btn(days,name.slice(0,2),()=>{
+                s.days=s.days.includes(j)?s.days.filter(n=>n!==j):[...s.days,j];
+                draw();
+              });
+              b.setAttribute("aria-pressed",String(s.days.includes(j)));
+              b.title=name;
+            });
+            const times=el(row,"div",null,"pfGrid");
+            field("start","Dalle","time",s,times);field("end","Alle","time",s,times);
+            btn(row,"Rimuovi fascia",()=>{x.slots.splice(i,1);draw();});
+          });
+          btn(list,"+ Fascia oraria",()=>{x.slots.push({days:[0,1,2,3,4],start:"08:00",end:"18:00"});draw();});
+          const cond=el(list,"div",null,"pfGrid");
+          const input=field("entity","Entità facoltativa","text",x,cond);
+          input.placeholder="binary_sensor.presenza";
+          input.setAttribute("list","pfSensors");
+          const choices=el(cond,"datalist");choices.id="pfSensors";
+          for(const id of Object.keys(this.h.states).filter(k=>/^(sensor|binary_sensor|input_boolean|switch|calendar)\./.test(k))) el(choices,"option").value=id;
+          field("op","Confronto",["=",">","<"],x,cond);
+          field("value","Stato o soglia", "text",x,cond);
+          el(list,"small","Senza orari o sensore il profilo è manuale. Se configurati entrambi devono coincidere. Orari uguali coprono la giornata. Il numero di priorità più alto prevale.");
+          const actions=el(list,"div",null,"pfGrid");
+          btn(actions,"Salva",()=>{
+            const items=cfg.items.filter(t=>t.id!==x.id);
+            if(!src||copy) items.push(x);
+            else items.splice(cfg.items.findIndex(t=>t.id===x.id),0,x);
+            this.profileCommand("save",{items});
+          });
+          btn(actions,"Annulla",()=>{this.draft=null;this.pfSignature=null;$("pfError").textContent="";this.refreshProfiles();});
+          if(src&&!copy)btn(list,"Elimina profilo",()=>{
+            if(window.confirm("Eliminare "+src.name+"?"))this.profileCommand("save",{items:cfg.items.filter(t=>t.id!==x.id)});
+          });
+        };
+        draw();
+      };
+      if(admin){
+        const actions=el(list,"div",null,"pfGrid");
+        btn(actions,"Usa regole",()=>this.profileCommand("auto"));
+        btn(actions,"Disattiva",()=>this.profileCommand("disable")).disabled=!cfg.enabled;
+        btn(list,"+ Nuovo profilo",()=>edit());
+      }else el(list,"small","Gestione riservata agli amministratori");
+      for(const x of cfg.items){
+        const row=el(list,"div",null,"pfRow");
+        row.style.borderLeft="4px solid "+x.color;
+        el(row,"strong",x.icon+" "+x.name+(cfg.active===x.id?" · attivo":""));
+        el(row,"small",x.mode+(x.mode==="ACH"?" "+x.ach:"")+" · Split "+x.climate+
+          (["Comfort","Ridotta"].includes(x.climate)?" "+x.heat+"–"+x.cool+" °C":"")+
+          (x.duration&&x.mode!=="Ricambio"?" · "+x.duration+" min":""));
+        if(x.entity)el(row,"small",x.entity+" "+x.op+" "+x.value);
+        for(const s of x.slots)el(row,"small",s.days.map(d=>weekdays[d].slice(0,2)).join(" ")+" · "+s.start+"–"+s.end);
+        if(x.next)el(row,"small","Poi → "+cfg.items.find(t=>t.id===x.next)?.name);
+        if(admin){
+          const actions=el(row,"div",null,"pfActions");
+          btn(actions,"Attiva",()=>this.profileCommand("select",{profile:x.id}));
+          btn(actions,"Modifica",()=>edit(x));
+          btn(actions,"Duplica",()=>edit(x,true));
+        }
+      }
     }
     setupSplit() {
       const $ = this.$;
@@ -1081,6 +1244,7 @@ ${[
       this.loaded = 0;
       if (!/^[a-z0-9_]+$/.test(c.prefix || "vmc"))
         throw Error("Usa il prefisso degli ID in minuscolo");
+      this.draft=null; this.pfSignature=null;
       this.cfg = c;
       this.exReq = null;
       this.exLoaded = 0;
@@ -1225,7 +1389,21 @@ ${[
   )
   .join("")}
 <details class="fold" id="exHistory"><summary>Storico · ultime 24 ore</summary><small id="exPeriod"></small><div id="exCharts"></div></details></section>
-${managePanel}${splitPanel}<details id="missing" hidden><summary>Entità mancanti</summary><small id="missingList"></small></details>
+${managePanel}${splitPanel}
+<style>
+#tab7,#pfList,.pfRow{display:grid;gap:10px;min-width:0;overflow-wrap:anywhere}
+#tab7[hidden]{display:none}
+.pfRow{border:1px solid var(--line);border-radius:16px;padding:12px}
+.pfGrid,.pfActions,.pfDays{display:grid;gap:7px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pfActions{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pfDays{grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+#tab7 button{padding:9px 3px;white-space:normal;min-width:0}
+#tab7 label{font-size:12px;color:var(--dim);display:grid;gap:4px;min-width:0}
+#tab7 input,#tab7 select{width:100%;min-width:0;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:8px;color:var(--ink);background:#8881;min-height:40px}
+#tab7 option{color:CanvasText;background:Canvas}
+#pfError{color:var(--amber)}
+</style>
+<section id="tab7" hidden><div class="caps">PROFILI · DOPPIO FLUSSO</div><strong id="pfState"></strong><div id="pfList"></div><div role="alert" id="pfError"></div></section><details id="missing" hidden><summary>Entità mancanti</summary><small id="missingList"></small></details>
 </main><footer aria-live="polite" id="status"></footer></ha-card>`;
       this.$ = (k) => root.getElementById(k);
       this.setupManagement();
@@ -1409,6 +1587,7 @@ ${managePanel}${splitPanel}<details id="missing" hidden><summary>Entità mancant
       if (!this.ex) this.ex = this.findExtract();
       this.refreshExtract();
       this.refreshSplit();
+      this.refreshProfiles();
       this.management();
       this.clock();
       const $ = this.$,
