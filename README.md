@@ -186,3 +186,12 @@ Da 740 px di larghezza della card, ventole e dati ambientali condividono la colo
 La disposizione segue la larghezza della card. Da 740 px Regolazione affianca i gruppi di comandi e Taratura mostra la bozza delle portate accanto a simulatore o anemometro. I profili si distribuiscono su più colonne. Da 1000 px Storico mostra sei grafici su due righe, Estrattore affianca i pannelli chiusi, Gestione compatta gli orari e Clima raggruppa i permessi su due colonne. Da 1160 px il titolo affianca la navigazione in tutte le sezioni.
 
 Su telefono i gruppi restano in sequenza. La pagina scorre quando serve, anche con messaggi lunghi o pannelli aperti. Per aggiornare basta la card. Le impostazioni della VMC restano invariate.
+
+
+## Opzioni split per profilo · 2.6.0
+
+Con VMC Smart 4.3.0 e VMC Smart Card 2.6.0 apri Clima e scegli **Opzioni split per profilo** come amministratore. Usa il predefinito VMC oppure togli la spunta per salvare impostazioni indipendenti per un profilo. La scelta del profilo in questa finestra serve solo per modificarlo.
+
+Ventola, alette verticali e orizzontali, preset e opzioni come Health dipendono dalle entità disponibili in Home Assistant per quel dispositivo. **Non modificare** lascia il valore attuale, anche se proviene dal profilo precedente. Evita preset che cambiano la temperatura se vuoi preservare il setpoint.
+
+Il salvataggio non invia comandi diretti. Durante la regolazione in caldo o freddo, il gestore attivo invia al massimo una modifica per ciclo dopo la stabilizzazione del setpoint. Le impostazioni già inviate non vengono forzate a ogni lettura. VMC Smart mantiene la priorità quando controlla lo split. Nessun aggiornamento del firmware è richiesto.
