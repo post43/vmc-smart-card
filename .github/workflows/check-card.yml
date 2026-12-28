@@ -1,0 +1,23 @@
+name: Test profili
+on:
+  push:
+    branches: ['test/profile-d9186f6']
+    paths: ['.github/workflows/check-card.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    if: github.event.before == 'd9186f64d8155255c063c7280e695d4c505a8cce'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test editor
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir dist
+          for file in dist/vmc-smart-card.js profiles.test.html; do
+            gh api "repos/post43/vmc-smart-card/contents/$file?ref=d9186f64d8155255c063c7280e695d4c505a8cce" --jq .content | base64 -d > "$file"
+          done
+          unset GH_TOKEN
+          google-chrome --headless --disable-gpu --no-sandbox --virtual-time-budget=2000 --dump-dom "file://$PWD/profiles.test.html" > check.html
+          grep -q '<body>VMC_PROFILE_OK' check.html || { echo "::error::$(head -c 700 check.html)"; exit 1; }
