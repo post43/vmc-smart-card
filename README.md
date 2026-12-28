@@ -176,3 +176,7 @@ Richiede VMC Smart 4.2.0. Il flusso seguente sostituisce le precedenti sezioni s
 5. Dai un nome e premi **Salva copia in HA**. Solo **Applica profilo**, dopo conferma, aggiorna il controllo. Le singole portate sono salvate in m³/h con origine e parametri del modello. Le velocità grezze non vengono archiviate.
 
 **Esempio FA150** imposta 689 m³/h nominali, diametro interno ipotizzato 118,6 mm, due rami da 4,5 m e due curve per ramo. I numeri di prova (300 Pa di pressione a portata zero, K 0,25 per curva, altri raccordi K 1, filtro 50 Pa a 100 m³/h) servono solo a esplorare il modello. Non rappresentano una curva FA150 verificata né la resistenza misurata del filtro. La tabella usa la minore delle due portate per calcolare gli ACH bilanciati. I risultati simulati non dimostrano l'effettivo ricambio di un locale.
+
+## Impianto compatto · 2.4.1
+
+Da 740 px di larghezza della card, ventole e dati ambientali condividono la colonna sinistra. La destra parte in alto con i comandi e il ricambio rapido. Da 1160 px la navigazione affianca il titolo. Sotto 740 px rimane la colonna singola. Aprire la regolazione avanzata, visualizzare avvisi o usare testi lunghi può aumentare l’altezza. Nessun cambiamento ai programmi o alle tarature.
