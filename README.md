@@ -180,3 +180,9 @@ Richiede VMC Smart 4.2.0. Il flusso seguente sostituisce le precedenti sezioni s
 ## Impianto compatto · 2.4.1
 
 Da 740 px di larghezza della card, ventole e dati ambientali condividono la colonna sinistra. La destra parte in alto con i comandi e il ricambio rapido. Da 1160 px la navigazione affianca il titolo. Sotto 740 px rimane la colonna singola. Aprire la regolazione avanzata, visualizzare avvisi o usare testi lunghi può aumentare l’altezza. Nessun cambiamento ai programmi o alle tarature.
+
+## Altre sezioni · 2.5.0
+
+La disposizione segue la larghezza della card. Da 740 px Regolazione affianca i gruppi di comandi e Taratura mostra la bozza delle portate accanto a simulatore o anemometro. I profili si distribuiscono su più colonne. Da 1000 px Storico mostra sei grafici su due righe, Estrattore affianca i pannelli chiusi, Gestione compatta gli orari e Clima raggruppa i permessi su due colonne. Da 1160 px il titolo affianca la navigazione in tutte le sezioni.
+
+Su telefono i gruppi restano in sequenza. La pagina scorre quando serve, anche con messaggi lunghi o pannelli aperti. Per aggiornare basta la card. Le impostazioni della VMC restano invariate.
