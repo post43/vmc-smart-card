@@ -134,6 +134,31 @@
  el("ca_save").click();await Promise.resolve();
  check(calls.at(-1)[2].item.values.flow===680 && calls.at(-1)[2].item.duct.ductd1===118.6,"copy");
  check(calls.at(-1)[2].item.sources.q1_10==="meter"&&calls.at(-1)[2].item.sources.q0_1==="sim","sources");
+ states["select.prova_programma"]={state:"Monitor",attributes:{vmc_zone:"extract"}};
+ render();
+ card.h.callApi=async()=>[];
+ for(let i=1;i<=7;i++){
+   root.querySelector('[data-tab="'+i+'"]').click();
+   if(i===3)await card.loadHistory(true);
+   await Promise.resolve();
+   el("missing").hidden=true;
+   const panel=el("tab"+i);
+   check(!panel.hidden,"hidden tab "+i);
+   if(i===1)check(panel.querySelectorAll("[data-info]").length===16,"regulation");
+   if(i===2)check(el("caPoints").querySelectorAll("input").length===20,"flow inputs");
+   if(i===3)check(panel.querySelectorAll(".plot").length===6,"history charts");
+   const heights=[];
+   for(const width of [365,760,1024,1270]){
+     card.style.width=width+"px";
+     heights.push(Math.round(box("ha-card").height));
+     check(panel.scrollWidth<=width+1,"overflow tab "+i+" at "+width+" measured "+panel.scrollWidth);
+     if(i===2){
+       const left=box("#caPanel>div"),right=box("#caPanel>div+div");
+       check(width>=740?right.left>=left.right:right.top>=left.bottom-1,"flow layout "+width);
+     }
+   }
+   metrics.push([i,...heights]);
+ }
  document.body.textContent="VMC_PROFILE_OK "+JSON.stringify(metrics);
 })().catch(err=>document.body.textContent=String(err.stack||err));
 </script>
