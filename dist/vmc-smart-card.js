@@ -60,6 +60,7 @@
       q1_9: "number.immissione_taratura_9",
       q1_10: "number.immissione_taratura_10",
       boost: "switch.boost_15_min",
+      renewal: "switch.ricambio_rapido",
       cool: "switch.free_cooling",
       mode: "select.programma",
       season: "select.stagione",
@@ -802,8 +803,29 @@ ${[
       });
     }
 
+    airClock() {
+      const $ = this.$, item = this.h.states[this.map.renewal];
+      $("airPanel").hidden = !item;
+      if (!item) return;
+      const a = item.attributes || {}, running = item.state === "on";
+      const elapsed = running ? Math.max(0, Math.floor((Date.now()-Date.parse(item.last_updated))/1000)||0) : 0;
+      const duration = (sec, offset=0) => {
+        if (sec == null || elapsed > 60) return "—";
+        const t = Math.max(0,sec-offset);
+        return Math.floor(t/60)+":"+String(t%60).padStart(2,"0");
+      };
+      $("airTime").textContent = "1 volume · "+duration(a.one)+" min:s";
+      $("airBar").value = a.percent || 0;
+      $("airState").textContent = (elapsed>60?"In attesa di dati":a.status||"Non disponibile")+" · "+this.fmt(a.percent||0)+"%";
+      $("airEta").textContent = (running?"Residuo":"Nuovo ciclo alla portata attuale")+" · 95% "+duration(a.to95,elapsed)+" · 99% "+duration(a.to99,elapsed);
+      $("renewal").textContent = running?"Annulla ricambio":"Ricambio rapido · 99%";
+      $("renewal").disabled = !!this.busy || !this.good("renewal") || !this.good("mode") ||
+        (!running && (["Monitor","Spenta"].includes(this.state("mode")) || this.state("boost")==="on" || a.rate==null));
+    }
+
     clock() {
       if (!this.h || !this.$) return;
+      this.airClock();
       this.exClock();
       const active = this.state("boost") === "on",
         end = Number(
@@ -1080,7 +1102,15 @@ ${[
 <section id="tab0"><div class="plant"><div class="system">${fan(1, "Immissione", "sky")}<div class="center">${svg(ring("achArc", 44, 4) + '<g id="marker"><path d="M50 40m0 -39v10" stroke="var(--amber)" stroke-width="2.6" stroke-linecap="round"/><circle cx="50" cy="6" r="2" fill="var(--amber)"/></g>')}<div><span class="caps">ACH stimati</span><b id="changes"></b><small id="target"></small></div></div>${fan(0, "Estrazione", "amber")}</div>
 <div class="commands"><label class="line">Programma<select id="mode">${modeList.map((m) => `<option>${m}</option>`).join("")}</select></label>
 <div class="quick">${modeList.map((m) => `<button data-mode="${m}">${m}</button>`).join("")}</div><div id="setpoint"><label class="between" style="margin-top:12px" for="slider"><span id="label"></span><output id="out"></output></label><input id="slider" type="range"></div>
-<div class="duo" style="margin-top:10px"><button id="boost">Boost · 15 min</button><button id="cool">Free cooling</button></div></div>
+<div class="duo" style="margin-top:10px"><button id="boost">Boost · 15 min</button><button id="cool">Free cooling</button></div>
+<div id="airPanel" hidden style="margin-top:14px;border-top:1px solid currentColor;padding-top:10px">
+<div class="caps">RICAMBIO ARIA · STIMA</div>
+<div id="airTime" style="margin:6px 0"></div>
+<progress id="airBar" max="100" value="0" aria-label="Aria rinnovata stimata" style="width:100%;accent-color:#16bfa4"></progress>
+<div id="airState"></div>
+<div id="airEta" style="font-variant-numeric:tabular-nums;margin:6px 0"></div>
+<button id="renewal" style="width:100%">Ricambio rapido</button>
+<small>Miscelazione ideale · portate stimate · nessuna garanzia sanitaria</small></div></div>
 </div><div class="ctrl"><div id="context"><span>Stagione · <b id="seasonText"></b></span><span>Richiesta · <b id="requestText"></b></span></div><div class="duo">${climate(1, "Esterno")}${climate(0, "Interno")}</div>
 <div class="delta">${["Δ T · °C", "Δ UR · punti", "Δ Ass. · g/m³"].map((x, i) => `<div><small>${x}</small><b id="delta${i}"></b></div>`).join("")}</div><small style="margin-top:5px;text-align:center">Interno meno esterno</small>
 <div class="meta"><span>Dispersione · <strong id="power"></strong></span><span>Oggi · <strong id="energy"></strong></span></div>
@@ -1266,7 +1296,7 @@ ${managePanel}${splitPanel}<details id="missing" hidden><summary>Entità mancant
           }),
       );
       this.$("mode").onchange = (e) => this.send("mode", e.target.value);
-      for (let k of ["boost", "cool"])
+      for (let k of ["boost", "cool", "renewal"])
         this.$(k).onclick = () => this.send(k, this.state(k) !== "on");
       const sl = this.$("slider");
       sl.oninput = () => {
@@ -1338,6 +1368,8 @@ ${managePanel}${splitPanel}<details id="missing" hidden><summary>Entità mancant
         )
       )
         return;
+      if (k === "renewal" && val && this.$("renewal").disabled) return;
+      if (k === "renewal" && val && !window.confirm("Avviare entrambe le ventole al livello 10 fino al 99% stimato? Durata massima 60 min, poi riprende il programma.")) return;
       const [domain] = this.map[k].split(".");
       let [action, data] =
         domain === "select"
@@ -1519,7 +1551,7 @@ ${managePanel}${splitPanel}<details id="missing" hidden><summary>Entità mancant
       }
       sl.disabled = !!this.busy || !this.good(key);
       const missing = Object.keys(ids).filter(
-        (k) => !this.h.states[this.map[k]],
+        (k) => k !== "renewal" && !this.h.states[this.map[k]],
       );
       $("missing").hidden = !missing.length;
       text("missingList", missing.map((k) => this.map[k]).join(" · "));
