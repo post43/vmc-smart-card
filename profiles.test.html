@@ -33,7 +33,7 @@
  check(!calls[2][2].items.length,"delete");
  root.querySelector('[data-tab="0"]').click();
  const el=id=>root.getElementById(id);
- const visible=id=>el(id).getClientRects().length>0;
+ const visible=id=>el(id).checkVisibility({contentVisibilityAuto:true});
  const update=cfg=>{
    Object.assign(attrs.profiles,cfg);
    states[card.map.renewal]={state:"off",attributes:attrs};
@@ -42,7 +42,7 @@
  check(!visible("pfHome") && visible("mode") && visible("setpoint"),"classic");
  const profile=attrs.profiles.items[0];
  update({enabled:true,active:profile.id,manual:profile.id});
- check(visible("pfHome")&&!visible("mode")&&visible("pfSummary"),"profiles");
+ check(visible("pfHome")&&!visible("mode")&&visible("pfSummary"),"profiles "+JSON.stringify(["pfHome","mode","pfSummary"].map(visible))+el("pfAdvanced").outerHTML.slice(0,170));
  check(el("pfHomeName").textContent.includes(profile.name),"active");
  check(visible("renewal")&&visible("boost"),"overrides");
  el("pfAuto").click();await Promise.resolve();
