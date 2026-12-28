@@ -880,6 +880,7 @@ ${[
       }else el(list,"small","Gestione riservata agli amministratori");
       for(const x of cfg.items){
         const row=el(list,"div",null,"pfRow");
+        row.classList.add("profileItem");
         row.style.borderLeft="4px solid "+x.color;
         el(row,"strong",x.icon+" "+x.name+(cfg.active===x.id?" · attivo":""));
         el(row,"small",x.mode+(x.mode==="ACH"?" "+x.ach:"")+" · Split "+x.climate+
@@ -1718,7 +1719,7 @@ ${[
 <div class="delta">${["Δ T · °C", "Δ UR · punti", "Δ Ass. · g/m³"].map((x, i) => `<div><small>${x}</small><b id="delta${i}"></b></div>`).join("")}</div><small style="margin-top:5px;text-align:center">Interno meno esterno</small>
 <div class="meta"><span>Dispersione · <strong id="power"></strong></span><span>Oggi · <strong id="energy"></strong></span></div>
 </div></section>
-<section id="tab1">${group("Programmazione", [
+<section id="tab1"><div>${group("Programmazione", [
         ["start", "Inizio"],
         ["end", "Fine"],
         ["low", "Minimo"],
@@ -1728,7 +1729,7 @@ ${[
       ])}${group("Climatizzatore · obiettivi", [
         ["winterTarget", "Inverno · riscaldamento"],
         ["summerTarget", "Estate · raffrescamento"],
-      ])}<small>Usati dal controllo automatico dello split secondo i permessi in Clima.</small>${group("Ventilazione", [
+      ])}<small>Usati dal controllo automatico dello split secondo i permessi in Clima.</small></div><div>${group("Ventilazione", [
         ["rh", "Umidità obiettivo"],
         ["temp", "Free cooling · estate"],
         ["season", "Stagione"],
@@ -1738,7 +1739,7 @@ ${[
       ])}${group("Oggi", [
         ["hours1", "Ore immissione"],
         ["hours0", "Ore estrazione"],
-      ])}</section>
+      ])}</div></section>
 <section id="tab2"><style>
 #ductPanel .curveRow{display:grid;grid-template-columns:30px 1fr 1fr 54px;gap:6px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line);font-size:13px;font-variant-numeric:tabular-nums}
 #ductPanel .curveRow>div{min-width:0}
@@ -1755,7 +1756,7 @@ ${[
 #ductPanel .estimate{white-space:pre-line;background:#8881;border-radius:12px;padding:10px;margin:8px 0;font-size:13px;line-height:1.55}
 #ductPanel .caps{margin:8px 0;color:var(--mint)}
 </style>
-<div id="ductPanel"><div id="caPanel" hidden>
+<div id="ductPanel"><div id="caPanel" hidden><div>
 <div class="caps">1 · PROFILO DI PARTENZA</div>
 <strong id="caActive"></strong>
 <label>Carica nella bozza<select id="caSelect"></select></label>
@@ -1784,7 +1785,7 @@ ${[
 <div id="meterPreview" role="status"></div><button id="meterAdd">Inserisci nella tabella</button>
 </div>
 <div role="status" id="caMsg"></div>
-<div class="caps">3 · PORTATE DELLA BOZZA · m³/h</div>
+</div><div><div class="caps">3 · PORTATE DELLA BOZZA · m³/h</div>
 <div class="estimate" id="caEstimate" role="status"></div>
 <small>Le misure e i valori manuali prevalgono. Inserisci 0 per liberare un punto e usare la stima lineare.</small>
 <div class="curveRow"><b>Liv.</b><b>Imm.</b><b>Estr.</b><b>ACH</b></div>
@@ -1796,7 +1797,7 @@ ${[
 <div class="pfGrid"><button id="ca_save">Salva copia in HA</button><button id="ca_apply">Applica profilo</button></div>
 <button id="ca_delete">Elimina copia</button></div>
 <small>Solo Applica profilo cambia la regolazione. Le stime non attestano i ricambi effettivi dell’ambulatorio.</small>
-</div><small id="caLegacy" hidden>Aggiorna VMC Smart alla 4.2 per generare e salvare le portate.</small></div>
+</div></div><small id="caLegacy" hidden>Aggiorna VMC Smart alla 4.2 per generare e salvare le portate.</small></div>
 <details><summary>Taratura attiva e comandi avanzati</summary>
 <div id="achTable"></div><p class="warn">Seleziona Monitor prima di tarare. Zero usa la stima lineare. Inserisci le portate misurate in ordine crescente.</p>${group(
         "Impianto",
@@ -1890,9 +1891,9 @@ ${[
 ${managePanel}${splitPanel}
 <style>
 @container(min-width:740px){
-  main:has(#tab0:not([hidden])){padding:14px 18px 12px}
-  main:has(#tab0:not([hidden]))>header{margin-bottom:6px}
-  main:has(#tab0:not([hidden]))>nav{max-width:none}
+  main{padding:14px 18px 12px}
+  main>header{margin-bottom:6px}
+  main>nav{max-width:none}
   #tab0{grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);grid-template-rows:min-content 1fr;align-items:start;gap:0 18px;margin-top:12px}
   #tab0 .plant{display:contents}
   #tab0 .system{grid-area:1/1;padding:0 0 6px}
@@ -1923,7 +1924,7 @@ ${managePanel}${splitPanel}
   #tab0 #airPanel small{font-size:11px}
   #tab0 .quick{margin:8px 0}
   #tab0 #slider{margin:6px 0}
-  ha-card:has(#tab0:not([hidden])) #status{padding:8px 18px}
+  ha-card #status{padding:8px 18px}
 }
 @container(min-width:1000px){
   #tab0 #pfHome{grid-template-columns:minmax(0,1fr) auto;align-items:center}
@@ -1936,9 +1937,9 @@ ${managePanel}${splitPanel}
   #tab0 #renewal{grid-area:3/2/4/3}
 }
 @container(min-width:1160px){
-  main:has(#tab0:not([hidden])){display:grid;grid-template-columns:minmax(345px,1fr) minmax(0,2fr);gap:0 16px;align-items:center}
-  main:has(#tab0:not([hidden]))>header{margin:0}
-  main:has(#tab0:not([hidden]))>:not(header,nav){grid-column:1/-1}
+  main{display:grid;grid-template-columns:minmax(345px,1fr) minmax(0,2fr);gap:0 16px;align-items:center}
+  main>header{margin:0}
+  main>:not(header,nav){grid-column:1/-1}
 }
 #pfHome{display:grid;gap:8px;min-width:0;padding:14px;border:1px solid var(--line);border-left:4px solid var(--mint);border-radius:16px;background:#8881;overflow-wrap:anywhere}
 #pfHomeName{font-size:1.2em}
@@ -1962,6 +1963,49 @@ ${managePanel}${splitPanel}
 #tab7 input,#tab7 select{width:100%;min-width:0;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;padding:8px;color:var(--ink);background:#8881;min-height:40px}
 #tab7 option{color:CanvasText;background:Canvas}
 #pfError{color:var(--amber)}
+#ductPanel input:not([type=checkbox]),#tab7 input:not([type=checkbox]){
+  height:auto;min-height:36px;margin:0
+}
+#charts .legend{flex-wrap:wrap;gap:4px 12px}
+#tab7{margin-top:12px}
+@container(min-width:740px){
+  main>section:not(#tab0){min-width:0}
+  #tab1,#caPanel,.extract,.mg,.acGrid{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start
+  }
+  #tab1>div,#caPanel>div,.extract>div,.mg>div,.acGrid>div{min-width:0;overflow-wrap:anywhere}
+  #tab1 .details{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #tab1 h3,#tab5 h3,#tab6 h3{margin:10px 0 5px}
+  #tab1 .details,#tab4 .details,#tab5 .details,#tab6 .details{margin:6px 0;gap:6px}
+  :is(#tab1,#tab4,#tab5,#tab6) :is(.details button,.box){padding:8px 10px}
+  #ductPanel .caps{padding:0;margin:6px 0}
+  #ductPanel .curveRow{padding:3px 0}
+  #ductPanel label{margin:4px 0}
+  #ductPanel button{margin:3px 0;min-height:38px}
+  #ductPanel .estimate{padding:7px;line-height:1.35}
+  #tab2>details{margin-top:10px}
+  #charts{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:8px 0}
+  #charts .plot{padding:10px 12px}
+  #charts .plot svg{margin:6px 0 2px}
+  #tab4{padding-top:10px}
+  #tab4 header,.extractTop{margin-bottom:8px}
+  #tab4 .fold{padding:10px;margin-top:7px}
+  #tab4 .quick{margin:8px 0}
+  #exManual{margin:5px 0}
+  .zonepick,.acTop{margin:10px 0}
+  .acGrid [data-consent]{margin-top:5px;padding-block:7px}
+  #pfList:has(>.profileItem){grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  #pfList>:not(.profileItem){grid-column:1/-1}
+  .profileItem{display:flex;flex-direction:column;gap:7px}
+  .profileItem .pfActions{margin-top:auto}
+}
+@container(min-width:1000px){
+  #tab1 .details:has(>:nth-child(6)),#tab6 .details:has(>:nth-child(6)),
+  #tab4 .quick,#charts{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #ductPanel .curveRow>div{display:grid;grid-template-columns:minmax(76px,1fr) 1fr;align-items:center;gap:5px}
+  #ductPanel .curveRow small{font-size:11px}
+  #tab5 .mg .details:has(>:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}
+}
 </style>
 <section id="tab7" hidden><div class="caps">PROFILI · DOPPIO FLUSSO</div><strong id="pfState"></strong><div id="pfList"></div><div role="alert" id="pfError"></div></section><details id="missing" hidden><summary>Entità mancanti</summary><small id="missingList"></small></details>
 </main><footer aria-live="polite" id="status"></footer></ha-card>`;
