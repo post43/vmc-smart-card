@@ -133,3 +133,11 @@ Aggiorna VMC Smart alla 4.0.0 e riavvia Home Assistant. Con un utente amministra
 5. Per concatenare una visita e un ricambio, configura una condizione adatta per **Visita in corso**, seleziona **Tra pazienti** alla fine e lascia **Riprendi regole** in quest'ultimo. Per una visita avviata a mano indica una durata, oppure avvia il ricambio a mano. Il 99% è una stima e non certifica la sicurezza del locale.
 
 I profili e le sequenze sono descritti nel [manuale dell'integrazione](https://github.com/post43/ha-vmc-smart#profili--400).
+
+## Impianto · 2.1.0
+
+Con il gestore spento, Impianto mantiene i comandi tradizionali. Se il gestore è attivo, la scheda mostra il profilo corrente, il motivo, il programma di ventilazione, la gestione dello split e le informazioni sul prossimo cambio. Gli amministratori possono scegliere un profilo, tornare ad **Auto profili** o disattivare il gestore. **Gestisci profili** apre l'editor. Boost e Ricambio rapido restano disponibili.
+
+La previsione usa gli orari e il fuso orario di Home Assistant. I sensori possono cambiare la selezione prima dell'orario indicato. Per le regole dipendenti dai sensori la scheda indica la condizione o la scadenza, senza prevedere quando avverrà l'evento. Una selezione diretta senza scadenza rimane attiva fino a un cambio manuale.
+
+I comandi tradizionali sono raccolti in **Regolazione avanzata**. Cambiare programma o obiettivo da questi controlli disattiva la gestione dei profili. Con integrazioni precedenti alla 4.0 o dati dei profili assenti viene mostrata la vista tradizionale.
