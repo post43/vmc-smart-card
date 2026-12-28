@@ -1,0 +1,28 @@
+name: Test Impianto
+on:
+  push:
+    branches: ['release/layout-b9be843']
+    paths: ['.github/workflows/check-layout.yml']
+permissions:
+  contents: write
+jobs:
+  test:
+    if: github.event.before == 'b9be843f280aec646f4f18437950323fe3f19ddf'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Test card
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir dist
+          for file in dist/vmc-smart-card.js profiles.test.html; do
+            gh api "repos/post43/vmc-smart-card/contents/$file?ref=b9be843f280aec646f4f18437950323fe3f19ddf" --jq .content | base64 -d > "$file"
+          done
+          unset GH_TOKEN
+          google-chrome --headless --disable-gpu --no-sandbox --virtual-time-budget=2000 --dump-dom "file://$PWD/profiles.test.html" > check.html
+          head -c 800 check.html
+          grep -q '<body>VMC_PROFILE_OK' check.html
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create v2.4.1 dist/vmc-smart-card.js --repo post43/vmc-smart-card --target b9be843f280aec646f4f18437950323fe3f19ddf --title "VMC Smart Card 2.4.1" --notes "Impianto compatto a due colonne da 740 px. Comandi in alto a destra, ventilazione e dati ambientali a sinistra. Colonna singola su smartphone."
