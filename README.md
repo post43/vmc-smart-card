@@ -155,3 +155,12 @@ Nella sezione **Taratura** puoi simulare i dieci livelli senza comandare le vent
 3. Per le perdite locali puoi inserire la somma dei coefficienti K di curve, riduzioni e accessori riferita alla velocità nel tubo. Il numero di curve è descrittivo. Il filtro richiede una perdita in Pa alla portata considerata. Questa lettura si azzera al cambio di livello o geometria. Le perdite sconosciute restano escluse. Mancano le curve pressione-portata necessarie per determinare il punto di lavoro effettivo.
 4. **Salva sul dispositivo** conserva la geometria, i coefficienti e la presenza del filtro solo nel browser corrente per la zona. La simulazione non scrive in Home Assistant.
 5. **Strumentale** permette di confrontare le misure di un livello per volta, in m³/h oppure in m/s medi sulla sezione libera del tubo. Il cambio di livello o unità cancella le letture temporanee. Per registrare le portate verificate usa separatamente le entità di taratura in Monitor. Il confronto non certifica il ricambio sanitario.
+
+## Profili di taratura · 2.3.0
+
+Con VMC Smart 4.1.0 apri **Taratura**. Seleziona una copia per confrontare volume, portata, 20 punti e geometria nella simulazione. La tabella in fondo e i comandi usano ancora la taratura in servizio. I profili di taratura restano separati dagli orari e dai profili operativi.
+
+- **Valori in uso** recupera i parametri attuali. Per conservare la geometria già salvata sul dispositivo, crea una copia prima di caricare un altro esempio.
+- **FA150 · nominale** usa 689 m³/h e azzera i punti di misura nella sola anteprima. Senza misure usa la proporzione lineare. Verifica volume e diametro prima di usarlo.
+- **Salva copia in HA** conserva i dati su Home Assistant con un nome nuovo, senza attivare la copia. Per la taratura strumentale trascrivi le portate verificate nella griglia dei dieci livelli. I campi di confronto in m/s, m³/h e Pa restano temporanei.
+- **Applica profilo** richiede conferma e può modificare i livelli richiesti dal programma attivo. **Elimina copia** è disponibile soltanto per tarature non protette. Questi comandi sono riservati agli amministratori.
