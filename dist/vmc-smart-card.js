@@ -367,12 +367,8 @@ ${[
       const advanced=$("pfAdvanced");
       if(this.homeEnabled!==enabled){
         this.homeEnabled=enabled;
-        advanced.open=false;
-        advanced.hidden=!enabled;
-        const mode=$("mode").parentElement;
-        const controls=[mode,mode.nextElementSibling,$("setpoint")];
-        if(enabled)advanced.append(...controls);
-        else advanced.after(...controls);
+        advanced.hidden=enabled;
+        $("pfSummary").setAttribute("aria-expanded", "false");
         $("pfSummary").hidden=!enabled;
         $("pfWarning").hidden=!enabled;
         $("pfHomeError").textContent="";
@@ -1377,10 +1373,10 @@ ${[
 <button id="pfManage">Gestisci profili</button>
 <div role="alert" id="pfHomeError"></div>
 </div>
-<details id="pfAdvanced" open><summary id="pfSummary" hidden>Regolazione avanzata</summary>
+<button id="pfSummary" aria-controls="pfAdvanced" aria-expanded="false" hidden>Regolazione avanzata</button><div id="pfAdvanced">
 <small id="pfWarning" hidden>Cambiare programma o obiettivo disattiva i profili.</small>
 <label class="line">Programma<select id="mode">${modeList.map((m) => `<option>${m}</option>`).join("")}</select></label>
-<div class="quick">${modeList.map((m) => `<button data-mode="${m}">${m}</button>`).join("")}</div><div id="setpoint"><label class="between" style="margin-top:12px" for="slider"><span id="label"></span><output id="out"></output></label><input id="slider" type="range"></div></details>
+<div class="quick">${modeList.map((m) => `<button data-mode="${m}">${m}</button>`).join("")}</div><div id="setpoint"><label class="between" style="margin-top:12px" for="slider"><span id="label"></span><output id="out"></output></label><input id="slider" type="range"></div></div>
 <div class="duo" style="margin-top:10px"><button id="boost">Boost · 15 min</button><button id="cool">Free cooling</button></div>
 <div id="airPanel" hidden style="margin-top:14px;border-top:1px solid currentColor;padding-top:10px">
 <div class="caps">RICAMBIO ARIA · STIMA</div>
@@ -1513,8 +1509,10 @@ ${managePanel}${splitPanel}
 #pfHome button,#pfPicker{min-width:0;width:100%;white-space:normal}
 #pfSummary{cursor:pointer;padding:12px 0}
 #pfWarning,#pfHomeError{color:var(--amber)}
-#pfSummary[hidden]::marker{content:""}
-#pfAdvanced:has(#pfSummary[hidden]){display:contents}
+#pfAdvanced:not([hidden]){display:contents}
+#pfSummary{width:100%;margin-top:10px}
+#pfSummary::before{content:"+ "}
+#pfSummary[aria-expanded="true"]::before{content:"− "}
 #tab7,#pfList,.pfRow{display:grid;gap:10px;min-width:0;overflow-wrap:anywhere}
 #tab7[hidden]{display:none}
 .pfRow{border:1px solid var(--line);border-radius:16px;padding:12px}
@@ -1530,6 +1528,11 @@ ${managePanel}${splitPanel}
 <section id="tab7" hidden><div class="caps">PROFILI · DOPPIO FLUSSO</div><strong id="pfState"></strong><div id="pfList"></div><div role="alert" id="pfError"></div></section><details id="missing" hidden><summary>Entità mancanti</summary><small id="missingList"></small></details>
 </main><footer aria-live="polite" id="status"></footer></ha-card>`;
       this.$ = (k) => root.getElementById(k);
+      this.$("pfSummary").onclick=()=>{
+        const panel=this.$("pfAdvanced");
+        panel.hidden=!panel.hidden;
+        this.$("pfSummary").setAttribute("aria-expanded",String(!panel.hidden));
+      };
       this.$("pfPicker").onchange=e=>{
         const profile=e.target.value;
         e.target.value="";
