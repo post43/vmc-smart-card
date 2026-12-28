@@ -74,25 +74,12 @@
  check(el("achTable").querySelectorAll("tr").length===11,"curve table");
  const before=calls.length;
  set("q1_2",0);render();
- el("ductPreset").click();
- check(el("ductResult1").textContent.includes("Perdita filtro sconosciuta"),"filter");
- check(el("ductSummary").textContent.includes("3,58"),"nominal");
  const input=(id,v)=>{el(id).value=v;el(id).dispatchEvent(new Event("input",{bubbles:true}))};
- input("ductFilter",42);
- check(el("ductResult1").textContent.includes("Somma"),"pressure");
- input("ductLevel",3);
- check(!el("ductFilter").value,"reset");
- el("ductMeterBtn").click();
- input("meter1",100);input("meter0",110);
- check(el("meterSummary").textContent.includes("3,03"),"measured");
- input("meterUnit","ms");input("meter1",1);input("meter0",1);
- check(el("meterResult1").textContent.includes("39,8"),"area");
- check(calls.length===before,"read-only");
  set("q1_2",35);render();
  check(el("slider").disabled && el("achTable").textContent.includes("non crescente"),"invalid");
  set("q1_2",0);set("q0_10",0);
  const vals=Object.fromEntries(card.calKeys.map(k=>[k,card.num(k)]));
- attrs.calibrations={rev:0,active:"original",items:[
+ attrs.calibrations={flow_editor:1,rev:0,active:"original",items:[
    {id:"original",name:"Iniziale",values:vals,duct:{}},
    {id:"fa150",name:"FA150",values:{...vals,flow:689},duct:{ductd1:118.6,ductl1:4.5,ductelbows1:2,ductHEPA:true}}
  ]};
@@ -103,11 +90,28 @@
  check(el("ductHEPA").checked && calls.length===before,"preview");
  el("ca_apply").click();await Promise.resolve();
  check(calls.at(-1)[1]==="calibration" && calls.at(-1)[2].profile==="fa150","apply");
- input("ca_flow",680);
+ const oldCount=calls.length;
+ el("ductPreset").click();el("calcFlow").click();
+ const value=k=>Number(el(k).value);
+ const original=value("ca_q1_10");
+ check(original>0&&original<value("ca_q0_10")&&value("ca_q0_10")<689,"resistance");
+ check(el("caEstimate").textContent.includes("20 stime"),"20 values");
+ input("ductl1",40);
+ check(el("ca_save").disabled,"stale");
+ el("calcFlow").click();check(value("ca_q1_10")<original,"length");
+ el("ductPreset").click();el("calcFlow").click();
+ el("measureBtn").click();input("ductLevel",10);
+ input("meter1",6);input("meter0",13);el("meterAdd").click();
+ check(value("ca_q1_10")===238.6,"conversion");
+ el("simBtn").click();el("calcFlow").click();
+ check(value("ca_q1_10")===238.6&&el("src_q1_10").textContent==="Misurata","protected");
+ check(calls.length===oldCount,"no control");
+ input("ca_flow",680);el("calcFlow").click();
  check(el("ca_apply").disabled,"unsaved");
  el("caName").value="Prova";
  el("ca_save").click();await Promise.resolve();
  check(calls.at(-1)[2].item.values.flow===680 && calls.at(-1)[2].item.duct.ductd1===118.6,"copy");
+ check(calls.at(-1)[2].item.sources.q1_10==="meter"&&calls.at(-1)[2].item.sources.q0_1==="sim","sources");
  document.body.textContent="VMC_PROFILE_OK";
 })().catch(err=>document.body.textContent=String(err.stack||err));
 </script>
