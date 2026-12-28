@@ -1,0 +1,20 @@
+name: Release 2.0.0
+on:
+  push:
+    branches: ['release/profiles-2.0.0']
+    paths: ['.github/workflows/profiles-once.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'post43/vmc-smart-card' && github.event.before == '02ae273bd5df36a4837951ad70f8f35998ee127e'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/post43/vmc-smart-card/contents/dist/vmc-smart-card.js?ref=02ae273bd5df36a4837951ad70f8f35998ee127e --jq .content | base64 -d > vmc-smart-card.js
+          test -s vmc-smart-card.js
+          node --check vmc-smart-card.js
+          gh release create v2.0.0 vmc-smart-card.js --repo post43/vmc-smart-card --target 02ae273bd5df36a4837951ad70f8f35998ee127e --title "VMC Smart Card 2.0.0" --notes "Profili per VMC a doppio flusso. Sette modelli modificabili, fasce multiple, condizioni, sequenze e ricambio rapido. Gestore disattivato di default. Richiede VMC Smart 4.0.0 e Card 2.0.0. Aggiornare entrambi e riavviare Home Assistant."
