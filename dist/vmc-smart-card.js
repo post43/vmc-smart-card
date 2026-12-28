@@ -403,6 +403,116 @@ ${[
       }
       picker.disabled=!!this.profileBusy;
     }
+    ductLoss(q,mm,length,k,filter){
+      const d=mm/1000, area=Math.PI*d*d/4;
+      const speed=q/(3600*area), re=speed*d/1.5e-5;
+      if(re>=2300&&re<4000)return {speed,transition:true};
+      // Darcy friction factor, smooth pipe, constant air properties.
+      let f=64/re;
+      if(re>=4000){
+        let y=7;
+        for(let i=0;i<10;i++) y=-2*Math.log10(2.51*y/re);
+        f=1/(y*y);
+      }
+      const dynamic=0.6*speed*speed, pipe=f*length/d*dynamic;
+      return {speed,pipe,total:pipe+(k??0)*dynamic+(filter??0)};
+    }
+    setupDuct(){
+      const $=this.$, key="vmc.duct.v1."+this.map.ach;
+      const ids=["d0","d1","l0","l1","k0","k1","elbows0","elbows1"].map(k=>"duct"+k);
+      const note=t=>$("ductNote").textContent=t;
+      const resetFilter=()=>{$("ductFilter").value="";this.filterAt=null;};
+      const load=()=>{
+        try{
+          const values=JSON.parse(localStorage.getItem(key)||"{}");
+          for(const id of ids)if(typeof values[id]==="number")$(id).value=values[id];
+          if(values.ductHEPA!==undefined)$("ductHEPA").checked=!!values.ductHEPA;
+        }catch{note("Impostazioni locali non disponibili");}
+      };
+      this.filterAt=null;
+      load();
+      $("ductPreset").onclick=()=>{
+        for(const j of [0,1]){
+          $("ductd"+j).value="118.6";
+          $("ductl"+j).value="4.5";
+          $("ductelbows"+j).value="2";
+          $("ductk"+j).value="";
+        }
+        $("ductHEPA").checked=true;
+        resetFilter();
+        note("FA150 · diametro interno ipotizzato per PVC 125 × 3,2 mm. Verifica la marcatura. Il nominale di 689 m³/h non viene applicato.");
+        this.renderDuct();
+      };
+      $("ductSave").onclick=()=>{
+        const values={ductHEPA:$("ductHEPA").checked};
+        for(const id of ids){
+          if(!$(id).reportValidity())return;
+          if($(id).value!=="")values[id]=$(id).valueAsNumber;
+        }
+        try{
+          localStorage.setItem(key,JSON.stringify(values));
+          note("Geometria e coefficienti salvati solo su questo browser per la zona.");
+        }catch{note("Salvataggio locale non disponibile");}
+      };
+      $("ductPanel").oninput=e=>{
+        if(e.target.id!=="ductFilter" && !e.target.id.startsWith("meter"))resetFilter();
+        if(e.target.id==="meterUnit"||e.target.id==="ductLevel"){
+          $("meter0").value="";$("meter1").value="";
+        }
+        this.renderDuct();
+      };
+      const view=measured=>{
+        $("ductTheory").hidden=measured;
+        $("ductMeasure").hidden=!measured;
+        $("ductTheoBtn").setAttribute("aria-pressed",String(!measured));
+        $("ductMeterBtn").setAttribute("aria-pressed",String(measured));
+        this.renderDuct();
+      };
+      $("ductTheoBtn").onclick=()=>view(false);
+      $("ductMeterBtn").onclick=()=>view(true);
+    }
+    renderDuct(){
+      const $=this.$;
+      const num=id=>$(id).validity.valid&&$(id).value!==""?$(id).valueAsNumber:null;
+      const info=this.achInfo(), level=+$("ductLevel").value;
+      const filter=$("ductHEPA").checked;
+      $("ductFilterBox").hidden=!filter;
+      const qIn=info.curves?.[1][level-1];
+      if(this.filterAt!==qIn){$("ductFilter").value="";this.filterAt=qIn;}
+      const names=["Estrazione","Immissione"];
+      const measure=[], theory=[];
+      for(const j of [1,0]){
+        const d=num("ductd"+j), length=num("ductl"+j), k=num("ductk"+j);
+        const elbows=num("ductelbows"+j), dp=j===1&&filter?num("ductFilter"):0;
+        const q=info.curves?.[j][level-1], out=$("ductResult"+j);
+        const val=num("meter"+j), velocity=$("meterUnit").value==="ms";
+        measure[j]=val===null?null:velocity?(d?val*Math.PI*(d/2000)**2*3600:null):val;
+        $("meterResult"+j).textContent=measure[j]===null?"—":this.fmt(measure[j],1)+" m³/h"+
+          (q?" · scarto "+this.fmt(measure[j]-q,1)+" m³/h":"");
+        if(!q||!d||length===null||elbows===null||!$("ductk"+j).validity.valid||
+           (j===1&&filter&&!$("ductFilter").validity.valid)){
+          out.textContent=info.error||"Verifica i dati del ramo";continue;
+        }
+        const r=this.ductLoss(q,d,length,k,dp);
+        theory[j]=q;
+        const lines=[names[j]+" · "+this.fmt(q,1)+" m³/h · "+this.fmt(r.speed,2)+" m/s"];
+        if(r.transition)lines.push("Regime di transizione · perdita incerta");
+        else{
+          lines.push("Solo tubo "+this.fmt(r.pipe,1)+" Pa");
+          if(k!==null||dp>0)lines.push("Somma delle perdite note "+this.fmt(r.total,1)+" Pa");
+        }
+        if(k===null)lines.push("Esclusi raccordi, riduzioni e "+elbows+" curve a 45°");
+        if(dp===null)lines.push("Perdita filtro sconosciuta · esclusa");
+        out.textContent=lines.join("\n");
+      }
+      const volume=this.num("volume");
+      $("meterSummary").textContent=measure[0]!=null&&measure[1]!=null&&volume>0?
+        "Livello "+level+" · "+this.fmt(Math.min(...measure)/volume,2)+" ACH bilanciati · differenza immissione − estrazione "+this.fmt(measure[1]-measure[0],1)+" m³/h":
+        "Inserisci entrambe le letture e verifica il volume.";
+      $("ductSummary").textContent=theory[0]&&theory[1]?
+        "Livello "+level+" · "+this.fmt(Math.min(...theory)/volume,2)+" ACH ipotizzati · "+this.fmt(volume,1)+" m³":
+        info.error||"Completa la geometria dei due rami.";
+    }
     achInfo() {
       const volume=this.num("volume"), flow=this.num("flow");
       const attrs=this.h.states[this.map.ach]?.attributes||{};
@@ -1485,7 +1595,43 @@ ${[
         ["hours1", "Ore immissione"],
         ["hours0", "Ore estrazione"],
       ])}</section>
-<section id="tab2"><div id="achTable"></div><p class="warn">Seleziona Monitor prima di tarare. Zero usa la stima lineare. Inserisci le portate misurate in ordine crescente.</p>${group(
+<section id="tab2"><style>
+#ductPanel{border:1px solid var(--line);border-radius:16px;padding:12px;overflow-wrap:anywhere}
+#ductPanel label{display:grid;gap:4px;font-size:12px;margin:6px 0;min-width:0}
+#ductPanel input:not([type=checkbox]),#ductPanel select{width:100%;min-width:0;box-sizing:border-box;padding:8px;color:var(--ink);background:#8881;border:1px solid var(--line);border-radius:10px}
+#ductPanel option{background:Canvas;color:CanvasText}
+#ductPanel button{min-width:0;padding:9px 3px;white-space:normal}
+#ductPanel .estimate{white-space:pre-line;background:#8881;border-radius:12px;padding:10px;margin:8px 0;font-size:13px;line-height:1.55}
+#ductPanel .caps{margin:8px 0;color:var(--mint)}
+</style>
+<div id="ductPanel">
+<div class="caps">CONDOTTI · SIMULAZIONE</div>
+<div class="pfGrid"><button id="ductTheoBtn" aria-pressed="true">Teorica</button><button id="ductMeterBtn" aria-pressed="false">Strumentale</button></div>
+<label>Livello da confrontare · nessun comando<select id="ductLevel">${Array.from({length:10},(_,i)=>`<option value="${i+1}" ${i===1?"selected":""}>${i+1}</option>`).join("")}</select></label>
+<details open><summary>Geometria e raccordi</summary>
+<div class="pfGrid">${[1,0].map(j=>`<div><strong>${j?"Immissione":"Estrazione"}</strong>
+<label>Ø interno · mm<input id="ductd${j}" type="number" step="any" min="10" max="2000" required></label>
+<label>Lunghezza · m<input id="ductl${j}" type="number" step="any" min="0" max="500" required></label>
+<label>Curve 45°<input id="ductelbows${j}" type="number" min="0" max="100" required></label>
+<label>ΣK raccordi<input id="ductk${j}" type="number" min="0" max="1000" step="any" placeholder="Ignoto"></label></div>`).join("")}</div>
+<small>ΣK facoltativo, riferito alla velocità nel tubo. Includi curve e riduzioni. Il solo numero di curve non determina la perdita.</small>
+<label style="display:block"><input type="checkbox" id="ductHEPA"> Filtro in immissione</label>
+<div class="pfGrid"><button id="ductPreset">Esempio FA150</button><button id="ductSave">Salva sul dispositivo</button></div>
+<small id="ductNote" role="status"></small></details>
+<div id="ductTheory">
+<label id="ductFilterBox" hidden>Perdita filtro nota a questa portata · Pa<input id="ductFilter" type="number" min="0" max="5000" step="any" placeholder="Sconosciuta"></label>
+<div class="caps" id="ductSummary"></div>
+<div class="estimate" id="ductResult1"></div><div class="estimate" id="ductResult0"></div>
+<small>Pressione richiesta alle portate della tabella, con tubi lisci. Senza curve del ventilatore e del filtro non si ricava la portata reale.</small>
+</div>
+<div id="ductMeasure" hidden>
+<label>Tipo di lettura<select id="meterUnit"><option value="flow">Portata · m³/h</option><option value="ms">Velocità media · m/s</option></select></label>
+<small>Per m/s serve la velocità media sull’intera sezione libera del tubo e il diametro interno corretto. Evita la lettura puntuale sulla griglia.</small>
+${[1,0].map(j=>`<label>${j?"Immissione":"Estrazione"}<input type="number" id="meter${j}" min="0" max="5000" step="any"></label><small id="meterResult${j}"></small>`).join("")}
+<div class="estimate" id="meterSummary"></div>
+<small>Confronto temporaneo. Per applicare le portate verificate usa le tarature sotto, in Monitor. Il valore zero nella taratura ripristina la stima lineare.</small>
+</div></div>
+<div id="achTable"></div><p class="warn">Seleziona Monitor prima di tarare. Zero usa la stima lineare. Inserisci le portate misurate in ordine crescente.</p>${group(
         "Impianto",
         [
           ["volume", "Volume"],
@@ -1615,6 +1761,7 @@ ${managePanel}${splitPanel}
       this.$("pfAuto").onclick=()=>this.profileCommand("auto");
       this.$("pfOff").onclick=()=>this.profileCommand("disable");
       this.$("pfManage").onclick=()=>{this.tab=7;this.refresh();};
+      this.setupDuct();
       this.setupManagement();
       this.setupSplit();
       this.$("title").textContent = c.title || "Ventilazione";
@@ -1882,7 +2029,7 @@ ${managePanel}${splitPanel}
         text("d" + j, "Rugiada · " + f("d" + j) + " °C");
       }
       const info=this.achInfo();
-      if(this.tab===2)this.showAchTable(info);
+      if(this.tab===2){this.showAchTable(info);this.renderDuct();}
       $("achPreview").hidden=mode!=="ACH";
       if(mode==="ACH")this.previewAch(this.drag==="ach"?+$("slider").value:n("ach"),info);
       let ratio = n("ach") ? n("changes") / n("ach") : 0;
