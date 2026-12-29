@@ -276,7 +276,7 @@ ${ring("arc" + j, 44, 2)}
     )
     .join("")}</div>
 <div class="duo"><button id="ecoSplit">ECO</button><button id="splitPower">Alimentazione</button></div>
-<button id="splitOpts" style="width:100%;margin-top:8px" hidden>Opzioni split per profilo</button><small id="optsNote"></small><h3>Sonde e flussi</h3><div class="details"><button data-acfield="duct" style="white-space:normal;overflow-wrap:anywhere"><small>Aspirazione</small><strong></strong></button><button data-acfield="supply" style="white-space:normal;overflow-wrap:anywhere"><small>Immissione</small><strong></strong></button><button data-acfield="gap" style="white-space:normal;overflow-wrap:anywhere"><small>Scostamento</small><strong></strong></button><button data-acfield="weight" style="white-space:normal;overflow-wrap:anywhere"><small>Peso aspirazione</small><strong></strong></button><button data-acfield="inside" style="white-space:normal;overflow-wrap:anywhere"><small>Sonde interne</small><strong></strong></button><button data-acfield="outside" style="white-space:normal;overflow-wrap:anywhere"><small>Sonda esterna</small><strong></strong></button></div><p class="warn" id="probeWarn"></p><h3>Obiettivi automatici</h3><div class="details">${[
+<button id="splitOpts" style="width:100%;margin-top:8px" hidden>Opzioni split per profilo</button><small id="optsNote"></small><h3>Sonde e flussi</h3><button data-consent="ductFallback" id="ductFallback">Aspirazione con scarto estremo<small>Dopo la conferma usa solo la sonda di aspirazione con flusso stabile. Prima della conferma o con opzione spenta, il termostato può arrestare lo split se entrambe le sonde lo indicano.</small></button><div class="details"><button data-acfield="duct" style="white-space:normal;overflow-wrap:anywhere"><small>Aspirazione</small><strong></strong></button><button data-acfield="supply" style="white-space:normal;overflow-wrap:anywhere"><small>Immissione</small><strong></strong></button><button data-acfield="gap" style="white-space:normal;overflow-wrap:anywhere"><small>Scostamento</small><strong></strong></button><button data-acfield="weight" style="white-space:normal;overflow-wrap:anywhere"><small>Peso aspirazione</small><strong></strong></button><button data-acfield="inside" style="white-space:normal;overflow-wrap:anywhere"><small>Sonde interne</small><strong></strong></button><button data-acfield="outside" style="white-space:normal;overflow-wrap:anywhere"><small>Sonda esterna</small><strong></strong></button></div><p class="warn" id="probeWarn"></p><h3>Obiettivi automatici</h3><div class="details">${[
     ["heat", "Inverno"],
     ["cool", "Estate"],
     ["hold", "Pausa manuale"],
@@ -344,6 +344,7 @@ ${[
       limit: "number.soglia_scostamento",
       probe: "sensor.temperatura_split",
       comfort: "switch.auto_caldo_freddo",
+      ductFallback: "switch.aspirazione_con_scarto_estremo",
       forceStop: "switch.forza_spegnimento_fuori_fascia",
       thermostat: "switch.termostato_virtuale_split",
       band: "number.isteresi_split",
@@ -1030,6 +1031,7 @@ ${[
               value === "off" &&
               !window.confirm(
                 k === "comfort" ? `Attivare Auto caldo/freddo per ${this.ac.split}? Con termostato attivo la VMC potrà riscaldare o raffrescare in qualsiasi stagione.` :
+                k === "ductFallback" ? "Con scarto estremo confermato, consentire anche l’avvio dello split in base alla sola sonda di aspirazione stabile? Verifica che misuri la temperatura ambiente." :
                 k === "forceStop" ? `Forzare lo spegnimento fuori fascia per ${this.ac.split}? Con profilo Sincronizzata e termostato attivo può spegnersi subito, anche se acceso manualmente. La pausa manuale resta valida.` :
                 k === "thermostat" ? `Attivare il termostato virtuale per ${this.ac.split}? In fascia può spegnere anche uno split già acceso dopo la pausa manuale.` : `Abilitare «${b.firstChild.textContent}» per ${this.ac.split}? Con il controllo attivo la VMC può inviare comandi allo split.`,
               )
@@ -1077,7 +1079,10 @@ ${[
       $("splitPower").textContent = "Accensione / arresto ↗";
       $("vmcTemp").textContent = temp(this.num("t0"));
       $("splitTemp").textContent = obj("probe") ? temp(Number.isFinite(+state("probe")) ? +state("probe") : null) : temp(online ? a.current_temperature : null);
-      $("probeWarn").textContent = state("inside") === "Scostamento elevato"
+      $("ductFallback").hidden = !obj("ductFallback");
+      $("probeWarn").textContent = state("inside")?.startsWith("Scarto estremo")
+        ? state("inside")
+        : state("inside") === "Scostamento elevato"
         ? "Sonde discordanti • avvio e regolazione dello split sospesi"
         : !obj("inside") ? "Sonde combinate disponibili con VMC Smart 3.6.0" : "";
       $("splitStatus").textContent =
