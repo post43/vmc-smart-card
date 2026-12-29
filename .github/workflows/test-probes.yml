@@ -1,0 +1,29 @@
+name: Test sonde
+on:
+  push:
+    branches: ['release/probes-3a10b4a']
+    paths: ['.github/workflows/test-probes.yml']
+permissions:
+  contents: write
+jobs:
+  test:
+    if: github.event.before == '3a10b4a93c2cce6413523422d30d778a8e0865f2'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3a10b4a93c2cce6413523422d30d778a8e0865f2
+          persist-credentials: false
+      - name: Test
+        run: |
+          node --check dist/vmc-smart-card.js
+          node renewal.test.cjs
+          for file in options.test.html profiles.test.html; do
+            google-chrome --headless --disable-gpu --no-sandbox --virtual-time-budget=2000 --dump-dom "file://$PWD/$file" > check.html
+            head -c 900 check.html
+            grep -Eq '<body>(OPTIONS_OK|VMC_PROFILE_OK)' check.html
+          done
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create v2.6.1 dist/vmc-smart-card.js --target 3a10b4a93c2cce6413523422d30d778a8e0865f2 --title "VMC Smart Card 2.6.1" --notes "Scarto estremo fra le sonde. Arresto se entrambe le letture lo richiedono con termostato e permesso di arresto attivi. Per continuare con la sola aspirazione stabile dopo conferma, abilitare Aspirazione con scarto estremo in Clima. Opzione disattivata di default. Richiede VMC Smart 4.3.1 e Card 2.6.1."
